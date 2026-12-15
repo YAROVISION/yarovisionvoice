@@ -15,6 +15,7 @@ import {
   FingerprintIcon,
   FolderOpenIcon,
   PencilIcon,
+  ShieldCheckIcon,
   TrashIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -62,6 +63,7 @@ interface ProjectLibraryRowsProps {
   hasStagedInputs: boolean;
   busy: boolean;
   scrollRef: RefObject<HTMLElement | null>;
+  onPreflight?: (row: LibraryRow) => void;
 }
 
 export function ProjectLibraryRows({
@@ -84,6 +86,7 @@ export function ProjectLibraryRows({
   hasStagedInputs,
   busy,
   scrollRef,
+  onPreflight,
 }: ProjectLibraryRowsProps) {
   return (
     <div>
@@ -242,6 +245,17 @@ export function ProjectLibraryRows({
                 )}
                 {row.projectKind && (
                   <>
+                    {onPreflight && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t('preflight.run_check') + ' ' + row.name}
+                        disabled={locked}
+                        onClick={() => onPreflight(row)}
+                      >
+                        <ShieldCheckIcon />
+                      </Button>
+                    )}
                     <Button
                       variant="ghost"
                       size="icon-sm"

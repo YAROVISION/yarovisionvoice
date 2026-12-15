@@ -1,7 +1,7 @@
 import { dubPreservesBackground } from './dub-flow-state';
 import { dubGuideState } from './dub-project-guide';
 import { translationTargetCode } from '@/lib/translation-targets';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { Store } from '@tanstack/store';
 import { useStore } from '@tanstack/react-store';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ import {
   LoaderCircleIcon,
   MicVocalIcon,
   ScissorsIcon,
+  ShieldCheckIcon,
   SubtitlesIcon,
   type LucideIcon,
 } from 'lucide-react';
@@ -30,6 +31,9 @@ import { getBridge } from '@/components/bridge';
 import { PipelineFailure } from '@/components/pipeline-failure';
 import { apiPath, describeError } from '@/lib/api/client';
 import { saveExport } from '@/lib/export-history';
+import { buildDubPreflightRequest, runProjectPreflight } from '../projects/preflight-client';
+import { ProjectPreflightDialog } from '../projects/project-preflight-panel';
+import type { PreflightIssue, PreflightReport } from '@shared/api/preflight';
 import {
   BED_LEVEL_MAX,
   clampBedLevel,
@@ -91,6 +95,10 @@ export function DubExportPanel({ session, disabled }: { session: DubSession; dis
   const setKaraoke = (karaoke: boolean) => setDubExportPreferences({ karaoke });
   const bitrate = preferences.bitrate || '192';
   const setBitrate = (bitrate: string) => setDubExportPreferences({ bitrate });
+  const [preflightOpen, setPreflightOpen] = useState(false);
+  const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
+  const [preflightLoading, setPreflightLoading] = useState(false);
+  const [preflightError, setPreflightError] = useState<string | null>(null);
   // The save outlives the panel: closing the Export dropdown unmounts it while
   // the file may still be rendering, so its lock and result live outside.
   const job = useStore(dubExportJob);
@@ -174,6 +182,26 @@ export function DubExportPanel({ session, disabled }: { session: DubSession; dis
       setError(describeError(error));
     } finally {
       dubExportJob.setState((state) => ({ ...state, saving: false }));
+    }
+  };
+  const openPreflight = async () => {
+    setPreflightOpen(true);
+    setPreflightError(null);
+    setPreflightLoading(true);
+    try {
+      const report = await runProjectPreflight(buildDubPreflightRequest(session));
+      setPreflightReport(report);
+    } catch (cause) {
+      setPreflightError(describeError(cause));
+    } finally {
+      setPreflightLoading(false);
+    }
+  };
+  const locateIssue = (issue: PreflightIssue) => {
+    setPreflightOpen(false);
+    if (issue.target?.kind === 'segment' && typeof issue.target.index === 'number') {
+      const targetEl = document.getElementById(`dub-segment-options-${issue.target.index - 1}`);
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
   const toggle = (
@@ -350,6 +378,17 @@ export function DubExportPanel({ session, disabled }: { session: DubSession; dis
           </p>
         )}
         <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={locked || (!session.jobId && session.segments.length === 0)}
+            onClick={() => void openPreflight()}
+            aria-label={t('preflight.run_check')}
+            title={t('preflight.run_check')}
+          >
+            <ShieldCheckIcon />
+          </Button>
           <Button className="flex-1" disabled={!ready || locked} onClick={() => void save()}>
             {saving ? <LoaderCircleIcon className="animate-spin" /> : <DownloadIcon />}
             {t(saving ? 'common.loading' : 'dub.flow_save')}
@@ -357,6 +396,17 @@ export function DubExportPanel({ session, disabled }: { session: DubSession; dis
           <DubInfoTip text={t('dub.export_destination_hint')} />
         </div>
       </fieldset>
+      <ProjectPreflightDialog
+        open={preflightOpen}
+        onOpenChange={setPreflightOpen}
+        title={session.project?.name || session.filename || t('dub.export')}
+        report={preflightReport}
+        loading={preflightLoading}
+        error={preflightError}
+        onRecheck={() => void openPreflight()}
+        onIssueAction={locateIssue}
+        onContinueExport={ready && !locked ? () => void save() : undefined}
+      />
       {session.lastExport && (
         <div
           role="status"

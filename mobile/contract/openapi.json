@@ -2412,31 +2412,6 @@
     "title": "BundleExport",
     "type": "object"
    },
-   "ChoicesBody": {
-    "properties": {
-     "choices": {
-      "additionalProperties": {
-       "type": "boolean"
-      },
-      "title": "Choices",
-      "type": "object"
-     },
-     "new_device": {
-      "default": false,
-      "title": "New Device",
-      "type": "boolean"
-     },
-     "remove_from_cloud": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Remove From Cloud",
-      "type": "array"
-     }
-    },
-    "title": "ChoicesBody",
-    "type": "object"
-   },
    "CleanupSegmentsRequest": {
     "description": "The editor's current segments; without them the stored copy is cleaned.",
     "properties": {
@@ -3473,33 +3448,6 @@
     "title": "JobEventWatermark",
     "type": "object"
    },
-   "LocalValue": {
-    "properties": {
-     "key": {
-      "title": "Key",
-      "type": "string"
-     },
-     "seen_seq": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Seen Seq"
-     },
-     "value": {
-      "title": "Value"
-     }
-    },
-    "required": [
-     "key"
-    ],
-    "title": "LocalValue",
-    "type": "object"
-   },
    "LongformChapter": {
     "properties": {
      "spans": {
@@ -4043,6 +3991,193 @@
     "title": "PreflightCheck",
     "type": "object"
    },
+   "PreflightIssue": {
+    "description": "Single actionable finding produced by Project Preflight.",
+    "properties": {
+     "action": {
+      "anyOf": [
+       {
+        "enum": [
+         "locate",
+         "regenerate",
+         "reassign_voice",
+         "rename",
+         "retry_job",
+         "relink_media"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Action"
+     },
+     "category": {
+      "enum": [
+       "files",
+       "jobs",
+       "voices",
+       "captions",
+       "naming"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "message_key": {
+      "title": "Message Key",
+      "type": "string"
+     },
+     "message_params": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "title": "Message Params",
+      "type": "object"
+     },
+     "severity": {
+      "enum": [
+       "error",
+       "warning",
+       "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+     },
+     "target": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PreflightTarget"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "code",
+     "severity",
+     "category",
+     "message_key"
+    ],
+    "title": "PreflightIssue",
+    "type": "object"
+   },
+   "PreflightReport": {
+    "description": "Complete preflight report returned by backend validation endpoints.",
+    "properties": {
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/PreflightIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "project_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Id"
+     },
+     "project_kind": {
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories",
+       "batch"
+      ],
+      "title": "Project Kind",
+      "type": "string"
+     },
+     "project_name": {
+      "title": "Project Name",
+      "type": "string"
+     },
+     "summary": {
+      "$ref": "#/components/schemas/PreflightSummary"
+     }
+    },
+    "required": [
+     "project_kind",
+     "project_name",
+     "summary",
+     "issues"
+    ],
+    "title": "PreflightReport",
+    "type": "object"
+   },
+   "PreflightRequest": {
+    "description": "Request body for validating an unsaved client project snapshot.",
+    "properties": {
+     "kind": {
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories",
+       "batch"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "project_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Id"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
+     },
+     "snapshot": {
+      "additionalProperties": true,
+      "title": "Snapshot",
+      "type": "object"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "PreflightRequest",
+    "type": "object"
+   },
    "PreflightResponse": {
     "description": "GET /setup/preflight",
     "properties": {
@@ -4093,6 +4228,112 @@
      "device"
     ],
     "title": "PreflightResponse",
+    "type": "object"
+   },
+   "PreflightSummary": {
+    "description": "Aggregated readiness counts and export gate flag.",
+    "properties": {
+     "blocking": {
+      "title": "Blocking",
+      "type": "boolean"
+     },
+     "checked_at": {
+      "title": "Checked At",
+      "type": "number"
+     },
+     "error_count": {
+      "title": "Error Count",
+      "type": "integer"
+     },
+     "info_count": {
+      "title": "Info Count",
+      "type": "integer"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     },
+     "warning_count": {
+      "title": "Warning Count",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "ok",
+     "blocking",
+     "error_count",
+     "warning_count",
+     "info_count",
+     "checked_at"
+    ],
+    "title": "PreflightSummary",
+    "type": "object"
+   },
+   "PreflightTarget": {
+    "description": "Coordinates identifying the item affected by a preflight issue.",
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Index"
+     },
+     "kind": {
+      "enum": [
+       "segment",
+       "chapter",
+       "line",
+       "voice",
+       "job",
+       "asset",
+       "export"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "PreflightTarget",
     "type": "object"
    },
    "PrepareRequest": {
@@ -7625,456 +7866,6 @@
     "summary": "Create Ws Ticket",
     "tags": [
      "auth"
-    ]
-   }
-  },
-  "/api/cloud-sync/choices": {
-   "put": {
-    "operationId": "set_choices_api_cloud_sync_choices_put",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ChoicesBody"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Set Choices Api Cloud Sync Choices Put",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Set Choices",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/confirm-deletes": {
-   "post": {
-    "operationId": "confirm_deletes_api_cloud_sync_confirm_deletes_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Confirm Deletes Api Cloud Sync Confirm Deletes Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Confirm Deletes",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/devices": {
-   "get": {
-    "operationId": "devices_api_cloud_sync_devices_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Devices Api Cloud Sync Devices Get",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Devices",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/devices/{device_id}/revoke": {
-   "post": {
-    "operationId": "revoke_api_cloud_sync_devices__device_id__revoke_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "device_id",
-      "required": true,
-      "schema": {
-       "pattern": "^[A-Za-z0-9]{16}$",
-       "title": "Device Id",
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Revoke Api Cloud Sync Devices  Device Id  Revoke Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Revoke",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/local": {
-   "get": {
-    "operationId": "pulled_local_api_cloud_sync_local_get",
-    "parameters": [
-     {
-      "in": "query",
-      "name": "since",
-      "required": false,
-      "schema": {
-       "default": 0,
-       "minimum": 0,
-       "title": "Since",
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Pulled Local Api Cloud Sync Local Get",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Pulled Local",
-    "tags": [
-     "cloud-sync"
-    ]
-   },
-   "put": {
-    "operationId": "put_local_api_cloud_sync_local_put",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/LocalValue"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Put Local Api Cloud Sync Local Put",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Put Local",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/local/keys": {
-   "get": {
-    "operationId": "local_keys_api_cloud_sync_local_keys_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Local Keys Api Cloud Sync Local Keys Get",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Local Keys",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/off": {
-   "post": {
-    "operationId": "turn_off_api_cloud_sync_off_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Turn Off Api Cloud Sync Off Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Turn Off",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/on": {
-   "post": {
-    "operationId": "turn_on_api_cloud_sync_on_post",
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/ChoicesBody"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Turn On Api Cloud Sync On Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Turn On",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/run": {
-   "post": {
-    "description": "Window focus or \"Sync now\": also starts sync if it could not start earlier.",
-    "operationId": "run_now_api_cloud_sync_run_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Run Now Api Cloud Sync Run Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Run Now",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/start": {
-   "post": {
-    "description": "Main: sync was switched on (or the app started signed in).",
-    "operationId": "start_api_cloud_sync_start_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Start Api Cloud Sync Start Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Start",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/status": {
-   "get": {
-    "operationId": "status_api_cloud_sync_status_get",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Status Api Cloud Sync Status Get",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Status",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/stop": {
-   "post": {
-    "description": "Main: sync or account features were switched off. Stops everything now.",
-    "operationId": "stop_api_cloud_sync_stop_post",
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Stop Api Cloud Sync Stop Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     }
-    },
-    "summary": "Stop",
-    "tags": [
-     "cloud-sync"
-    ]
-   }
-  },
-  "/api/cloud-sync/use-choices-of/{device_id}": {
-   "post": {
-    "operationId": "use_choices_of_api_cloud_sync_use_choices_of__device_id__post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "device_id",
-      "required": true,
-      "schema": {
-       "pattern": "^[A-Za-z0-9]{16}$",
-       "title": "Device Id",
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": true,
-         "title": "Response Use Choices Of Api Cloud Sync Use Choices Of  Device Id  Post",
-         "type": "object"
-        }
-       }
-      },
-      "description": "Successful Response"
-     },
-     "422": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      },
-      "description": "Validation Error"
-     }
-    },
-    "summary": "Use Choices Of",
-    "tags": [
-     "cloud-sync"
     ]
    }
   },
@@ -21960,6 +21751,45 @@
     "summary": "Create Project"
    }
   },
+  "/projects/preflight": {
+   "post": {
+    "description": "Run local preflight checks on an unsaved project snapshot.",
+    "operationId": "check_project_snapshot_preflight_projects_preflight_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreflightRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PreflightReport"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check Project Snapshot Preflight"
+   }
+  },
   "/projects/{project_id}": {
    "delete": {
     "operationId": "delete_project_projects__project_id__delete",
@@ -22121,6 +21951,46 @@
      }
     },
     "summary": "Update Project"
+   }
+  },
+  "/projects/{project_id}/preflight": {
+   "get": {
+    "description": "Run local preflight checks on a persisted Dub project in studio_projects.",
+    "operationId": "check_stored_project_preflight_projects__project_id__preflight_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PreflightReport"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check Stored Project Preflight"
    }
   },
   "/pronunciation": {

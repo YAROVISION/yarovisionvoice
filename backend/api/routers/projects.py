@@ -23,6 +23,9 @@ async def list_projects():
         ).fetchall()
     return [dict(r) for r in rows]
 
+from api.routers.project_preflight import router as project_preflight_router
+router.include_router(project_preflight_router)
+
 @router.get("/projects/{project_id}")
 async def get_project(project_id: str):
     with db_conn() as conn:

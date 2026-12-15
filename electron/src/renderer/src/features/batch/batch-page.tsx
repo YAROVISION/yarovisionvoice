@@ -11,6 +11,7 @@ import {
   LayersIcon,
   ListVideoIcon,
   RefreshCwIcon,
+  ShieldCheckIcon,
   SquareIcon,
   Trash2Icon,
   Volume2Icon,
@@ -45,6 +46,12 @@ import { cachedTtsLanguagesSupported } from '@/lib/language-options';
 import { useTranslationEngines } from '@/features/settings/translation-settings';
 import { relaxWhenBackendBusy } from '@/lib/status-polling';
 import { SettingRow, VoicePickerButton } from '@/features/longform/setting-row';
+import {
+  buildBatchPreflightRequest,
+  runProjectPreflight,
+} from '../projects/preflight-client';
+import { ProjectPreflightDialog } from '../projects/project-preflight-panel';
+import type { PreflightIssue, PreflightReport } from '@shared/api/preflight';
 const languageOptions = TRANSLATION_TARGET_LABELS;
 const exportKey = (job: BatchJob, lang: string) => `${job.id}:${lang}`;
 
@@ -69,6 +76,10 @@ export function BatchPage() {
   const [tab, setTab] = useState('active');
   const [deleting, setDeleting] = useState<string | null>(null);
   const [acting, setActing] = useState<string | null>(null);
+  const [preflightOpen, setPreflightOpen] = useState(false);
+  const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
+  const [preflightLoading, setPreflightLoading] = useState(false);
+  const [preflightError, setPreflightError] = useState<string | null>(null);
   const exports = usePendingKeys();
   const addFiles = (selected: File[]) => {
     const videos = selected.filter(
@@ -191,6 +202,33 @@ export function BatchPage() {
         setError(t('clone.download_failed', { message: describeError(cause) }));
       }
     });
+  const openPreflight = async () => {
+    setPreflightOpen(true);
+    setPreflightError(null);
+    setPreflightLoading(true);
+    try {
+      const report = await runProjectPreflight(
+        buildBatchPreflightRequest({
+          jobs: jobs.data ?? [],
+          stagedFiles: files.map((file) => file.name),
+          voiceId: voice,
+          targetLangs: langs,
+          projectName: t('nav.batch_dub'),
+        }),
+      );
+      setPreflightReport(report);
+    } catch (cause) {
+      setPreflightError(describeError(cause));
+    } finally {
+      setPreflightLoading(false);
+    }
+  };
+  const handlePreflightAction = (issue: PreflightIssue) => {
+    setPreflightOpen(false);
+    if (issue.action === 'retry_job') setTab('failed');
+    else if (issue.code === 'active_job_in_progress') setTab('active');
+    else if (issue.target?.kind === 'export') setTab('done');
+  };
   return (
     <div className="flex h-full min-h-0 flex-col">
       <WorkspaceHeader>
@@ -407,6 +445,14 @@ export function BatchPage() {
               className="ml-auto"
               variant="ghost"
               size="sm"
+              onClick={() => void openPreflight()}
+            >
+              <ShieldCheckIcon />
+              {t('preflight.run_check')}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
               disabled={jobs.isFetching}
               onClick={() => void jobs.refetch()}
             >
@@ -465,6 +511,16 @@ export function BatchPage() {
           </div>
         </section>
       </div>
+      <ProjectPreflightDialog
+        open={preflightOpen}
+        onOpenChange={setPreflightOpen}
+        title={t('nav.batch_dub')}
+        report={preflightReport}
+        loading={preflightLoading}
+        error={preflightError}
+        onRecheck={() => void openPreflight()}
+        onIssueAction={handlePreflightAction}
+      />
     </div>
   );
 }

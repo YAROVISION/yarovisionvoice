@@ -1,5 +1,5 @@
 import { readTextFile } from '@shared/utils/readTextFile';
-import { BookOpenTextIcon, ImportIcon, Redo2Icon, Trash2Icon, Undo2Icon } from 'lucide-react';
+import { BookOpenTextIcon, ImportIcon, Redo2Icon, ShieldCheckIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { useStoryHistory } from './story-history';
 import { AudioLinesIcon } from 'lucide-react';
 import { SecondarySidebar } from '@/components/workspace-sidebar';
@@ -49,6 +49,12 @@ import { EngineNotice } from '@/components/engine-notice';
 import { ValidationWarnings, type ScriptWarning } from './validation-warnings';
 import { useProfiles } from '@/hooks/use-profiles';
 import { apiJson, apiPath, describeError } from '@/lib/api/client';
+import {
+  buildLongformPreflightRequest,
+  runProjectPreflight,
+} from '../projects/preflight-client';
+import { ProjectPreflightDialog } from '../projects/project-preflight-panel';
+import type { PreflightIssue, PreflightReport } from '@shared/api/preflight';
 import { RenderRecovery } from './render-recovery';
 import { saveExport } from '@/lib/export-history';
 import {
@@ -87,6 +93,10 @@ export function LongformPage({ mode }: { mode: Mode }) {
   const [warningsDismissed, setWarningsDismissed] = useState(false);
   const [scriptResetRequested, setScriptResetRequested] = useState(false);
   const [scriptCaret, setScriptCaret] = useState(0);
+  const [preflightOpen, setPreflightOpen] = useState(false);
+  const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
+  const [preflightLoading, setPreflightLoading] = useState(false);
+  const [preflightError, setPreflightError] = useState<string | null>(null);
   const audiobookInput = useRef<HTMLTextAreaElement>(null);
   const locked = !!session.active || importing;
   const resetEntryCount = scriptSize(mode, draft);
@@ -219,6 +229,38 @@ export function LongformPage({ mode }: { mode: Mode }) {
       await saveLocalFile(textFile, filename);
     } catch (cause) {
       setLocalError(describeError(cause));
+    }
+  };
+  const openPreflight = async () => {
+    setPreflightOpen(true);
+    setPreflightError(null);
+    setPreflightLoading(true);
+    try {
+      const report = await runProjectPreflight(
+        buildLongformPreflightRequest(
+          mode,
+          draft,
+          draft.title || undefined,
+          session.active === mode,
+        ),
+      );
+      setPreflightReport(report);
+    } catch (cause) {
+      setPreflightError(describeError(cause));
+    } finally {
+      setPreflightLoading(false);
+    }
+  };
+  const handlePreflightAction = (issue: PreflightIssue) => {
+    setPreflightOpen(false);
+    if (mode === 'audiobook') {
+      audiobookInput.current?.focus();
+    } else if (issue.target?.id) {
+      const el = document.querySelector(`[data-line-id="${CSS.escape(issue.target.id)}"]`);
+      if (el instanceof HTMLElement) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+      }
     }
   };
   return (
@@ -397,6 +439,14 @@ export function LongformPage({ mode }: { mode: Mode }) {
                     {t('audiobook.load_sample')}
                   </Button>
                 )}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => void openPreflight()}
+                >
+                  <ShieldCheckIcon />
+                  {t('preflight.run_check')}
+                </Button>
               </div>
             </div>
             {mode === 'audiobook' ? (
@@ -519,6 +569,17 @@ export function LongformPage({ mode }: { mode: Mode }) {
           </div>
         </section>
       </div>
+      <ProjectPreflightDialog
+        open={preflightOpen}
+        onOpenChange={setPreflightOpen}
+        title={draft.title || t(mode === 'stories' ? 'nav.stories' : 'audiobook.title')}
+        report={preflightReport}
+        loading={preflightLoading}
+        error={preflightError}
+        onRecheck={() => void openPreflight()}
+        onIssueAction={handlePreflightAction}
+        onContinueExport={draft.output && !exporting ? () => void download() : undefined}
+      />
     </div>
   );
 }

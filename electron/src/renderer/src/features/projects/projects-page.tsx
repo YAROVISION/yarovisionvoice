@@ -1,5 +1,12 @@
 import { useProjectActions, type ExportRecord, type LibraryRow } from './project-actions';
 import { ProjectHandoff } from './project-handoff';
+import {
+  buildLongformPreflightRequest,
+  fetchStoredProjectPreflight,
+  runProjectPreflight,
+} from './preflight-client';
+import { ProjectPreflightDialog } from './project-preflight-panel';
+import type { PreflightReport } from '@shared/api/preflight';
 import { SecondarySidebar } from '@/components/workspace-sidebar';
 import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
 import { useLongformSession, type Mode } from '../longform/longform-session';
@@ -75,6 +82,10 @@ export function ProjectsPage() {
   const cancelDelete = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
   const [busy, setBusy] = useState(false);
+  const [preflightTarget, setPreflightTarget] = useState<LibraryRow | null>(null);
+  const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
+  const [preflightLoading, setPreflightLoading] = useState(false);
+  const [preflightError, setPreflightError] = useState<string | null>(null);
   const pending = useRef(false);
   const projectLoad = useRef<AbortController | null>(null);
   useLayoutEffect(() => () => projectLoad.current?.abort(), []);
@@ -253,6 +264,35 @@ export function ProjectsPage() {
     renders.error,
   ].find(Boolean);
   const failure = error || (queryError ? describeError(queryError) : null);
+
+  const runRowPreflight = async (row: LibraryRow) => {
+    if (!row.projectKind) return;
+    setPreflightTarget(row);
+    setPreflightReport(null);
+    setPreflightError(null);
+    setPreflightLoading(true);
+    try {
+      let report: PreflightReport;
+      if (row.projectKind === 'dub') {
+        report = await fetchStoredProjectPreflight(row.id);
+      } else {
+        const book = (books.data || []).find(
+          (item) => item.id === row.id && item.mode === row.projectKind,
+        );
+        if (!book) {
+          throw new Error(t('common.error'));
+        }
+        report = await runProjectPreflight(
+          buildLongformPreflightRequest(book.mode, book.draft, book.name),
+        );
+      }
+      setPreflightReport(report);
+    } catch (cause) {
+      setPreflightError(describeError(cause));
+    } finally {
+      setPreflightLoading(false);
+    }
+  };
   const loading =
     query.isPending ||
     books.isPending ||
@@ -365,10 +405,32 @@ export function ProjectsPage() {
               hasStagedInputs={hasStagedInputs}
               busy={busy}
               scrollRef={scrollRef}
+              onPreflight={(row) => void runRowPreflight(row)}
             />
           </div>
         </section>
       </div>
+      <ProjectPreflightDialog
+        open={preflightTarget !== null}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setPreflightTarget(null);
+        }}
+        title={preflightTarget?.name}
+        report={preflightReport}
+        loading={preflightLoading}
+        error={preflightError}
+        onRecheck={preflightTarget ? () => void runRowPreflight(preflightTarget) : undefined}
+        onIssueAction={() => {
+          if (preflightTarget?.projectKind) {
+            setConfirm({
+              id: preflightTarget.id,
+              kind: preflightTarget.projectKind,
+              action: 'open',
+            });
+          }
+          setPreflightTarget(null);
+        }}
+      />
       <ProjectsDeleteDialog
         deleting={deleting}
         busy={busy}
