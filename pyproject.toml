@@ -402,7 +402,7 @@ select = ["E9", "F63", "F7", "F82", "F541", "PLE", "RUF006"]
 [tool.ty.environment]
 python-version = "3.11"
 # The backend imports its modules from backend/ (`from services import ...`).
-root = [".", "backend", "cli"]
+root = [".", "backend", "cli", "scripts"]
 # Checked as on Linux everywhere, so local runs and CI agree on platform branches.
 python-platform = "linux"
 
@@ -439,7 +439,7 @@ unsupported-operator = "warn"  # 125
 
 [tool.pyrefly]
 # Mirror [tool.ty.environment].root so Pyrefly resolves bare imports under backend/ and cli/.
-search-path = [".", "backend", "cli"]
+search-path = [".", "backend", "cli", "scripts"]
 
 [tool.pytest.ini_options]
 # Bare `pytest` would otherwise walk into `research/` (1.2 GB of vendored

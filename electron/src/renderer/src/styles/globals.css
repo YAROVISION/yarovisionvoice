@@ -727,9 +727,9 @@ body:has(.setup-community-footer) {
   }
 }
 
-/* Classic glass uses dim violet reflections instead of the status-warning gold. */
+/* Classic glass uses cool steel-teal reflections aligned with the slate palette. */
 html[data-theme-id='heritage'] {
-  --glass-light-color: #7d6a96;
+  --glass-light-color: #486b85;
 }
 
 /* Keep controls opaque: Glass mode clears the bg-background surface utility. */

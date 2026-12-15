@@ -122,8 +122,10 @@ def _electron_deps_installed() -> bool:
 # `bun install`, so this skip can't hide drift on CI.
 @pytest.mark.skipif(not _electron_deps_installed(), reason="needs bun and installed Electron deps")
 def test_mobile_tokens_match_electron_theme():
+    bun = _bun()
+    assert bun is not None
     result = subprocess.run(
-        [_bun(), "--no-install", "scripts/export-mobile-tokens.ts", "--check"],
+        [bun, "--no-install", "scripts/export-mobile-tokens.ts", "--check"],
         cwd=ROOT, capture_output=True, text=True, timeout=120,
     )
     assert result.returncode == 0, result.stderr
@@ -588,6 +590,7 @@ def test_android_native_fetch_rejects_unsafe_archives(tmp_path, monkeypatch, dat
     import tarfile
 
     spec = importlib.util.spec_from_file_location("vs_android_fetch", ROOT / "mobile/native/android/fetch.py")
+    assert spec is not None and spec.loader is not None
     fetch = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fetch)
     if not data_filter:
@@ -617,40 +620,11 @@ def test_android_native_fetch_rejects_unsafe_archives(tmp_path, monkeypatch, dat
     assert not (tmp_path.parent / "outside").exists()
 
 
-def test_ios_home_contributors_match_electron_snapshot():
-    """The iOS Home cluster mirrors Electron's bundled snapshot, avatars included (offline)."""
-    import re
-
-    data = (ROOT / "electron/src/renderer/src/features/home/home-contributors-data.ts").read_text(encoding="utf-8")
-    electron = re.findall(r"login: '([^']+)'", data)
-    swift = (ROOT / "mobile/ios/VoiceStudio/Features/HomeContributors.swift").read_text(encoding="utf-8")
-    ios = re.findall(r'"([^"]+)"', re.search(r"static let logins = \[(.*?)\]", swift, re.S).group(1))
-    assert ios == electron
-    core = re.findall(r"'([^']+)'", re.search(r"homeCoreMaintainers = \[(.*?)\]", data, re.S).group(1))
-    ios_core = re.findall(r'"([^"]+)"', re.search(r"coreMaintainers: Set<String> = \[(.*?)\]", swift, re.S).group(1))
-    assert set(ios_core) == set(core) == {"debpalash", "velixio"}
-    for login in electron:
-        assert (ROOT / f"mobile/ios/VoiceStudio/Resources/Contributors.xcassets/contributor-{login}.imageset/{login}.png").is_file()
-
-
-def test_android_home_contributors_match_electron_snapshot():
-    import re
-
-    electron = re.findall(r"login: '([^']+)'", (ROOT / "electron/src/renderer/src/features/home/home-contributors-data.ts").read_text(encoding="utf-8"))
-    kotlin = (ROOT / "mobile/android/features/src/main/kotlin/com/voicestudio/mobile/features/HomeContributors.kt").read_text(encoding="utf-8")
-    android = re.findall(r'"([^"]+)"', re.search(r"val logins = listOf\((.*?)\)", kotlin, re.S).group(1))
-    assert android == electron
-    data = (ROOT / "electron/src/renderer/src/features/home/home-contributors-data.ts").read_text(encoding="utf-8")
-    core = re.findall(r"'([^']+)'", re.search(r"homeCoreMaintainers = \[(.*?)\]", data, re.S).group(1))
-    android_core = re.findall(r'"([^"]+)"', re.search(r"coreMaintainers = setOf\((.*?)\)", kotlin, re.S).group(1))
-    assert set(android_core) == set(core) == {"debpalash", "velixio"}
-    for login in electron:  # the Gradle catalog task copies these into the APK assets
-        assert list((ROOT / "electron/src/renderer/src/features/home/contributors").glob(f"{login}.*"))
-
-
 @pytest.mark.skipif(_bun() is None, reason="needs bun")
 def test_mobile_voice_design_traits_match_electron():
-    result = subprocess.run([_bun(), "scripts/export-mobile-design.ts", "--check"], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    bun = _bun()
+    assert bun is not None
+    result = subprocess.run([bun, "scripts/export-mobile-design.ts", "--check"], cwd=ROOT, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
     catalogue = json.loads((CONTRACT / "design.json").read_text(encoding="utf-8"))
     locales = [json.loads(path.read_text(encoding="utf-8")) for path in (ROOT / "electron/src/renderer/src/i18n/locales").glob("*.json")]

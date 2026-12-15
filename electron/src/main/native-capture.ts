@@ -146,7 +146,7 @@ export function installNativeCapture(
       resizable: false,
       alwaysOnTop: true,
       skipTaskbar: true,
-      backgroundColor: '#0a0a0a',
+      backgroundColor: '#020608',
       webPreferences: {
         preload,
         contextIsolation: true,

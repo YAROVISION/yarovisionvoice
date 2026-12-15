@@ -1,17 +1,17 @@
 import { GROVE_THEME, type ThemeColors, type ThemeDefinition } from './t3-palettes';
 
-// YAROVISION voice Classic: a warm near-black canvas with a low dark-purple tint,
-// warm off-white text and muted lavender actions.
+// YAROVISION voice Classic: a deep slate-teal canvas (#020608 / #0d1418 / #1c252b)
+// with soft sage-gray text (#cad2cb) and cool steel-teal actions (#93b4bc / #486b85).
 // The light variant is a complementary adaptation; the original default is dark.
 function colors(light: boolean): ThemeColors {
-  const canvas = light ? '#f8f6f4' : '#1b181d';
-  const chrome = light ? '#efecea' : '#151316';
-  const surface = light ? '#fffdfb' : '#252128';
-  const text = light ? '#2e2a30' : '#ece8e4';
-  const muted = light ? '#6f6870' : '#a69ea4';
-  const action = light ? '#8f3f71' : '#b8a2d6';
-  const border = light ? 'rgb(60 45 70 / 12%)' : 'rgb(236 225 240 / 9%)';
-  const hover = light ? '#ebe6e8' : '#322d35';
+  const canvas = light ? '#eef2f0' : '#0d1418';
+  const chrome = light ? '#dfe6e3' : '#020608';
+  const surface = light ? '#f7f9f8' : '#1c252b';
+  const text = light ? '#1c252b' : '#cad2cb';
+  const muted = light ? '#435d70' : '#8ca6ae';
+  const action = light ? '#486b85' : '#93b4bc';
+  const border = light ? 'rgb(28 37 43 / 14%)' : 'rgb(147 180 188 / 16%)';
+  const hover = light ? '#d8e2e0' : '#24323c';
   return {
     ...(light ? GROVE_THEME.colors : GROVE_THEME.variants!.dark!),
     canvas,
@@ -23,15 +23,15 @@ function colors(light: boolean): ThemeColors {
     toolbarControlForeground: text,
     toolbarControlHover: hover,
     surface,
-    surfaceRaised: light ? '#ffffff' : '#2b272e',
-    surfaceOverlay: light ? '#fffdfb' : '#2b272e',
+    surfaceRaised: light ? '#ffffff' : '#243139',
+    surfaceOverlay: light ? '#f7f9f8' : '#243139',
     text,
     textMuted: muted,
     border,
     input: border,
     focus: action,
     accent: action,
-    accentForeground: light ? '#ffffff' : '#1d2021',
+    accentForeground: light ? '#ffffff' : '#020608',
     secondary: hover,
     secondaryForeground: text,
     muted: hover,
@@ -47,14 +47,14 @@ function colors(light: boolean): ThemeColors {
     warningSurface: surface,
     update: action,
     updateForeground: action,
-    updateSurface: hover,
+    updateSurface: light ? '#d8e2e0' : '#1f3240',
     accentSurface: hover,
     accentSurfaceForeground: text,
     messageSurface: surface,
     messageForeground: text,
     messageAction: action,
-    messageActionForeground: light ? '#ffffff' : '#1d2021',
-    messageActionHover: light ? '#7b305e' : '#a58ac6',
+    messageActionForeground: light ? '#ffffff' : '#020608',
+    messageActionHover: light ? '#3a586e' : '#7fa3ac',
     codeBackground: chrome,
     codeForeground: text,
     sidebar: chrome,
@@ -62,13 +62,13 @@ function colors(light: boolean): ThemeColors {
     sidebarMutedForeground: muted,
     sidebarControlSurface: surface,
     sidebarRowHover: hover,
-    sidebarRowActive: light ? '#e3dbe6' : '#3a3043',
+    sidebarRowActive: light ? '#c7d7dc' : '#2b4152',
     sidebarRowSelected: surface,
     sidebarBorder: border,
     terminalBackground: canvas,
     terminalForeground: text,
     terminalCursor: action,
-    terminalSelection: hover,
+    terminalSelection: light ? '#c7d7dc' : '#2b4152',
     terminalScrollbar: border,
     terminalScrollbarHover: muted,
   };

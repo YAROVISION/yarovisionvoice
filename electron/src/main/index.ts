@@ -41,7 +41,6 @@ import {
   observeMainProcessTask,
 } from './main-error-journal';
 import { activateLiveWindow, isLiveWindow, sendToLiveWindow } from './window-safety';
-import { startAccount } from './account';
 import { installAppIdentity, installMacApplicationMenu } from './app-identity';
 import { APP_ID, PRODUCT_NAME } from '../../../config/app-config.mjs';
 import { restoreSecurityScopedDirectories } from './security-scoped-files';
@@ -76,7 +75,7 @@ const PRELOAD_PATH = join(here, '../preload/index.mjs');
 const RENDERER_DIR = join(here, '../renderer');
 
 // Neutral startup surface; transparent caption controls follow the CSS title bar.
-const BACKGROUND = '#0a0a0a';
+const BACKGROUND = '#020608';
 const OVERLAY = { color: '#00000000', symbolColor: '#737373', height: 52 };
 
 logStartup('main module loaded');
@@ -104,7 +103,6 @@ let closeCapture: (() => void) | null = null;
 let closeDevProxy: (() => Promise<void>) | null = null;
 let closeUpdates: (() => void) | null = null;
 let closeRepairAgents: (() => void) | null = null;
-let closeAccount: (() => void) | null = null;
 let closeDirectoryScopes: (() => void) | null = null;
 let quitPreparation: Promise<void> | null = null;
 // False for quits that must not install a downloaded update: a relaunch, or
@@ -231,8 +229,6 @@ async function tearDownNativeResources(): Promise<void> {
   closeUpdates = null;
   closeRepairAgents?.();
   closeRepairAgents = null;
-  closeAccount?.();
-  closeAccount = null;
   tray?.destroy();
   tray = null;
   const proxyTeardown = closeDevProxy?.() ?? Promise.resolve();
@@ -613,19 +609,6 @@ if (singleInstance && !app.requestSingleInstanceLock()) {
           app.exit(0);
         },
       );
-      // Before backend.start(): the backend inherits the token-bridge env.
-      closeAccount = await startAccount({
-        getMainWindow: () => mainWindow,
-        isRemoteBackend: () => backend.connection.remote,
-        notifyBackend: async (path) => {
-          if (backend.connection.remote) return;
-          await fetch(`${backend.baseUrl}${path}`, {
-            method: 'POST',
-            headers: backend.requestHeaders(),
-            signal: AbortSignal.timeout(5000),
-          });
-        },
-      });
       if (is.dev) {
         const proxy = await startDevBackendProxy(
           () => backend.baseUrl,
