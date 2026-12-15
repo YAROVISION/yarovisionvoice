@@ -398,56 +398,6 @@ export interface UninstallTarget {
   shared: boolean;
 }
 
-export interface AccountSignInOptions {
-  /** `signup` opens the dashboard on account creation; `login` (default) on sign-in. */
-  intent: 'login' | 'signup';
-}
-
-export interface AccountPublicState {
-  /** The signed-in account's ID; token presence alone does not count as signed in. */
-  accountId?: string | null;
-  available: boolean;
-  accountEnabled: boolean;
-  syncEnabled: boolean;
-  prompted: boolean;
-  /** False when the OS keyring is unavailable: sign-in lasts until the app quits. */
-  remembered: boolean;
-  signedIn: boolean;
-  signingIn: boolean;
-  notice: 'signed_out_expired' | 'sign_in_failed' | 'offline' | null;
-  profile: {
-    email: string | null;
-    displayName: string | null;
-    avatarUrl: string | null;
-    personalOrganizationId: string | null;
-    organizations: Array<{
-      id: string;
-      slug: string;
-      displayName: string;
-      role: string;
-      kind: string;
-    }>;
-  } | null;
-  /** Why the account details could not be loaded (an HTTP status, or "offline"); null when fine. */
-  profileError: string | null;
-  /** The personal Organization's plan and storage (entitlements); null when signed out. */
-  plan: {
-    planCode: string;
-    planName: string;
-    /** Where the plan comes from (for example `default`, a purchase or a grant). */
-    planOrigin: string;
-    /** When the plan ends (a yearly plan or a grant); null for no end. */
-    planEndsAt: string | null;
-    storageUsedBytes: number;
-    storageLimitBytes: number;
-    /** What the plan includes; null when the entitlements could not be read. */
-    settingsSync: boolean | null;
-    proDesktop: boolean | null;
-  } | null;
-  /** Dashboard pages for the profile, the plan, account deletion and the Pro download; null when signed out. */
-  links: { profile: string; plan: string; deletion: string; proDownload: string } | null;
-}
-
 export interface SetupConnectionCheck {
   status: 'ok' | 'failed' | 'unavailable';
   host?: string;
@@ -459,21 +409,6 @@ export interface SetupConnectionCheck {
 }
 
 export interface VoiceStudioBridge {
-  /** YAROVISION voice Cloud account; never carries a token. */
-  account: {
-    get(): Promise<AccountPublicState>;
-    /** Reload profile, plan and photo, then notify every open window. */
-    refresh(): Promise<AccountPublicState>;
-    signIn(options?: AccountSignInOptions): Promise<void>;
-    cancelSignIn(): Promise<void>;
-    signOut(): Promise<void>;
-    setSwitches(patch: {
-      accountEnabled?: boolean;
-      syncEnabled?: boolean;
-    }): Promise<AccountPublicState>;
-    updateProfile(patch: { display_name?: string }): Promise<AccountPublicState>;
-    onState(cb: (state: AccountPublicState) => void): () => void;
-  };
   browser: import('../shared/site-browser').SiteBrowserBridge;
   repair: {
     /** Cached for a short TTL; `refresh` rescans for CLIs installed since. */

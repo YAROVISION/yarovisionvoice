@@ -1,4 +1,4 @@
-import { BookOpenIcon, BugIcon, CloudIcon, CpuIcon, GemIcon, WrenchIcon } from 'lucide-react';
+import { BookOpenIcon, BugIcon, CpuIcon, GemIcon, WrenchIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UpdatePill } from './app-shell/update-pill';
@@ -93,11 +93,6 @@ export function SetupHeaderLinks() {
       label: t('supportPlans.pro'),
       href: 'https://voicestudio.sh/pro',
       icon: <GemIcon aria-hidden="true" />,
-    },
-    {
-      label: t('setupHelp.cloud'),
-      href: 'https://app.voicestudio.sh',
-      icon: <CloudIcon aria-hidden="true" />,
     },
   ];
   return (

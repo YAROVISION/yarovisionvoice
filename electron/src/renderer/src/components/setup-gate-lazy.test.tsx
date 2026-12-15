@@ -22,7 +22,6 @@ vi.mock('@/features/settings/mirror-settings', () => ({ MirrorSettings: () => nu
 vi.mock('@/features/settings/privacy-settings', () => ({ PrivacySettings: () => null }));
 vi.mock('@/features/settings/shortcut-settings', () => ({ ShortcutSettings: () => null }));
 vi.mock('./analytics-consent', () => ({ AnalyticsConsent: () => null }));
-vi.mock('./account-consent', () => ({ AccountConsent: () => null }));
 vi.mock('@/lib/api/client', () => ({
   apiJson: (path: string) =>
     Promise.resolve(

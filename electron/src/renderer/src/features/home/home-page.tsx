@@ -2,7 +2,6 @@ import { HomeRecentProjects, type HomeRecentProject } from './home-recent-projec
 import { HomeFeatureBadge } from './home-feature-icon';
 import { HomeSectionHeader } from './home-section-header';
 import { AudioPreviewButton } from '@/components/audio-preview-button';
-import { HomeAbout } from './home-about';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '@/features/clone/confirm-dialog';
 import './home-page.css';
@@ -442,7 +441,7 @@ export function HomePage() {
                         />
                       )}
                       <Button size="sm" variant="outline" onClick={() => void useProfile(profile)}>
-                        {t('clone.select_profile')}
+                        {t('homeUi.tryVoice')}
                       </Button>
                     </div>
                   );
@@ -450,7 +449,6 @@ export function HomePage() {
               </div>
             </section>
           )}
-          <HomeAbout />
         </div>
       </div>
     </div>

@@ -1,8 +1,5 @@
-import { SupportSettings } from './support-settings';
 import { UpdateSettings } from './update-settings';
 import { PrivacySettings } from './privacy-settings';
-import { AccountSettings } from './account-settings';
-import { useAccount } from '@/features/account/use-account';
 import { PerformanceSettings } from './performance-settings';
 import { VideoExportSettings } from './video-export-settings';
 import { CredentialSettings } from './credential-settings';
@@ -26,7 +23,6 @@ import {
   BracesIcon,
   ChevronRightIcon,
   CpuIcon,
-  ExternalLinkIcon,
   HardDriveIcon,
   InfoIcon,
   KeyRoundIcon,
@@ -36,7 +32,6 @@ import {
   ShieldCheckIcon,
   SpellCheckIcon,
   StethoscopeIcon,
-  UserRoundIcon,
   WifiIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -92,13 +87,6 @@ const extraSettings = [
     fields: ['updates.tab', 'updates.check_now'],
   },
   {
-    to: '/settings/support',
-    label: 'donate.title',
-    Icon: ExternalLinkIcon,
-    Component: SupportSettings,
-    fields: ['donate.title', 'contact.channels_label'],
-  },
-  {
     to: '/settings/network',
     label: 'settings.network',
     Icon: WifiIcon,
@@ -129,14 +117,6 @@ const extraSettings = [
       'credentials.deepl_key',
       'credentials.microsoft_key',
     ],
-  },
-  {
-    to: '/settings/account',
-    label: 'account.title',
-    Icon: UserRoundIcon,
-    Component: AccountSettings,
-    fields: ['account.title', 'account.features', 'account.sync', 'account.sign_in'],
-    cloudAccountsOnly: true,
   },
   {
     to: '/settings/performance',
@@ -219,17 +199,12 @@ const extraSettings = [
   },
 ] as const;
 
-/** Settings → Account is listed only when this build offers YAROVISION voice Cloud accounts. */
-export function extraSettingsFor(cloudAccountsAvailable: boolean) {
-  return extraSettings.filter((item) => cloudAccountsAvailable || !('cloudAccountsOnly' in item));
-}
-
 export function SettingsPage() {
   const { t } = useTranslation();
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  const extras = extraSettingsFor(useAccount().state?.available === true);
+  const extras = extraSettings;
   const extra = extras.find((item) => pathname === item.to);
   const isOpenApi = pathname === '/settings/openapi';
   const isModels = pathname.includes('/models');

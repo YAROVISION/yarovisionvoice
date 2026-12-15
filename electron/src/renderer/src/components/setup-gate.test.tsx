@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-const mock = vi.hoisted(() => ({ ready: true, preflight: { ok: false }, accountRequired: false }));
+const mock = vi.hoisted(() => ({ ready: true, preflight: { ok: false } }));
 vi.mock('@/lib/api/client', () => ({
   apiJson: (path: string) =>
     Promise.resolve(
@@ -40,17 +40,6 @@ vi.mock('./analytics-consent', () => ({
     return <button onClick={() => onRequirementChange(false)}>Choose privacy</button>;
   },
 }));
-vi.mock('./account-consent', async () => {
-  const { useEffect } = await import('react');
-  return {
-    AccountConsent: ({ onRequirementChange }: { onRequirementChange(value: boolean): void }) => {
-      useEffect(() => onRequirementChange(mock.accountRequired), [onRequirementChange]);
-      return mock.accountRequired ? (
-        <button onClick={() => onRequirementChange(false)}>Choose account</button>
-      ) : null;
-    },
-  };
-});
 vi.mock('@/features/settings/shortcut-settings', () => ({
   ShortcutSettings: () => <div>Shortcuts</div>,
 }));
@@ -60,7 +49,6 @@ afterEach(() => {
   cleanup();
   mock.ready = true;
   mock.preflight = { ok: false };
-  mock.accountRequired = false;
 });
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -167,27 +155,6 @@ it('requires passing preflight and installed models before completion', async ()
   window.removeEventListener('voicestudio:first-sound', handoff);
 });
 
-it('the privacy step also waits for the account choice when accounts are offered', async () => {
-  mock.accountRequired = true;
-  const client = mount();
-  client.setQueryData(['setup-preflight'], { ok: true, checks: [] });
-  fireEvent.click(await screen.findByRole('button', { name: 'setup.continue_ok' }));
-  await screen.findByText('Model packs');
-  await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'setup.continue_ok' })).toBeEnabled(),
-  );
-  fireEvent.click(screen.getByRole('button', { name: 'setup.continue_ok' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Choose privacy' }));
-  expect(screen.getByRole('button', { name: 'setup.continue_ok' })).toBeDisabled();
-  const hint = screen.getByRole('button', { name: /setup.choose_to_continue/ });
-  fireEvent.click(hint);
-  expect(screen.getByRole('button', { name: 'Choose account' })).toHaveFocus();
-  fireEvent.click(screen.getByRole('button', { name: 'Choose account' }));
-  expect(hint).not.toBeInTheDocument();
-  await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'setup.continue_ok' })).toBeEnabled(),
-  );
-});
 it('lets a long footer label wrap instead of clipping the Next button', async () => {
   mock.ready = false;
   mount();

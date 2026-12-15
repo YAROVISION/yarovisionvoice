@@ -953,10 +953,6 @@ it('offers help links before opening either install option', () => {
     'href',
     'https://voicestudio.sh/pro',
   );
-  expect(header.getByRole('link', { name: i18n.t('setupHelp.cloud') })).toHaveAttribute(
-    'href',
-    'https://app.voicestudio.sh',
-  );
   for (const action of actions)
     expect(action.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
   expect(help).toHaveTextContent(i18n.t('setup.help_install'));

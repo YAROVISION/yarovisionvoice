@@ -1,7 +1,6 @@
 import { ModelLibrary, PerformanceModelPacks } from '@/features/settings/model-library';
 import { ModelStoreShownContext } from '@/features/settings/model-list/model-store-context';
 import { AnalyticsConsent } from './analytics-consent';
-import { AccountConsent } from './account-consent';
 import { SetupRecovery } from './setup-recovery';
 import { useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -53,14 +52,8 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
   const setAdvanced = step === 3 ? setDictationSetup : setSetupAdvanced;
   const [family, setFamily] = useState<ModelFamily>('tts');
   const [consentRequired, setConsentRequired] = useState<boolean>();
-  const [accountChoiceRequired, setAccountChoiceRequired] = useState<boolean>();
-  const accountOptions = useRef<HTMLDivElement>(null);
   const analyticsOptions = useRef<HTMLDivElement>(null);
-  const pendingOptions = accountChoiceRequired
-    ? accountOptions
-    : consentRequired
-      ? analyticsOptions
-      : null;
+  const pendingOptions = consentRequired ? analyticsOptions : null;
   const [enteringStudio, setEnteringStudio] = useState(false);
   const status = useQuery({
     queryKey: ['setup-status'],
@@ -81,7 +74,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
       : step === 1
         ? status.data?.models_ready
         : step === 2
-          ? consentRequired === false && accountChoiceRequired === false
+          ? consentRequired === false
           : true);
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
@@ -219,9 +212,6 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
                     status.isError) && <SetupRecovery />}
                 {step === 2 && (
                   <>
-                    <div ref={accountOptions} id="setup-account-options" className="empty:hidden">
-                      <AccountConsent onRequirementChange={setAccountChoiceRequired} />
-                    </div>
                     <div
                       ref={analyticsOptions}
                       id="setup-analytics-options"
@@ -276,9 +266,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
             {step === 2 && pendingOptions && (
               <button
                 type="button"
-                aria-controls={
-                  accountChoiceRequired ? 'setup-account-options' : 'setup-analytics-options'
-                }
+                aria-controls="setup-analytics-options"
                 className="ms-auto flex min-w-0 items-center gap-1.5 rounded-md px-1 text-start text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                 onClick={() => {
                   const region = pendingOptions.current;
@@ -290,7 +278,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
               >
                 <ArrowUpIcon aria-hidden="true" className="size-3.5 shrink-0" />
                 {t('setup.choose_to_continue', {
-                  section: t(accountChoiceRequired ? 'account.title' : 'consent.title'),
+                  section: t('consent.title'),
                 })}
               </button>
             )}

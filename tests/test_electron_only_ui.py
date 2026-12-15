@@ -56,17 +56,10 @@ def test_home_keeps_creation_actions_with_open_source_heading():
     home = (ROOT / "electron/src/renderer/src/features/home/home-page.tsx").read_text(
         encoding="utf-8"
     )
-    about = (ROOT / "electron/src/renderer/src/features/home/home-about.tsx").read_text(
-        encoding="utf-8"
-    )
     assert "t('nav.home')" in home
-    assert "<HomeAbout" in home
-    assert "t('homeUi.title')" in about
-    assert "t('homeUi.subtitle')" in about
-    assert "<HomeContributors" in about
+    assert "<HomeAbout" not in home
     for route in ("/clone", "/design", "/dub"):
         assert f"to: '{route}'" in home
-    assert "browser.open('https://voicestudio.sh')" in about
     assert "PanelLeftOpenIcon" not in home
 
 

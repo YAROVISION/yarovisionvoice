@@ -41,7 +41,6 @@ const routes = [
   '/settings/privacy',
   '/settings/permissions',
   '/settings/storage',
-  '/settings/support',
   '/settings/updates',
   '/settings/about',
   '/settings/diagnostics',

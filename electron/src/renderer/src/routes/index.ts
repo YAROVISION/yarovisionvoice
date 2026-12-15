@@ -287,11 +287,6 @@ export const usageRoute = createRoute({
   path: '/settings/usage',
   component: SettingsPage,
 });
-export const accountRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/settings/account',
-  component: SettingsPage,
-});
 export const privacyRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings/privacy',
@@ -305,17 +300,6 @@ export const permissionsRoute = createRoute({
 export const storageRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings/storage',
-  component: SettingsPage,
-});
-export const supportRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/settings/support',
-  validateSearch: (search: Record<string, unknown>): { compare?: boolean } => ({
-    compare: search.compare === true || search.compare === 'true' ? true : undefined,
-  }),
-  beforeLoad: ({ search }) => {
-    if (search.compare) throw redirect({ to: '/pro' });
-  },
   component: SettingsPage,
 });
 export const proRoute = createRoute({
@@ -348,11 +332,9 @@ export const routeTree = rootRoute.addChildren([
   diagnosticsRoute,
   openApiRoute,
   updatesRoute,
-  supportRoute,
   proRoute,
   storageRoute,
   privacyRoute,
-  accountRoute,
   permissionsRoute,
   performanceRoute,
   usageRoute,

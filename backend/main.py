@@ -1,6 +1,7 @@
 import importlib
 import os
 import sys
+from typing import cast
 
 # Ensure `backend/` is on sys.path so bare imports like `from core.config`
 # work regardless of how uvicorn is invoked:
@@ -111,7 +112,9 @@ from core.parent_liveness import arm_desktop_parent_watchdog  # noqa: E402
 # keeps even a non-UTF-8-able sink from ever raising.
 for _stream in (sys.stdout, sys.stderr):
     try:
-        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+        _reconfigure = getattr(_stream, "reconfigure", None)
+        if callable(_reconfigure):
+            _reconfigure(encoding="utf-8", errors="backslashreplace")
     except Exception:  # noqa: BLE001 — pythonw/frozen builds may lack reconfigure
         pass
 
@@ -171,10 +174,6 @@ _apply_auto_hf_endpoint()
 from services.hf_auth import apply_process_token_policy as _apply_hf_token_policy  # noqa: E402
 
 _apply_hf_token_policy()
-
-# Importing it removes Electron's account-bridge capability from os.environ, so
-# engine and tool subprocesses never inherit it.
-importlib.import_module("services.cloud_account")
 
 # ── cuDNN 8 library preload ─────────────────────────────────────────────
 # Moved into _phase_a_build (`native_preload` step, early-bind refactor): the
@@ -248,7 +247,7 @@ except Exception:
 # Prevent torchaudio from lazy-importing torchcodec (broken on some installs).
 # Proper fix = exclude torchcodec in pyproject.toml; this is a belt-and-braces guard.
 os.environ.setdefault("TORCHAUDIO_USE_TORCHCODEC", "0")
-sys.modules.setdefault("torchcodec", None)
+cast(dict[str, object], sys.modules).setdefault("torchcodec", None)
 
 import warnings
 import logging
@@ -431,7 +430,7 @@ from services import network_share
 # either inside the startup/shutdown paths — which run strictly after Phase A
 # — or None-guarded (the global exception handler's isinstance, which already
 # has the name-based fallback for the dual-module-identity case).
-ModelLoadInterruptedByShutdown = None
+ModelLoadInterruptedByShutdown: type[BaseException] | None = None
 model_loads_begin_shutdown = None
 idle_worker = None
 preload_model = None
@@ -456,9 +455,8 @@ from core.csrf import SAFE_HTTP_METHODS, cookie_csrf_allowed, origin_allowed
 
 
 def _env_flag(name: str, default: bool = False) -> bool:
-    missing = object()
-    configured = os.environ.get(name, missing)
-    if configured is missing:
+    configured = os.environ.get(name)
+    if configured is None:
         return default
     accepted = {word: True for word in ("1", "true", "yes", "on")}
     return accepted.get(configured.strip().casefold(), False)
@@ -509,7 +507,7 @@ def _capture_preload_ram_ok(min_free_bytes: int = 4 * 1024**3) -> bool:
     background load never pushes a small machine into swap. If free memory
     can't be measured, warm anyway (the load path has its own error handling)."""
     try:
-        import psutil
+        import psutil  # pyrefly: ignore
         return psutil.virtual_memory().available >= min_free_bytes
     except Exception:
         return True
@@ -855,7 +853,6 @@ def _phase_a_build_inner() -> None:
     from api.routers import mcp_bindings as _mcp_bindings_router  # noqa: E402
     from api.routers import telephony_twilio as _telephony_twilio_router  # noqa: E402
     from api.routers import calls as _calls_router  # noqa: E402
-    from api.routers import cloud_sync as _cloud_sync_router  # noqa: E402
     _router_modules.extend([
         api_activity,
         system, profiles, profile_images, exports, generation, voice_convert, sfx, dub_core, dub_generate,
@@ -865,7 +862,7 @@ def _phase_a_build_inner() -> None:
         openai_compat, elevenlabs_compat, tts_stream, marketplace, personas, sonitranslate,
         audiobook, longform_jobs, pronunciation, settings_router,
         media_tools_router, auth_router, _mcp_bindings_router,
-        _telephony_twilio_router, _calls_router, _cloud_sync_router,
+        _telephony_twilio_router, _calls_router,
     ])
     # Download-acceleration state, once, for triage-from-logs (FDL-03).
     try:
@@ -1136,7 +1133,8 @@ def _start_tts_preload(app: FastAPI) -> None:
 
     async def _preload_after_reconcile():
         await _await_profile_reconcile(app)
-        await preload_model()
+        if preload_model is not None:
+            await preload_model()
 
     app.state.preload_task = asyncio.create_task(_preload_after_reconcile())
 
@@ -1203,7 +1201,8 @@ async def _phase_b(app: FastAPI) -> None:
         logger.exception("Gatekeeper probe failed (non-fatal).")
     # #1174: arm model loads for THIS run — an in-process relaunch may carry a
     # stale shutting-down flag from a previous lifespan.
-    model_loads_reset_shutdown()
+    if model_loads_reset_shutdown is not None:
+        model_loads_reset_shutdown()
     from services.model_manager import begin_watermark_pool_lifecycle
     begin_watermark_pool_lifecycle()
     # Reapply an explicitly saved speed/quality profile after the local model
@@ -1221,7 +1220,7 @@ async def _phase_b(app: FastAPI) -> None:
         # opens, and a reconcile importing runtimes beside them races those
         # imports. The deferral is for the served app.
         await _await_profile_reconcile(app)
-    app.state.idle_task = asyncio.create_task(idle_worker())
+    app.state.idle_task = asyncio.create_task(idle_worker()) if idle_worker is not None else None
     app.state.worker_task = asyncio.create_task(task_manager.worker())
     # Batches a quit, crash or update restart cut short continue where they were.
     try:
@@ -1331,17 +1330,6 @@ async def _phase_b(app: FastAPI) -> None:
     app.state.mcp_task = mcp_task
     app.state.mcp_stop = mcp_stop
 
-    # YAROVISION voice Cloud settings sync: idles (no Cloud call) unless main hands
-    # out a token, i.e. the user is signed in with sync switched on.
-    from services.cloud_sync.service import get_service as _cloud_sync
-
-    async def _start_cloud_sync() -> None:
-        try:
-            await _cloud_sync().start()
-        except Exception:  # noqa: BLE001 — optional feature: never blocks start-up
-            logger.exception("cloud sync did not start")
-
-    app.state.cloud_sync_task = asyncio.create_task(_start_cloud_sync())
     if mcp_mounted:
         logger.info("MCP server mounted at /mcp")
     # Phone calls (opt-in): the separate loopback telephony listener resumes
@@ -1514,13 +1502,6 @@ async def _application_lifespan(app: FastAPI):
         model_loads_begin_shutdown()
     # Stop MCP first — signal its task to exit its own anyio context (correct
     # task-affinity), then bound the wait so a wedged manager can't hang exit.
-    if getattr(app.state, "cloud_sync_task", None) is not None:
-        from services.cloud_sync.service import get_service as _cloud_sync
-
-        try:
-            await asyncio.wait_for(_cloud_sync().stop(), timeout=5.0)
-        except Exception:  # noqa: BLE001
-            pass
     mcp_stop = getattr(app.state, "mcp_stop", None)
     mcp_task = getattr(app.state, "mcp_task", None)
     if mcp_stop is not None:
@@ -1874,7 +1855,7 @@ async def global_exception_handler(request: Request, exc: Exception):
     # never raises; a journal failure must not shadow the real error.
     from core import error_journal
     _entry = error_journal.record(
-        exc, route=str(request.url.path), trace=traceback.format_exc()
+        exc, route=request.url.path, trace=traceback.format_exc()
     )
     headers: dict[str, str] = _cors_headers_for(request)
     # #874: a model download that failed because the CONFIGURED Hugging Face
@@ -1891,7 +1872,8 @@ async def global_exception_handler(request: Request, exc: Exception):
         exc,
         fallback="YAROVISION voice hit an internal error; check the backend log for details.",
     )
-    content["error_class"] = _entry.get("error_class")
+    error_class = _entry.get("error_class")
+    content["error_class"] = error_class if isinstance(error_class, str) else "UNKNOWN"
     # The Python exception TYPE rides along with the taxonomy class. The class
     # is "UNKNOWN" for most failures, which made every such 500 render the same
     # fixed sentence AND the same report (#2917/#2916/#2688); the type name is
@@ -2098,7 +2080,7 @@ def _backend_marker_value() -> str:
     try:
         from core.version import APP_VERSION
 
-        return str(APP_VERSION)
+        return APP_VERSION
     except ImportError:
         return "unknown"
 

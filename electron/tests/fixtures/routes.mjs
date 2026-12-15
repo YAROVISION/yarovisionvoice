@@ -42,7 +42,6 @@ export const ROUTES = Object.freeze([
   '/settings/sharing',
   '/settings/credentials',
   '/settings/permissions',
-  '/settings/account',
   '/settings/privacy',
   '/settings/storage',
   '/settings/usage',
@@ -51,5 +50,4 @@ export const ROUTES = Object.freeze([
   '/settings/diagnostics',
   '/settings/openapi',
   '/settings/updates',
-  '/settings/support',
 ]);

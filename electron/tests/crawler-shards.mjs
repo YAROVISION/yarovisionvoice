@@ -36,7 +36,6 @@ export const ROUTE_WEIGHTS = {
   '/settings/storage': 5,
   '/settings/media': 4,
   '/settings/pronunciation': 3,
-  '/settings/support': 3,
   '/settings/credentials': 2,
   '/settings/models': 2,
 };

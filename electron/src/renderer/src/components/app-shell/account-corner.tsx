@@ -3,7 +3,6 @@ import { isMac } from '@/components/bridge';
 import { isBackendReachable } from '@shared/utils/backendStage';
 import type { BackendStage } from '../../../../preload/index.d';
 import { cn } from '@/lib/utils';
-import { AccountMenu } from './account-menu';
 import { SystemNotifications } from './system-notifications';
 import { UpdatePill } from './update-pill';
 
@@ -55,7 +54,6 @@ export function AccountCorner({ backendStage }: { backendStage: BackendStage }) 
       )}
     >
       {backendStage !== 'setup_required' && <UpdatePill />}
-      <AccountMenu />
       {backendStage !== 'setup_required' && backendStage !== 'installing' && (
         <SystemNotifications enabled={isBackendReachable(backendStage)} titlebar />
       )}
