@@ -4770,5 +4770,43 @@
     "download": "ZIP をダウンロード",
     "build": "ZIP パッケージを作成",
     "building": "パッケージ中..."
+  },
+  "batchAutomation": {
+    "section_title": "自動化と命名規則",
+    "preset_label": "バッチプリセット",
+    "preset_none": "カスタム（プリセットなし）",
+    "project_name_label": "バッチプロジェクト名",
+    "project_name_placeholder": "例: youtube_dub",
+    "naming_template_label": "出力ファイル名テンプレート",
+    "naming_preview": "プレビュー: {{name}}",
+    "new_preset_placeholder": "新しいプリセット名...",
+    "save_preset": "プリセットを保存",
+    "report_button": "実行レポート",
+    "report_title": "バッチ実行レポート",
+    "report_description": "JSON、CSV、または HTML 形式で概要レポートを生成してエクスポートします。",
+    "report_ready": "レポート準備完了",
+    "report_summary": "合計: {{total}} · 完了: {{done}} · 失敗: {{failed}}",
+    "report_generate": "レポートを生成",
+    "report_generating": "生成中..."
+  },
+  "revisions": {
+    "open_dialog": "バージョン履歴",
+    "title": "バージョン履歴",
+    "description": "音声を再生成せずに {{name}} のスナップショットを保存、比較、復元します。",
+    "label_placeholder": "バージョン名（例: v1 落ち着いた声）",
+    "note_placeholder": "任意のメモ...",
+    "create": "バージョンを保存",
+    "compare_title": "バージョンを比較",
+    "compare_from": "比較元バージョン",
+    "compare_to": "比較先バージョン",
+    "compare_button": "比較",
+    "compare_summary": "変更されたセグメント: {{segments}} · 設定: {{metadata}} · 音声 +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "このバージョンの音声ファイル {{count}} 件がディスクに見つかりません。",
+    "empty": "保存されたバージョンはまだありません。",
+    "restore": "復元",
+    "restored_notice": "v{{version}} に復元しました（自動バックアップを保存しました）。",
+    "source_user": "ユーザー",
+    "source_agent": "AI エージェント",
+    "source_auto_before_restore": "自動バックアップ"
   }
 }

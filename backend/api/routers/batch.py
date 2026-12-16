@@ -1039,6 +1039,9 @@ async def enqueue_batch_job(
     voice_id: Optional[str] = Form(None),
     preserve_bg: bool = Form(True),
     translation_provider: Optional[str] = Form(None),
+    naming_template: Optional[str] = Form(None),
+    project_name: Optional[str] = Form(None),
+    preset_id: Optional[str] = Form(None),
 ):
     """Enqueue a video for batch dubbing.
 
@@ -1127,6 +1130,9 @@ async def enqueue_batch_job(
         "voice_id": voice_id,
         "preserve_bg": preserve_bg,
         "translation_provider": provider,
+        "naming_template": (naming_template or "").strip() or None,
+        "project_name": (project_name or "").strip() or None,
+        "preset_id": (preset_id or "").strip() or None,
         "created_at": time.time(),
         "attempts": 1,
         "started_at": None,
@@ -1352,9 +1358,26 @@ def download_batch_output(job_id: str, lang: str):
     if not path or not os.path.exists(path):
         raise HTTPException(404, f"No output for language '{lang}'")
 
-    filename = portable_filename(f"{os.path.splitext(job['filename'])[0]}_{lang}.mp4", "output.mp4")
+    if job.get("naming_template"):
+        from services.batch_automation import resolve_output_filename
+
+        filename = resolve_output_filename(
+            job.get("naming_template"),
+            project=job.get("project_name") or "batch",
+            speaker=job.get("voice_id") or "default",
+            lang=lang,
+            index=int(job.get("attempts") or 1),
+            stem=os.path.splitext(job["filename"])[0],
+            ext=".mp4",
+        )
+    else:
+        filename = portable_filename(f"{os.path.splitext(job['filename'])[0]}_{lang}.mp4", "output.mp4")
     return FileResponse(
         path,
         media_type="video/mp4",
         filename=filename,
     )
+
+
+from api.routers.batch_automation import router as batch_automation_router  # noqa: E402
+router.include_router(batch_automation_router)

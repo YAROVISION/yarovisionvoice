@@ -110,6 +110,18 @@ _BASE_SCHEMA = """
         created_at REAL,
         updated_at REAL
     );
+    CREATE TABLE IF NOT EXISTS project_revisions (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL,
+        project_kind TEXT NOT NULL DEFAULT 'dub',
+        revision_number INTEGER NOT NULL,
+        label TEXT,
+        note TEXT,
+        source TEXT NOT NULL DEFAULT 'user',
+        state_json TEXT NOT NULL,
+        audio_refs_json TEXT NOT NULL DEFAULT '[]',
+        created_at REAL NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS export_history (
         id TEXT PRIMARY KEY,
         filename TEXT,
@@ -527,6 +539,7 @@ _PERF_INDEXES = (
     ("idx_generation_history_starred", "generation_history", ('starred', 'created_at'), "starred, created_at DESC"),
     ("idx_dub_history_created", "dub_history", ('created_at',), "created_at DESC"),
     ("idx_studio_projects_updated", "studio_projects", ('updated_at',), "updated_at DESC"),
+    ("idx_project_revisions_lookup", "project_revisions", ('project_id', 'revision_number'), "project_id, revision_number DESC"),
     ("idx_export_history_created", "export_history", ('created_at',), "created_at DESC"),
 )
 

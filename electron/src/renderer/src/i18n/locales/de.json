@@ -4770,5 +4770,43 @@
     "download": "ZIP herunterladen",
     "build": "ZIP-Paket erstellen",
     "building": "Wird gepackt..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatisierung & Benennung",
+    "preset_label": "Stapel-Voreinstellung",
+    "preset_none": "Benutzerdefiniert",
+    "project_name_label": "Stapel-Projektname",
+    "project_name_placeholder": "z. B. youtube_dub",
+    "naming_template_label": "Vorlage für Dateinamen",
+    "naming_preview": "Vorschau: {{name}}",
+    "new_preset_placeholder": "Name der neuen Voreinstellung...",
+    "save_preset": "Voreinstellung speichern",
+    "report_button": "Laufbericht",
+    "report_title": "Stapellauf-Bericht",
+    "report_description": "Zusammenfassenden Bericht als JSON, CSV oder HTML erstellen und exportieren.",
+    "report_ready": "Bericht bereit",
+    "report_summary": "Gesamt: {{total}} · Fertig: {{done}} · Fehlgeschlagen: {{failed}}",
+    "report_generate": "Bericht erstellen",
+    "report_generating": "Wird erstellt..."
+  },
+  "revisions": {
+    "open_dialog": "Versionsverlauf",
+    "title": "Versionsverlauf",
+    "description": "Snapshots für {{name}} speichern, vergleichen und ohne Neugenerierung wiederherstellen.",
+    "label_placeholder": "Versionsname (z. B. v1 ruhige Stimme)",
+    "note_placeholder": "Optionale Notiz...",
+    "create": "Version speichern",
+    "compare_title": "Versionen vergleichen",
+    "compare_from": "Basisversion",
+    "compare_to": "Zielversion",
+    "compare_button": "Vergleichen",
+    "compare_summary": "Segmente geändert: {{segments}} · Einstellungen: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} Audiodateien dieser Version fehlen auf der Festplatte.",
+    "empty": "Noch keine gespeicherten Versionen.",
+    "restore": "Wiederherstellen",
+    "restored_notice": "Auf v{{version}} wiederhergestellt (Sicherung wurde erstellt).",
+    "source_user": "Benutzer",
+    "source_agent": "KI-Agent",
+    "source_auto_before_restore": "Auto-Backup"
   }
 }

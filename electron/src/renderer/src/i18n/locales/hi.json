@@ -4770,5 +4770,43 @@
     "download": "ZIP डाउनलोड करें",
     "build": "ZIP पैकेज बनाएं",
     "building": "पैक किया जा रहा है..."
+  },
+  "batchAutomation": {
+    "section_title": "स्वचालन और नामकरण",
+    "preset_label": "बैच प्रीसेट",
+    "preset_none": "कस्टम (कोई प्रीसेट नहीं)",
+    "project_name_label": "बैच प्रोजेक्ट नाम",
+    "project_name_placeholder": "जैसे youtube_dub",
+    "naming_template_label": "आउटपुट फ़ाइलनाम टेम्पलेट",
+    "naming_preview": "पूर्वावलोकन: {{name}}",
+    "new_preset_placeholder": "नया प्रीसेट नाम...",
+    "save_preset": "प्रीसेट सहेजें",
+    "report_button": "रन रिपोर्ट",
+    "report_title": "बैच रन रिपोर्ट",
+    "report_description": "JSON, CSV या HTML प्रारूप में सारांश रिपोर्ट बनाएं और निर्यात करें।",
+    "report_ready": "रिपोर्ट तैयार है",
+    "report_summary": "कुल: {{total}} · पूर्ण: {{done}} · विफल: {{failed}}",
+    "report_generate": "रिपोर्ट बनाएं",
+    "report_generating": "बनाया जा रहा है..."
+  },
+  "revisions": {
+    "open_dialog": "संस्करण इतिहास",
+    "title": "संस्करण इतिहास",
+    "description": "ऑडियो दोबारा बनाए बिना {{name}} के स्नैपशॉट सहेजें, तुलना करें और पुनर्स्थापित करें।",
+    "label_placeholder": "संस्करण नाम (जैसे v1 शांत आवाज़)",
+    "note_placeholder": "वैकल्पिक नोट...",
+    "create": "संस्करण सहेजें",
+    "compare_title": "संस्करणों की तुलना करें",
+    "compare_from": "आधार संस्करण",
+    "compare_to": "लक्ष्य संस्करण",
+    "compare_button": "तुलना करें",
+    "compare_summary": "बदले गए खंड: {{segments}} · सेटिंग्स: {{metadata}} · ऑडियो +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "इस संस्करण की {{count}} ऑडियो फ़ाइलें डिस्क पर नहीं मिलीं।",
+    "empty": "अभी तक कोई सहेजा गया संस्करण नहीं है।",
+    "restore": "पुनर्स्थापित करें",
+    "restored_notice": "v{{version}} पर पुनर्स्थापित किया गया (स्वचालित बैकअप सहेजा गया)।",
+    "source_user": "उपयोगकर्ता",
+    "source_agent": "AI एजेंट",
+    "source_auto_before_restore": "ऑटो बैकअप"
   }
 }

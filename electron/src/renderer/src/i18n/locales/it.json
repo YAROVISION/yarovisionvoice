@@ -4772,5 +4772,43 @@
     "download": "Scarica ZIP",
     "build": "Crea pacchetto ZIP",
     "building": "Impacchettamento..."
+  },
+  "batchAutomation": {
+    "section_title": "Automazione e denominazione",
+    "preset_label": "Preset batch",
+    "preset_none": "Personalizzato (nessun preset)",
+    "project_name_label": "Nome progetto batch",
+    "project_name_placeholder": "es. youtube_dub",
+    "naming_template_label": "Modello nome file di output",
+    "naming_preview": "Anteprima: {{name}}",
+    "new_preset_placeholder": "Nome nuovo preset...",
+    "save_preset": "Salva preset",
+    "report_button": "Report esecuzione",
+    "report_title": "Report esecuzione batch",
+    "report_description": "Genera ed esporta un report riepilogativo in formato JSON, CSV o HTML.",
+    "report_ready": "Report pronto",
+    "report_summary": "Totale: {{total}} · Completati: {{done}} · Falliti: {{failed}}",
+    "report_generate": "Genera report",
+    "report_generating": "Generazione..."
+  },
+  "revisions": {
+    "open_dialog": "Cronologia versioni",
+    "title": "Cronologia versioni",
+    "description": "Salva, confronta e ripristina gli snapshot di {{name}} senza rigenerare l'audio.",
+    "label_placeholder": "Nome versione (es. v1 voce calma)",
+    "note_placeholder": "Nota facoltativa...",
+    "create": "Salva versione",
+    "compare_title": "Confronta versioni",
+    "compare_from": "Versione base",
+    "compare_to": "Versione destinazione",
+    "compare_button": "Confronta",
+    "compare_summary": "Segmenti modificati: {{segments}} · Impostazioni: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} file audio di questa versione mancano sul disco.",
+    "empty": "Nessuna versione salvata.",
+    "restore": "Ripristina",
+    "restored_notice": "Ripristinato a v{{version}} (backup automatico salvato).",
+    "source_user": "Utente",
+    "source_agent": "Agente IA",
+    "source_auto_before_restore": "Backup auto"
   }
 }

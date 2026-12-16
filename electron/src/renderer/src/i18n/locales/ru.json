@@ -4802,5 +4802,43 @@
     "download": "Скачать ZIP",
     "build": "Создать ZIP-пакет",
     "building": "Упаковка..."
+  },
+  "batchAutomation": {
+    "section_title": "Автоматизация и именование",
+    "preset_label": "Пресет пакета",
+    "preset_none": "Пользовательские настройки",
+    "project_name_label": "Название пакетного проекта",
+    "project_name_placeholder": "напр. youtube_dub",
+    "naming_template_label": "Шаблон имён файлов",
+    "naming_preview": "Пример: {{name}}",
+    "new_preset_placeholder": "Название нового пресета...",
+    "save_preset": "Сохранить пресет",
+    "report_button": "Отчёт запуска",
+    "report_title": "Отчёт пакетного запуска",
+    "report_description": "Сформируйте и экспортируйте сводный отчёт в формате JSON, CSV или HTML.",
+    "report_ready": "Отчёт готов",
+    "report_summary": "Всего: {{total}} · Готово: {{done}} · Ошибки: {{failed}}",
+    "report_generate": "Сформировать отчёт",
+    "report_generating": "Формирование..."
+  },
+  "revisions": {
+    "open_dialog": "История версий",
+    "title": "История версий",
+    "description": "Сохраняйте, сравнивайте и восстанавливайте снимки {{name}} без повторной генерации аудио.",
+    "label_placeholder": "Название версии (напр. v1 спокойный голос)",
+    "note_placeholder": "Необязательная заметка...",
+    "create": "Сохранить версию",
+    "compare_title": "Сравнение версий",
+    "compare_from": "Базовая версия",
+    "compare_to": "Целевая версия",
+    "compare_button": "Сравнить",
+    "compare_summary": "Изменено сегментов: {{segments}} · Настроек: {{metadata}} · Аудио +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} аудиофайлов этой версии отсутствуют на диске.",
+    "empty": "Сохранённых версий пока нет.",
+    "restore": "Восстановить",
+    "restored_notice": "Восстановлено до v{{version}} (предыдущее состояние сохранено автоматически).",
+    "source_user": "Пользователь",
+    "source_agent": "ИИ-агент",
+    "source_auto_before_restore": "Авто-бекап"
   }
 }

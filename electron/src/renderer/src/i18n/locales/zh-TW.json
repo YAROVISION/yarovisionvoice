@@ -4770,5 +4770,43 @@
     "download": "下載 ZIP",
     "build": "建立 ZIP 交付套件",
     "building": "正在打包..."
+  },
+  "batchAutomation": {
+    "section_title": "自動化與命名",
+    "preset_label": "批次處理預設",
+    "preset_none": "自訂（無預設）",
+    "project_name_label": "批次專案名稱",
+    "project_name_placeholder": "例如 youtube_dub",
+    "naming_template_label": "輸出檔名範本",
+    "naming_preview": "預覽：{{name}}",
+    "new_preset_placeholder": "新預設名稱...",
+    "save_preset": "儲存預設",
+    "report_button": "執行報告",
+    "report_title": "批次執行報告",
+    "report_description": "產生並匯出 JSON、CSV 或 HTML 格式的摘要報告。",
+    "report_ready": "報告已就緒",
+    "report_summary": "總計：{{total}} · 完成：{{done}} · 失敗：{{failed}}",
+    "report_generate": "產生報告",
+    "report_generating": "正在產生..."
+  },
+  "revisions": {
+    "open_dialog": "版本歷史",
+    "title": "版本歷史",
+    "description": "儲存、比較並還原 {{name}} 的快照，無需重新產生音訊。",
+    "label_placeholder": "版本標籤（例如 v1 平穩聲音）",
+    "note_placeholder": "選填備註...",
+    "create": "儲存版本",
+    "compare_title": "比較版本",
+    "compare_from": "基準版本",
+    "compare_to": "目標版本",
+    "compare_button": "比較",
+    "compare_summary": "變更片段：{{segments}} · 設定：{{metadata}} · 音訊 +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "此版本有 {{count}} 個音訊檔案在磁碟上遺失。",
+    "empty": "尚無儲存的版本。",
+    "restore": "還原",
+    "restored_notice": "已還原至 v{{version}}（已自動備份先前狀態）。",
+    "source_user": "使用者",
+    "source_agent": "AI 代理人",
+    "source_auto_before_restore": "自動備份"
   }
 }

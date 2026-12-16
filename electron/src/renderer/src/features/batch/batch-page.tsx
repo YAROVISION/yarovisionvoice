@@ -6,6 +6,7 @@ import {
   CircleIcon,
   Clock3Icon,
   DownloadIcon,
+  FileSpreadsheetIcon,
   FilmIcon,
   LanguagesIcon,
   LayersIcon,
@@ -52,6 +53,8 @@ import {
 } from '../projects/preflight-client';
 import { ProjectPreflightDialog } from '../projects/project-preflight-panel';
 import type { PreflightIssue, PreflightReport } from '@shared/api/preflight';
+import { BatchAutomationControls, BatchReportDialog } from './batch-automation-controls';
+import { DEFAULT_NAMING_TEMPLATE, type BatchPreset } from '@shared/api/batch-automation';
 const languageOptions = TRANSLATION_TARGET_LABELS;
 const exportKey = (job: BatchJob, lang: string) => `${job.id}:${lang}`;
 
@@ -80,6 +83,10 @@ export function BatchPage() {
   const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
   const [preflightLoading, setPreflightLoading] = useState(false);
   const [preflightError, setPreflightError] = useState<string | null>(null);
+  const [projectName, setProjectName] = useState('');
+  const [namingTemplate, setNamingTemplate] = useState(DEFAULT_NAMING_TEMPLATE);
+  const [selectedPresetId, setSelectedPresetId] = useState('');
+  const [reportOpen, setReportOpen] = useState(false);
   const exports = usePendingKeys();
   const addFiles = (selected: File[]) => {
     const videos = selected.filter(
@@ -135,6 +142,11 @@ export function BatchPage() {
             name: file.name,
             message: describeError(cause),
           });
+        },
+        {
+          namingTemplate,
+          projectName,
+          presetId: selectedPresetId || undefined,
         },
       );
       setFiles(failed);
@@ -410,6 +422,29 @@ export function BatchPage() {
             </SettingRow>
           </section>
           <EngineNotice operation="batch" />
+          <BatchAutomationControls
+            projectName={projectName}
+            onProjectNameChange={setProjectName}
+            namingTemplate={namingTemplate}
+            onNamingTemplateChange={setNamingTemplate}
+            selectedPresetId={selectedPresetId}
+            onSelectPreset={(preset: BatchPreset | null) => {
+              if (!preset) {
+                setSelectedPresetId('');
+                return;
+              }
+              setSelectedPresetId(preset.id);
+              if (preset.project_name) setProjectName(preset.project_name);
+              if (preset.naming_template) setNamingTemplate(preset.naming_template);
+              if (preset.voice_id != null) setVoice(preset.voice_id);
+              setPreserve(preset.separate_background);
+              if (preset.target_langs.length) setLangs(preset.target_langs);
+            }}
+            langs={langs}
+            voiceId={voice}
+            preserveBg={preserve}
+            disabled={busy}
+          />
           <WatchFolder
             langs={langs.map((label) => translationTargetCode(label)!)}
             voiceId={voice}
@@ -449,6 +484,14 @@ export function BatchPage() {
             >
               <ShieldCheckIcon />
               {t('preflight.run_check')}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setReportOpen(true)}
+            >
+              <FileSpreadsheetIcon />
+              {t('batchAutomation.report_button')}
             </Button>
             <Button
               variant="ghost"
@@ -520,6 +563,14 @@ export function BatchPage() {
         error={preflightError}
         onRecheck={() => void openPreflight()}
         onIssueAction={handlePreflightAction}
+      />
+      <BatchReportDialog
+        open={reportOpen}
+        onOpenChange={setReportOpen}
+        jobIds={(jobs.data ?? []).map((j) => j.id)}
+        projectName={projectName || t('nav.batch_dub')}
+        presetId={selectedPresetId}
+        namingTemplate={namingTemplate}
       />
     </div>
   );

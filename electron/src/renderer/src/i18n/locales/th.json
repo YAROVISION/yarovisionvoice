@@ -4770,5 +4770,43 @@
     "download": "ดาวน์โหลด ZIP",
     "build": "สร้างแพ็กเกจ ZIP",
     "building": "กำลังแพ็ก..."
+  },
+  "batchAutomation": {
+    "section_title": "ระบบอัตโนมัติและการตั้งชื่อ",
+    "preset_label": "พรีเซ็ตแบตช์",
+    "preset_none": "กำหนดเอง (ไม่ใช้พรีเซ็ต)",
+    "project_name_label": "ชื่อโปรเจกต์แบตช์",
+    "project_name_placeholder": "เช่น youtube_dub",
+    "naming_template_label": "เทมเพลตชื่อไฟล์ผลลัพธ์",
+    "naming_preview": "ตัวอย่าง: {{name}}",
+    "new_preset_placeholder": "ชื่อพรีเซ็ตใหม่...",
+    "save_preset": "บันทึกพรีเซ็ต",
+    "report_button": "รายงานการรัน",
+    "report_title": "รายงานการรันแบบแบตช์",
+    "report_description": "สร้างและส่งออกรายงานสรุปในรูปแบบ JSON, CSV หรือ HTML",
+    "report_ready": "รายงานพร้อมแล้ว",
+    "report_summary": "ทั้งหมด: {{total}} · สำเร็จ: {{done}} · ล้มเหลว: {{failed}}",
+    "report_generate": "สร้างรายงาน",
+    "report_generating": "กำลังสร้าง..."
+  },
+  "revisions": {
+    "open_dialog": "ประวัติเวอร์ชัน",
+    "title": "ประวัติเวอร์ชัน",
+    "description": "บันทึก เปรียบเทียบ และกู้คืนสแนปช็อตของ {{name}} โดยไม่ต้องสร้างเสียงใหม่",
+    "label_placeholder": "ชื่อเวอร์ชัน (เช่น v1 เสียงนุ่มนวล)",
+    "note_placeholder": "บันทึกเพิ่มเติม...",
+    "create": "บันทึกเวอร์ชัน",
+    "compare_title": "เปรียบเทียบเวอร์ชัน",
+    "compare_from": "เวอร์ชันหลัก",
+    "compare_to": "เวอร์ชันเป้าหมาย",
+    "compare_button": "เปรียบเทียบ",
+    "compare_summary": "ส่วนที่เปลี่ยน: {{segments}} · การตั้งค่า: {{metadata}} · เสียง +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "ไม่พบไฟล์เสียง {{count}} ไฟล์ของเวอร์ชันนี้บนดิสก์",
+    "empty": "ยังไม่มีเวอร์ชันที่บันทึกไว้",
+    "restore": "กู้คืน",
+    "restored_notice": "กู้คืนเป็น v{{version}} แล้ว (บันทึกข้อมูลสำรองอัตโนมัติแล้ว)",
+    "source_user": "ผู้ใช้",
+    "source_agent": "เอเจนต์ AI",
+    "source_auto_before_restore": "สำรองอัตโนมัติ"
   }
 }

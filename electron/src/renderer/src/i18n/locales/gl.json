@@ -4770,5 +4770,43 @@
     "download": "Descargar ZIP",
     "build": "Crear paquete ZIP",
     "building": "Empaquetando..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatización e nomeamento",
+    "preset_label": "Preaxuste de lote",
+    "preset_none": "Personalizado (sen preaxuste)",
+    "project_name_label": "Nome do proxecto de lote",
+    "project_name_placeholder": "p. ex. youtube_dub",
+    "naming_template_label": "Modelo de nomes de saída",
+    "naming_preview": "Vista previa: {{name}}",
+    "new_preset_placeholder": "Nome do novo preaxuste...",
+    "save_preset": "Gardar preaxuste",
+    "report_button": "Informe de execución",
+    "report_title": "Informe de execución por lotes",
+    "report_description": "Xera e exporta un informe resumo en formato JSON, CSV ou HTML.",
+    "report_ready": "Informe listo",
+    "report_summary": "Total: {{total}} · Feitos: {{done}} · Fallidos: {{failed}}",
+    "report_generate": "Xerar informe",
+    "report_generating": "Xerando..."
+  },
+  "revisions": {
+    "open_dialog": "Historial de versións",
+    "title": "Historial de versións",
+    "description": "Garda, compara e restaura instantáneas de {{name}} sen rexenerar o audio.",
+    "label_placeholder": "Etiqueta da versión (p. ex. v1 voz tranquila)",
+    "note_placeholder": "Nota opcional...",
+    "create": "Gardar versión",
+    "compare_title": "Comparar versións",
+    "compare_from": "Versión base",
+    "compare_to": "Versión destino",
+    "compare_button": "Comparar",
+    "compare_summary": "Segmentos cambiados: {{segments}} · Axustes: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "Faltan {{count}} ficheiros de audio desta versión no disco.",
+    "empty": "Aínda non hai versións gardadas.",
+    "restore": "Restaurar",
+    "restored_notice": "Restaurado a v{{version}} (gardouse unha copia automática).",
+    "source_user": "Usuario",
+    "source_agent": "Axente IA",
+    "source_auto_before_restore": "Copia automática"
   }
 }

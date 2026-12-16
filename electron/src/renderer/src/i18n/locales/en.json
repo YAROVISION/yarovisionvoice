@@ -4770,5 +4770,43 @@
     "download": "Download ZIP",
     "build": "Create ZIP package",
     "building": "Packaging..."
+  },
+  "batchAutomation": {
+    "section_title": "Automation & naming",
+    "preset_label": "Batch preset",
+    "preset_none": "Custom (no preset)",
+    "project_name_label": "Batch project name",
+    "project_name_placeholder": "e.g. youtube_dub",
+    "naming_template_label": "Output filename template",
+    "naming_preview": "Preview: {{name}}",
+    "new_preset_placeholder": "New preset name...",
+    "save_preset": "Save preset",
+    "report_button": "Run report",
+    "report_title": "Batch run report",
+    "report_description": "Generate and export a summary report in JSON, CSV, or HTML format.",
+    "report_ready": "Report ready",
+    "report_summary": "Total: {{total}} · Done: {{done}} · Failed: {{failed}}",
+    "report_generate": "Generate report",
+    "report_generating": "Generating..."
+  },
+  "revisions": {
+    "open_dialog": "Revision history",
+    "title": "Revision history",
+    "description": "Save, compare, and restore snapshots for {{name}} without regenerating audio.",
+    "label_placeholder": "Version label (e.g. v1 calm voice)",
+    "note_placeholder": "Optional note...",
+    "create": "Save revision",
+    "compare_title": "Compare revisions",
+    "compare_from": "Base revision",
+    "compare_to": "Target revision",
+    "compare_button": "Compare",
+    "compare_summary": "Segments changed: {{segments}} · Settings changed: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} audio files from this revision are missing on disk.",
+    "empty": "No saved revisions yet.",
+    "restore": "Restore",
+    "restored_notice": "Restored to v{{version}} (a backup of the previous state was saved).",
+    "source_user": "User",
+    "source_agent": "AI Agent",
+    "source_auto_before_restore": "Auto backup"
   }
 }

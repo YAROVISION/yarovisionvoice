@@ -1491,6 +1491,99 @@ def create_mcp_server(app=None):
         except Exception as exc:
             return _request_failure(exc)
 
+    @mcp.tool(title="List batch presets", annotations=read_only)
+    async def list_batch_presets() -> str:
+        """List saved batch processing presets (target languages, voice, naming template). Read-only."""
+        data, err = await _read_json("/batch/presets")
+        return err or json.dumps(_scrubbed(data))
+
+    @mcp.tool(title="Create batch run report", annotations=creates)
+    async def create_batch_report(
+        job_ids: list[str] | None = None,
+        project_name: str | None = None,
+        preset_id: str | None = None,
+        naming_template: str | None = None,
+    ) -> str:
+        """Generate a JSON/CSV/HTML summary report for batch jobs and return the JSON report.
+
+        Args:
+            job_ids: Optional list of batch job IDs (omit to include recent jobs).
+            project_name: Optional project name for the report header and output filenames.
+            preset_id: Optional saved batch preset ID.
+            naming_template: Optional output filename template (e.g. "{project}_{speaker}_{index}").
+        """
+        payload: dict = {}
+        if job_ids is not None:
+            payload["job_ids"] = job_ids
+        if project_name is not None:
+            payload["project_name"] = project_name
+        if preset_id is not None:
+            payload["preset_id"] = preset_id
+        if naming_template is not None:
+            payload["naming_template"] = naming_template
+        try:
+            data = await _submit_json("/batch/reports", payload)
+            return json.dumps(_scrubbed(data))
+        except Exception as exc:
+            return _request_failure(exc)
+
+    @mcp.tool(title="List project revisions", annotations=read_only)
+    async def list_project_revisions(project_id: str) -> str:
+        """List saved revision snapshots for a project (newest first). Read-only."""
+        if not _SAFE_AUDIO_ID.fullmatch(project_id or ""):
+            return json.dumps({"error": "project_id must be 1-64 letters, digits, '-' or '_'"})
+        data, err = await _read_json(f"/projects/{project_id}/revisions")
+        return err or json.dumps(_scrubbed(data))
+
+    @mcp.tool(title="Create project revision", annotations=creates)
+    async def create_project_revision(
+        project_id: str,
+        label: str | None = None,
+        note: str | None = None,
+        kind: str = "dub",
+    ) -> str:
+        """Save a checkpoint revision snapshot for a project before making edits."""
+        if not _SAFE_AUDIO_ID.fullmatch(project_id or ""):
+            return json.dumps({"error": "project_id must be 1-64 letters, digits, '-' or '_'"})
+        if kind not in ("dub", "audiobook", "stories"):
+            return json.dumps({"error": "kind must be 'dub', 'audiobook', or 'stories'"})
+        payload: dict = {"kind": kind, "source": "agent"}
+        if label is not None:
+            payload["label"] = label
+        if note is not None:
+            payload["note"] = note
+        try:
+            data = await _submit_json(f"/projects/{project_id}/revisions", payload)
+            return json.dumps(_scrubbed(data))
+        except Exception as exc:
+            return _request_failure(exc)
+
+    @mcp.tool(title="Compare project revisions", annotations=read_only)
+    async def compare_project_revisions(
+        project_id: str,
+        from_id: str,
+        to_id: str,
+    ) -> str:
+        """Compare two saved revisions of a project and return the structural diff. Read-only."""
+        if not _SAFE_AUDIO_ID.fullmatch(project_id or ""):
+            return json.dumps({"error": "project_id must be 1-64 letters, digits, '-' or '_'"})
+        data, err = await _read_json(
+            f"/projects/{project_id}/revisions/compare",
+            {"from_id": from_id, "to_id": to_id},
+        )
+        return err or json.dumps(_scrubbed(data))
+
+    @mcp.tool(title="Restore project revision", annotations=creates)
+    async def restore_project_revision(project_id: str, revision_id: str) -> str:
+        """Restore a project to a saved revision (auto-creates a backup of current state first)."""
+        if not _SAFE_AUDIO_ID.fullmatch(project_id or ""):
+            return json.dumps({"error": "project_id must be 1-64 letters, digits, '-' or '_'"})
+        try:
+            data = await _submit_json(f"/projects/{project_id}/revisions/{revision_id}/restore", {})
+            return json.dumps(_scrubbed(data))
+        except Exception as exc:
+            return _request_failure(exc)
+
     @mcp.tool(title="List generation history", annotations=read_only)
     async def list_history(limit: int = 20) -> str:
         """List recent speech generations (newest first), without audio bytes.

@@ -4770,5 +4770,43 @@
     "download": "Tải xuống ZIP",
     "build": "Tạo gói ZIP",
     "building": "Đang đóng gói..."
+  },
+  "batchAutomation": {
+    "section_title": "Tự động hóa & đặt tên",
+    "preset_label": "Cấu hình sẵn hàng loạt",
+    "preset_none": "Tùy chỉnh (không dùng mẫu)",
+    "project_name_label": "Tên dự án hàng loạt",
+    "project_name_placeholder": "vd: youtube_dub",
+    "naming_template_label": "Mẫu tên tệp đầu ra",
+    "naming_preview": "Xem trước: {{name}}",
+    "new_preset_placeholder": "Tên cấu hình mới...",
+    "save_preset": "Lưu cấu hình",
+    "report_button": "Báo cáo chạy",
+    "report_title": "Báo cáo chạy hàng loạt",
+    "report_description": "Tạo và xuất báo cáo tóm tắt ở định dạng JSON, CSV hoặc HTML.",
+    "report_ready": "Báo cáo đã sẵn sàng",
+    "report_summary": "Tổng: {{total}} · Xong: {{done}} · Lỗi: {{failed}}",
+    "report_generate": "Tạo báo cáo",
+    "report_generating": "Đang tạo..."
+  },
+  "revisions": {
+    "open_dialog": "Lịch sử phiên bản",
+    "title": "Lịch sử phiên bản",
+    "description": "Lưu, so sánh và khôi phục bản chụp của {{name}} mà không cần tạo lại âm thanh.",
+    "label_placeholder": "Tên phiên bản (vd: v1 giọng trầm)",
+    "note_placeholder": "Ghi chú tùy chọn...",
+    "create": "Lưu phiên bản",
+    "compare_title": "So sánh phiên bản",
+    "compare_from": "Phiên bản gốc",
+    "compare_to": "Phiên bản đích",
+    "compare_button": "So sánh",
+    "compare_summary": "Đoạn thay đổi: {{segments}} · Cài đặt: {{metadata}} · Âm thanh +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} tệp âm thanh của phiên bản này bị thiếu trên đĩa.",
+    "empty": "Chưa có phiên bản nào được lưu.",
+    "restore": "Khôi phục",
+    "restored_notice": "Đã khôi phục về v{{version}} (đã lưu bản sao lưu tự động).",
+    "source_user": "Người dùng",
+    "source_agent": "Tác nhân AI",
+    "source_auto_before_restore": "Sao lưu tự động"
   }
 }

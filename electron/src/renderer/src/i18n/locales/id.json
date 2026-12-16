@@ -4770,5 +4770,43 @@
     "download": "Unduh ZIP",
     "build": "Buat paket ZIP",
     "building": "Mengemas..."
+  },
+  "batchAutomation": {
+    "section_title": "Otomatisasi & penamaan",
+    "preset_label": "Preset batch",
+    "preset_none": "Kustom (tanpa preset)",
+    "project_name_label": "Nama proyek batch",
+    "project_name_placeholder": "mis. youtube_dub",
+    "naming_template_label": "Templat nama file output",
+    "naming_preview": "Pratinjau: {{name}}",
+    "new_preset_placeholder": "Nama preset baru...",
+    "save_preset": "Simpan preset",
+    "report_button": "Laporan proses",
+    "report_title": "Laporan proses batch",
+    "report_description": "Buat dan ekspor laporan ringkasan dalam format JSON, CSV, atau HTML.",
+    "report_ready": "Laporan siap",
+    "report_summary": "Total: {{total}} · Selesai: {{done}} · Gagal: {{failed}}",
+    "report_generate": "Buat laporan",
+    "report_generating": "Membuat..."
+  },
+  "revisions": {
+    "open_dialog": "Riwayat revisi",
+    "title": "Riwayat revisi",
+    "description": "Simpan, bandingkan, dan pulihkan snapshot {{name}} tanpa membuat ulang audio.",
+    "label_placeholder": "Label versi (mis. v1 suara tenang)",
+    "note_placeholder": "Catatan opsional...",
+    "create": "Simpan revisi",
+    "compare_title": "Bandingkan revisi",
+    "compare_from": "Revisi dasar",
+    "compare_to": "Revisi target",
+    "compare_button": "Bandingkan",
+    "compare_summary": "Segmen berubah: {{segments}} · Pengaturan: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} file audio dari revisi ini tidak ditemukan di disk.",
+    "empty": "Belum ada revisi yang disimpan.",
+    "restore": "Pulihkan",
+    "restored_notice": "Dipulihkan ke v{{version}} (cadangan otomatis telah disimpan).",
+    "source_user": "Pengguna",
+    "source_agent": "Agen AI",
+    "source_auto_before_restore": "Cadangan otomatis"
   }
 }

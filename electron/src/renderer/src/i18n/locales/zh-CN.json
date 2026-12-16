@@ -4770,5 +4770,43 @@
     "download": "下载 ZIP",
     "build": "创建 ZIP 交付包",
     "building": "正在打包..."
+  },
+  "batchAutomation": {
+    "section_title": "自动化与命名",
+    "preset_label": "批处理预设",
+    "preset_none": "自定义（无预设）",
+    "project_name_label": "批处理项目名称",
+    "project_name_placeholder": "例如 youtube_dub",
+    "naming_template_label": "输出文件名模板",
+    "naming_preview": "预览：{{name}}",
+    "new_preset_placeholder": "新预设名称...",
+    "save_preset": "保存预设",
+    "report_button": "运行报告",
+    "report_title": "批处理运行报告",
+    "report_description": "生成并导出 JSON、CSV 或 HTML 格式的汇总报告。",
+    "report_ready": "报告已就绪",
+    "report_summary": "总计：{{total}} · 完成：{{done}} · 失败：{{failed}}",
+    "report_generate": "生成报告",
+    "report_generating": "正在生成..."
+  },
+  "revisions": {
+    "open_dialog": "版本历史",
+    "title": "版本历史",
+    "description": "保存、对比并恢复 {{name}} 的快照，无需重新生成音频。",
+    "label_placeholder": "版本标签（例如 v1 平稳声音）",
+    "note_placeholder": "可选备注...",
+    "create": "保存版本",
+    "compare_title": "对比版本",
+    "compare_from": "基准版本",
+    "compare_to": "目标版本",
+    "compare_button": "对比",
+    "compare_summary": "变更片段：{{segments}} · 设置：{{metadata}} · 音频 +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "此版本有 {{count}} 个音频文件在磁盘上缺失。",
+    "empty": "暂无保存的版本。",
+    "restore": "恢复",
+    "restored_notice": "已恢复到 v{{version}}（已自动备份当前状态）。",
+    "source_user": "用户",
+    "source_agent": "AI 智能体",
+    "source_auto_before_restore": "自动备份"
   }
 }

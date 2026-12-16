@@ -4770,5 +4770,43 @@
     "download": "Ladda ner ZIP",
     "build": "Skapa ZIP-paket",
     "building": "Packar..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatisering & namngivning",
+    "preset_label": "Batch-förinställning",
+    "preset_none": "Anpassad (ingen förinställning)",
+    "project_name_label": "Batch-projektnamn",
+    "project_name_placeholder": "t.ex. youtube_dub",
+    "naming_template_label": "Mall för filnamn",
+    "naming_preview": "Förhandsvisning: {{name}}",
+    "new_preset_placeholder": "Nytt förinställningsnamn...",
+    "save_preset": "Spara förinställning",
+    "report_button": "Körningsrapport",
+    "report_title": "Batch-körningsrapport",
+    "report_description": "Skapa och exportera en sammanfattande rapport i JSON-, CSV- eller HTML-format.",
+    "report_ready": "Rapport klar",
+    "report_summary": "Totalt: {{total}} · Klara: {{done}} · Misslyckade: {{failed}}",
+    "report_generate": "Skapa rapport",
+    "report_generating": "Skapar..."
+  },
+  "revisions": {
+    "open_dialog": "Versionshistorik",
+    "title": "Versionshistorik",
+    "description": "Spara, jämför och återställ ögonblicksbilder för {{name}} utan att generera om ljud.",
+    "label_placeholder": "Versionsetikett (t.ex. v1 lugn röst)",
+    "note_placeholder": "Valfri anteckning...",
+    "create": "Spara version",
+    "compare_title": "Jämför versioner",
+    "compare_from": "Basversion",
+    "compare_to": "Målversion",
+    "compare_button": "Jämför",
+    "compare_summary": "Ändrade segment: {{segments}} · Inställningar: {{metadata}} · Ljud +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} ljudfiler från denna version saknas på disken.",
+    "empty": "Inga sparade versioner än.",
+    "restore": "Återställ",
+    "restored_notice": "Återställd till v{{version}} (en automatisk säkerhetskopia sparades).",
+    "source_user": "Användare",
+    "source_agent": "AI-agent",
+    "source_auto_before_restore": "Auto-backup"
   }
 }

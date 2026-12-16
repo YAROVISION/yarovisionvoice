@@ -4772,5 +4772,43 @@
     "download": "Télécharger le ZIP",
     "build": "Créer le paquet ZIP",
     "building": "Empaquetage..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatisation et nommage",
+    "preset_label": "Préréglage de lot",
+    "preset_none": "Personnalisé (sans préréglage)",
+    "project_name_label": "Nom du projet de lot",
+    "project_name_placeholder": "ex. youtube_dub",
+    "naming_template_label": "Modèle de nom de sortie",
+    "naming_preview": "Aperçu : {{name}}",
+    "new_preset_placeholder": "Nom du nouveau préréglage...",
+    "save_preset": "Enregistrer le préréglage",
+    "report_button": "Rapport d'exécution",
+    "report_title": "Rapport d'exécution par lot",
+    "report_description": "Générez et exportez un rapport récapitulatif au format JSON, CSV ou HTML.",
+    "report_ready": "Rapport prêt",
+    "report_summary": "Total : {{total}} · Terminés : {{done}} · Échecs : {{failed}}",
+    "report_generate": "Générer le rapport",
+    "report_generating": "Génération..."
+  },
+  "revisions": {
+    "open_dialog": "Historique des versions",
+    "title": "Historique des versions",
+    "description": "Enregistrez, comparez et restaurez des instantanés de {{name}} sans régénérer l'audio.",
+    "label_placeholder": "Nom de version (ex. v1 voix calme)",
+    "note_placeholder": "Note facultative...",
+    "create": "Enregistrer la version",
+    "compare_title": "Comparer les versions",
+    "compare_from": "Version de base",
+    "compare_to": "Version cible",
+    "compare_button": "Comparer",
+    "compare_summary": "Segments modifiés : {{segments}} · Paramètres : {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} fichiers audio de cette version sont manquants sur le disque.",
+    "empty": "Aucune version enregistrée pour le moment.",
+    "restore": "Restaurer",
+    "restored_notice": "Restauré à v{{version}} (une sauvegarde automatique a été créée).",
+    "source_user": "Utilisateur",
+    "source_agent": "Agent IA",
+    "source_auto_before_restore": "Sauvegarde auto"
   }
 }

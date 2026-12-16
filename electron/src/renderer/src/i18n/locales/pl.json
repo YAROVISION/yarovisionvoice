@@ -4802,5 +4802,43 @@
     "download": "Pobierz ZIP",
     "build": "Utwórz pakiet ZIP",
     "building": "Pakowanie..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatyzacja i nazewnictwo",
+    "preset_label": "Preset wsadowy",
+    "preset_none": "Własne ustawienia",
+    "project_name_label": "Nazwa projektu wsadowego",
+    "project_name_placeholder": "np. youtube_dub",
+    "naming_template_label": "Szablon nazw plików wyjściowych",
+    "naming_preview": "Podgląd: {{name}}",
+    "new_preset_placeholder": "Nazwa nowego presetu...",
+    "save_preset": "Zapisz preset",
+    "report_button": "Raport uruchomienia",
+    "report_title": "Raport uruchomienia wsadowego",
+    "report_description": "Wygeneruj i wyeksportuj raport podsumowujący w formacie JSON, CSV lub HTML.",
+    "report_ready": "Raport gotowy",
+    "report_summary": "Łącznie: {{total}} · Gotowe: {{done}} · Błędy: {{failed}}",
+    "report_generate": "Generuj raport",
+    "report_generating": "Generowanie..."
+  },
+  "revisions": {
+    "open_dialog": "Historia wersji",
+    "title": "Historia wersji",
+    "description": "Zapisuj, porównuj i przywracaj migawki {{name}} bez ponownego generowania audio.",
+    "label_placeholder": "Nazwa wersji (np. v1 spokojny głos)",
+    "note_placeholder": "Opcjonalna notatka...",
+    "create": "Zapisz wersję",
+    "compare_title": "Porównaj wersje",
+    "compare_from": "Wersja bazowa",
+    "compare_to": "Wersja docelowa",
+    "compare_button": "Porównaj",
+    "compare_summary": "Zmienione segmenty: {{segments}} · Ustawienia: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "Brak {{count}} plików audio z tej wersji na dysku.",
+    "empty": "Brak zapisanych wersji.",
+    "restore": "Przywróć",
+    "restored_notice": "Przywrócono do v{{version}} (zapisano automatyczną kopię).",
+    "source_user": "Użytkownik",
+    "source_agent": "Agent AI",
+    "source_auto_before_restore": "Auto-kopia"
   }
 }

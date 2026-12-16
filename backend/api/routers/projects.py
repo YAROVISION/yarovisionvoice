@@ -102,3 +102,6 @@ router.include_router(project_bundles_router)
 
 from api.routers.delivery_packages import router as delivery_packages_router
 router.include_router(delivery_packages_router)
+
+from api.routers.project_revisions import router as project_revisions_router
+router.include_router(project_revisions_router)

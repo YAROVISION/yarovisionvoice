@@ -7,7 +7,9 @@ import {
 } from './preflight-client';
 import { ProjectPreflightDialog } from './project-preflight-panel';
 import { DeliveryPackageDialog } from './delivery-package-dialog';
+import { ProjectRevisionsDialog } from './project-revisions-dialog';
 import type { DeliveryPackageRequest } from '@shared/api/delivery-package';
+import type { RevisionKind } from '@shared/api/revisions';
 import type { PreflightReport } from '@shared/api/preflight';
 import { SecondarySidebar } from '@/components/workspace-sidebar';
 import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
@@ -91,6 +93,12 @@ export function ProjectsPage() {
   const [deliveryTarget, setDeliveryTarget] = useState<{
     name: string;
     request: DeliveryPackageRequest;
+  } | null>(null);
+  const [revisionsTarget, setRevisionsTarget] = useState<{
+    id: string;
+    name: string;
+    kind: RevisionKind;
+    snapshot: Record<string, unknown> | null;
   } | null>(null);
   const pending = useRef(false);
   const projectLoad = useRef<AbortController | null>(null);
@@ -323,6 +331,29 @@ export function ProjectsPage() {
       },
     });
   };
+  const openRowRevisions = (row: LibraryRow) => {
+    if (!row.projectKind) return;
+    if (row.projectKind === 'dub') {
+      setRevisionsTarget({
+        id: row.id,
+        name: row.name,
+        kind: 'dub',
+        snapshot: null,
+      });
+      return;
+    }
+    const book = (books.data || []).find(
+      (item) => item.id === row.id && item.mode === row.projectKind,
+    );
+    if (!book) return;
+    const preflightReq = buildLongformPreflightRequest(book.mode, book.draft, book.name);
+    setRevisionsTarget({
+      id: book.id,
+      name: row.name,
+      kind: book.mode,
+      snapshot: preflightReq.snapshot,
+    });
+  };
   const loading =
     query.isPending ||
     books.isPending ||
@@ -437,6 +468,7 @@ export function ProjectsPage() {
               scrollRef={scrollRef}
               onPreflight={(row) => void runRowPreflight(row)}
               onDelivery={(row) => openRowDelivery(row)}
+              onRevisions={(row) => openRowRevisions(row)}
             />
           </div>
         </section>
@@ -469,6 +501,16 @@ export function ProjectsPage() {
         }}
         projectName={deliveryTarget?.name ?? ''}
         baseRequest={deliveryTarget?.request ?? null}
+      />
+      <ProjectRevisionsDialog
+        open={revisionsTarget !== null}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setRevisionsTarget(null);
+        }}
+        projectId={revisionsTarget?.id ?? null}
+        projectName={revisionsTarget?.name ?? ''}
+        projectKind={revisionsTarget?.kind ?? 'dub'}
+        snapshot={revisionsTarget?.snapshot ?? null}
       />
       <ProjectsDeleteDialog
         deleting={deleting}

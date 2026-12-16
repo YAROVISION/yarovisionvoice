@@ -4772,5 +4772,43 @@
     "download": "Descargar ZIP",
     "build": "Crear paquete ZIP",
     "building": "Empaquetando..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatización y nomenclatura",
+    "preset_label": "Preajuste de lote",
+    "preset_none": "Personalizado (sin preajuste)",
+    "project_name_label": "Nombre del proyecto de lote",
+    "project_name_placeholder": "p. ej. youtube_dub",
+    "naming_template_label": "Plantilla de nombres de salida",
+    "naming_preview": "Vista previa: {{name}}",
+    "new_preset_placeholder": "Nombre del nuevo preajuste...",
+    "save_preset": "Guardar preajuste",
+    "report_button": "Informe de ejecución",
+    "report_title": "Informe de ejecución por lotes",
+    "report_description": "Genera y exporta un informe resumen en formato JSON, CSV o HTML.",
+    "report_ready": "Informe listo",
+    "report_summary": "Total: {{total}} · Completados: {{done}} · Fallidos: {{failed}}",
+    "report_generate": "Generar informe",
+    "report_generating": "Generando..."
+  },
+  "revisions": {
+    "open_dialog": "Historial de versiones",
+    "title": "Historial de versiones",
+    "description": "Guarda, compara y restaura instantáneas de {{name}} sin regenerar el audio.",
+    "label_placeholder": "Etiqueta de versión (p. ej. v1 voz tranquila)",
+    "note_placeholder": "Nota opcional...",
+    "create": "Guardar versión",
+    "compare_title": "Comparar versiones",
+    "compare_from": "Versión base",
+    "compare_to": "Versión destino",
+    "compare_button": "Comparar",
+    "compare_summary": "Segmentos cambiados: {{segments}} · Ajustes: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "Faltan {{count}} archivos de audio de esta versión en el disco.",
+    "empty": "Aún no hay versiones guardadas.",
+    "restore": "Restaurar",
+    "restored_notice": "Restaurado a v{{version}} (se guardó una copia automática).",
+    "source_user": "Usuario",
+    "source_agent": "Agente IA",
+    "source_auto_before_restore": "Copia automática"
   }
 }

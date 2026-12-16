@@ -39,6 +39,8 @@
     "src/shared/api/types.ts",
     "src/shared/api/preflight.ts",
     "src/shared/api/delivery-package.ts",
+    "src/shared/api/batch-automation.ts",
+    "src/shared/api/revisions.ts",
     "src/shared/api/authSession.ts",
     "src/shared/utils/runCrashRecord.ts",
     "src/shared/utils/backendOutput.ts",

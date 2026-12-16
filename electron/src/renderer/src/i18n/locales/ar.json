@@ -4830,5 +4830,43 @@
     "download": "تنزيل ZIP",
     "build": "إنشاء حزمة ZIP",
     "building": "جارٍ التغليف..."
+  },
+  "batchAutomation": {
+    "section_title": "الأتمتة والتسمية",
+    "preset_label": "إعداد مسبق للدفعة",
+    "preset_none": "مخصص (بدون إعداد مسبق)",
+    "project_name_label": "اسم مشروع الدفعة",
+    "project_name_placeholder": "مثال: youtube_dub",
+    "naming_template_label": "قالب تسمية الملفات",
+    "naming_preview": "معاينة: {{name}}",
+    "new_preset_placeholder": "اسم الإعداد المسبق الجديد...",
+    "save_preset": "حفظ الإعداد المسبق",
+    "report_button": "تقرير التشغيل",
+    "report_title": "تقرير تشغيل الدفعة",
+    "report_description": "إنشاء وتصدير تقرير ملخص بصيغة JSON أو CSV أو HTML.",
+    "report_ready": "التقرير جاهز",
+    "report_summary": "الإجمالي: {{total}} · مكتمل: {{done}} · فشل: {{failed}}",
+    "report_generate": "إنشاء التقرير",
+    "report_generating": "جارٍ الإنشاء..."
+  },
+  "revisions": {
+    "open_dialog": "سجل المراجعات",
+    "title": "سجل المراجعات",
+    "description": "احفظ لقطات {{name}} وقارنها واستعدها دون إعادة توليد الصوت.",
+    "label_placeholder": "تسمية الإصدار (مثل v1 صوت هادئ)",
+    "note_placeholder": "ملاحظة اختيارية...",
+    "create": "حفظ مراجعة",
+    "compare_title": "مقارنة المراجعات",
+    "compare_from": "المراجعة الأساسية",
+    "compare_to": "المراجعة المستهدفة",
+    "compare_button": "مقارنة",
+    "compare_summary": "المقاطع المتغيرة: {{segments}} · الإعدادات: {{metadata}} · الصوت +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} ملفات صوتية من هذه المراجعة مفقودة على القرص.",
+    "empty": "لا توجد مراجعات محفوظة بعد.",
+    "restore": "استعادة",
+    "restored_notice": "تمت الاستعادة إلى v{{version}} (تم حفظ نسخة احتياطية تلقائية).",
+    "source_user": "المستخدم",
+    "source_agent": "وكيل الذكاء الاصطناعي",
+    "source_auto_before_restore": "نسخ احتياطي تلقائي"
   }
 }

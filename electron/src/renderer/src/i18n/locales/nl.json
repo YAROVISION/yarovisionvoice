@@ -4770,5 +4770,43 @@
     "download": "ZIP downloaden",
     "build": "ZIP-pakket maken",
     "building": "Bezig met verpakken..."
+  },
+  "batchAutomation": {
+    "section_title": "Automatisering & naamgeving",
+    "preset_label": "Batch-voorinstelling",
+    "preset_none": "Aangepast (geen voorinstelling)",
+    "project_name_label": "Batch-projectnaam",
+    "project_name_placeholder": "bijv. youtube_dub",
+    "naming_template_label": "Sjabloon voor uitvoerbestanden",
+    "naming_preview": "Voorbeeld: {{name}}",
+    "new_preset_placeholder": "Naam nieuwe voorinstelling...",
+    "save_preset": "Voorinstelling opslaan",
+    "report_button": "Uitvoerrapport",
+    "report_title": "Batch-uitvoerrapport",
+    "report_description": "Genereer en exporteer een samenvattend rapport in JSON-, CSV- of HTML-indeling.",
+    "report_ready": "Rapport gereed",
+    "report_summary": "Totaal: {{total}} · Voltooid: {{done}} · Mislukt: {{failed}}",
+    "report_generate": "Rapport genereren",
+    "report_generating": "Genereren..."
+  },
+  "revisions": {
+    "open_dialog": "Versiegeschiedenis",
+    "title": "Versiegeschiedenis",
+    "description": "Bewaar, vergelijk en herstel momentopnamen van {{name}} zonder audio opnieuw te genereren.",
+    "label_placeholder": "Versienaam (bijv. v1 rustige stem)",
+    "note_placeholder": "Optionele notitie...",
+    "create": "Versie opslaan",
+    "compare_title": "Versies vergelijken",
+    "compare_from": "Basisversie",
+    "compare_to": "Doelversie",
+    "compare_button": "Vergelijken",
+    "compare_summary": "Segmenten gewijzigd: {{segments}} · Instellingen: {{metadata}} · Audio +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "{{count}} audiobestanden van deze versie ontbreken op schijf.",
+    "empty": "Nog geen opgeslagen versies.",
+    "restore": "Herstellen",
+    "restored_notice": "Hersteld naar v{{version}} (automatische back-up opgeslagen).",
+    "source_user": "Gebruiker",
+    "source_agent": "AI-agent",
+    "source_auto_before_restore": "Auto-back-up"
   }
 }

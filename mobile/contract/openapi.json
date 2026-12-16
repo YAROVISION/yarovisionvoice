@@ -691,6 +691,459 @@
     "title": "AutoExtractRequest",
     "type": "object"
    },
+   "BatchPreset": {
+    "description": "Persisted batch processing preset.",
+    "properties": {
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "naming_template": {
+      "default": "{project}_{speaker}_{index}",
+      "title": "Naming Template",
+      "type": "string"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
+     },
+     "separate_background": {
+      "default": true,
+      "title": "Separate Background",
+      "type": "boolean"
+     },
+     "target_langs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Target Langs",
+      "type": "array"
+     },
+     "updated_at": {
+      "title": "Updated At",
+      "type": "number"
+     },
+     "voice_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice Id"
+     },
+     "watch_rule": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Watch Rule"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "BatchPreset",
+    "type": "object"
+   },
+   "BatchPresetCreate": {
+    "description": "Payload to create or update a reusable batch processing preset.",
+    "properties": {
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "naming_template": {
+      "default": "{project}_{speaker}_{index}",
+      "title": "Naming Template",
+      "type": "string"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
+     },
+     "separate_background": {
+      "default": true,
+      "title": "Separate Background",
+      "type": "boolean"
+     },
+     "target_langs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Target Langs",
+      "type": "array"
+     },
+     "voice_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice Id"
+     },
+     "watch_rule": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Watch Rule"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "BatchPresetCreate",
+    "type": "object"
+   },
+   "BatchRunReport": {
+    "description": "Structured batch run report persisted as JSON, CSV, and HTML.",
+    "properties": {
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "download_urls": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Download Urls",
+      "type": "object"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/BatchRunReportItem"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "naming_template": {
+      "title": "Naming Template",
+      "type": "string"
+     },
+     "preset_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preset Name"
+     },
+     "project_name": {
+      "title": "Project Name",
+      "type": "string"
+     },
+     "report_id": {
+      "title": "Report Id",
+      "type": "string"
+     },
+     "summary": {
+      "$ref": "#/components/schemas/BatchRunReportSummary"
+     }
+    },
+    "required": [
+     "report_id",
+     "created_at",
+     "project_name",
+     "naming_template",
+     "summary",
+     "items",
+     "download_urls"
+    ],
+    "title": "BatchRunReport",
+    "type": "object"
+   },
+   "BatchRunReportItem": {
+    "description": "Single job row inside a batch run report (no OS paths or secrets).",
+    "properties": {
+     "duration_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration S"
+     },
+     "error_summary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Summary"
+     },
+     "input_name": {
+      "title": "Input Name",
+      "type": "string"
+     },
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     },
+     "output_name": {
+      "title": "Output Name",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "target_langs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Target Langs",
+      "type": "array"
+     },
+     "voice_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice Id"
+     }
+    },
+    "required": [
+     "job_id",
+     "input_name",
+     "output_name",
+     "status",
+     "target_langs"
+    ],
+    "title": "BatchRunReportItem",
+    "type": "object"
+   },
+   "BatchRunReportListItem": {
+    "description": "Summary item when listing retained batch run reports.",
+    "properties": {
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "done": {
+      "title": "Done",
+      "type": "integer"
+     },
+     "download_urls": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Download Urls",
+      "type": "object"
+     },
+     "failed": {
+      "title": "Failed",
+      "type": "integer"
+     },
+     "project_name": {
+      "title": "Project Name",
+      "type": "string"
+     },
+     "report_id": {
+      "title": "Report Id",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "report_id",
+     "created_at",
+     "project_name",
+     "total",
+     "done",
+     "failed",
+     "download_urls"
+    ],
+    "title": "BatchRunReportListItem",
+    "type": "object"
+   },
+   "BatchRunReportRequest": {
+    "description": "Request to generate a JSON/CSV/HTML report for batch jobs.",
+    "properties": {
+     "job_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Ids"
+     },
+     "naming_template": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Naming Template"
+     },
+     "preset_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preset Id"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
+     }
+    },
+    "title": "BatchRunReportRequest",
+    "type": "object"
+   },
+   "BatchRunReportSummary": {
+    "description": "Aggregated counts and duration for a batch run report.",
+    "properties": {
+     "cancelled": {
+      "title": "Cancelled",
+      "type": "integer"
+     },
+     "done": {
+      "title": "Done",
+      "type": "integer"
+     },
+     "failed": {
+      "title": "Failed",
+      "type": "integer"
+     },
+     "pending": {
+      "title": "Pending",
+      "type": "integer"
+     },
+     "running": {
+      "title": "Running",
+      "type": "integer"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     },
+     "total_duration_s": {
+      "title": "Total Duration S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "total",
+     "done",
+     "failed",
+     "cancelled",
+     "running",
+     "pending",
+     "total_duration_s"
+    ],
+    "title": "BatchRunReportSummary",
+    "type": "object"
+   },
    "Body_add_voice_elevenlabs_v1_voices_add_post": {
     "properties": {
      "description": {
@@ -1340,10 +1793,43 @@
       "title": "Langs",
       "type": "string"
      },
+     "naming_template": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Naming Template"
+     },
      "preserve_bg": {
       "default": true,
       "title": "Preserve Bg",
       "type": "boolean"
+     },
+     "preset_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preset Id"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
      },
      "translation_provider": {
       "anyOf": [
@@ -4732,6 +5218,257 @@
     "title": "ProjectRenameRequest",
     "type": "object"
    },
+   "ProjectRevisionCreate": {
+    "description": "Request body to create a new revision snapshot.",
+    "properties": {
+     "kind": {
+      "default": "dub",
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "snapshot": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot"
+     },
+     "source": {
+      "default": "user",
+      "enum": [
+       "user",
+       "agent",
+       "auto_before_restore"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "title": "ProjectRevisionCreate",
+    "type": "object"
+   },
+   "ProjectRevisionDetail": {
+    "description": "Full revision record including state snapshot and audio refs.",
+    "properties": {
+     "audio_count": {
+      "default": 0,
+      "title": "Audio Count",
+      "type": "integer"
+     },
+     "audio_refs": {
+      "items": {
+       "$ref": "#/components/schemas/RevisionAudioRef"
+      },
+      "title": "Audio Refs",
+      "type": "array"
+     },
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "project_id": {
+      "title": "Project Id",
+      "type": "string"
+     },
+     "project_kind": {
+      "anyOf": [
+       {
+        "enum": [
+         "dub",
+         "audiobook",
+         "stories",
+         "batch"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "dub",
+         "audiobook",
+         "stories"
+        ],
+        "type": "string"
+       }
+      ],
+      "title": "Project Kind"
+     },
+     "revision_number": {
+      "title": "Revision Number",
+      "type": "integer"
+     },
+     "source": {
+      "enum": [
+       "user",
+       "agent",
+       "auto_before_restore"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "state": {
+      "additionalProperties": true,
+      "title": "State",
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "project_id",
+     "project_kind",
+     "revision_number",
+     "source",
+     "created_at"
+    ],
+    "title": "ProjectRevisionDetail",
+    "type": "object"
+   },
+   "ProjectRevisionSummary": {
+    "description": "Lightweight revision metadata returned in lists.",
+    "properties": {
+     "audio_count": {
+      "default": 0,
+      "title": "Audio Count",
+      "type": "integer"
+     },
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "project_id": {
+      "title": "Project Id",
+      "type": "string"
+     },
+     "project_kind": {
+      "anyOf": [
+       {
+        "enum": [
+         "dub",
+         "audiobook",
+         "stories",
+         "batch"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "dub",
+         "audiobook",
+         "stories"
+        ],
+        "type": "string"
+       }
+      ],
+      "title": "Project Kind"
+     },
+     "revision_number": {
+      "title": "Revision Number",
+      "type": "integer"
+     },
+     "source": {
+      "enum": [
+       "user",
+       "agent",
+       "auto_before_restore"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "project_id",
+     "project_kind",
+     "revision_number",
+     "source",
+     "created_at"
+    ],
+    "title": "ProjectRevisionSummary",
+    "type": "object"
+   },
    "ProjectSaveRequest": {
     "properties": {
      "audio_path": {
@@ -5079,6 +5816,170 @@
      "path"
     ],
     "title": "RevealRequest",
+    "type": "object"
+   },
+   "RevisionAudioRef": {
+    "description": "Reference to a generated audio artifact tracked by a revision.",
+    "properties": {
+     "exists": {
+      "default": true,
+      "title": "Exists",
+      "type": "boolean"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "sha256": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sha256"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "title": "RevisionAudioRef",
+    "type": "object"
+   },
+   "RevisionCompareResult": {
+    "description": "Structural diff between two saved revisions.",
+    "properties": {
+     "added_audio": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Added Audio",
+      "type": "array"
+     },
+     "from_revision": {
+      "$ref": "#/components/schemas/ProjectRevisionSummary"
+     },
+     "metadata_changes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Metadata Changes",
+      "type": "array"
+     },
+     "missing_audio_on_disk": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Audio On Disk",
+      "type": "array"
+     },
+     "project_id": {
+      "title": "Project Id",
+      "type": "string"
+     },
+     "removed_audio": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Removed Audio",
+      "type": "array"
+     },
+     "segment_changes": {
+      "items": {
+       "$ref": "#/components/schemas/RevisionSegmentChange"
+      },
+      "title": "Segment Changes",
+      "type": "array"
+     },
+     "to_revision": {
+      "$ref": "#/components/schemas/ProjectRevisionSummary"
+     }
+    },
+    "required": [
+     "project_id",
+     "from_revision",
+     "to_revision"
+    ],
+    "title": "RevisionCompareResult",
+    "type": "object"
+   },
+   "RevisionRestoreResult": {
+    "description": "Result returned after restoring a previous project revision.",
+    "properties": {
+     "backup_revision": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProjectRevisionSummary"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "missing_audio": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Audio",
+      "type": "array"
+     },
+     "restored_revision": {
+      "$ref": "#/components/schemas/ProjectRevisionSummary"
+     },
+     "state": {
+      "additionalProperties": true,
+      "title": "State",
+      "type": "object"
+     }
+    },
+    "required": [
+     "restored_revision"
+    ],
+    "title": "RevisionRestoreResult",
+    "type": "object"
+   },
+   "RevisionSegmentChange": {
+    "description": "Single changed/added/removed segment or chapter between two revisions.",
+    "properties": {
+     "change_type": {
+      "enum": [
+       "added",
+       "removed",
+       "modified"
+      ],
+      "title": "Change Type",
+      "type": "string"
+     },
+     "fields_changed": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fields Changed",
+      "type": "array"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     }
+    },
+    "required": [
+     "id",
+     "change_type"
+    ],
+    "title": "RevisionSegmentChange",
     "type": "object"
    },
    "RevokeRequest": {
@@ -11443,6 +12344,235 @@
      }
     },
     "summary": "Retry Batch Job"
+   }
+  },
+  "/batch/presets": {
+   "get": {
+    "description": "List saved batch processing presets.",
+    "operationId": "get_batch_presets_batch_presets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BatchPreset"
+         },
+         "title": "Response Get Batch Presets Batch Presets Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Batch Presets",
+    "tags": [
+     "Batch automation"
+    ]
+   },
+   "post": {
+    "description": "Create or update a batch processing preset.",
+    "operationId": "upsert_batch_preset_batch_presets_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BatchPresetCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatchPreset"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upsert Batch Preset",
+    "tags": [
+     "Batch automation"
+    ]
+   }
+  },
+  "/batch/presets/{preset_id}": {
+   "delete": {
+    "description": "Delete a saved batch preset.",
+    "operationId": "remove_batch_preset_batch_presets__preset_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "preset_id",
+      "required": true,
+      "schema": {
+       "title": "Preset Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove Batch Preset",
+    "tags": [
+     "Batch automation"
+    ]
+   }
+  },
+  "/batch/reports": {
+   "get": {
+    "description": "List retained batch run reports.",
+    "operationId": "get_batch_reports_batch_reports_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BatchRunReportListItem"
+         },
+         "title": "Response Get Batch Reports Batch Reports Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Batch Reports",
+    "tags": [
+     "Batch automation"
+    ]
+   },
+   "post": {
+    "description": "Generate and persist a JSON/CSV/HTML batch run report.",
+    "operationId": "create_batch_report_batch_reports_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BatchRunReportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatchRunReport"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Batch Report",
+    "tags": [
+     "Batch automation"
+    ]
+   }
+  },
+  "/batch/reports/{report_id}/download": {
+   "get": {
+    "description": "Download a persisted batch run report as JSON, CSV, or HTML.",
+    "operationId": "download_batch_report_batch_reports__report_id__download_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "title": "Report Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "json",
+       "enum": [
+        "json",
+        "csv",
+        "html"
+       ],
+       "title": "Format",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Download Batch Report",
+    "tags": [
+     "Batch automation"
+    ]
    }
   },
   "/calls": {
@@ -22385,6 +23515,321 @@
      }
     },
     "summary": "Check Stored Project Preflight"
+   }
+  },
+  "/projects/{project_id}/revisions": {
+   "get": {
+    "description": "List saved revisions for a project sorted newest-first.",
+    "operationId": "list_project_revisions_projects__project_id__revisions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ProjectRevisionSummary"
+         },
+         "title": "Response List Project Revisions Projects  Project Id  Revisions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Project Revisions",
+    "tags": [
+     "Project revisions"
+    ]
+   },
+   "post": {
+    "description": "Create a new revision snapshot for a project.",
+    "operationId": "create_project_revision_projects__project_id__revisions_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProjectRevisionCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectRevisionSummary"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Project Revision",
+    "tags": [
+     "Project revisions"
+    ]
+   }
+  },
+  "/projects/{project_id}/revisions/compare": {
+   "get": {
+    "description": "Compare two saved revisions of a project.",
+    "operationId": "compare_project_revisions_projects__project_id__revisions_compare_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Base revision ID",
+      "in": "query",
+      "name": "from_id",
+      "required": true,
+      "schema": {
+       "description": "Base revision ID",
+       "title": "From Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Target revision ID",
+      "in": "query",
+      "name": "to_id",
+      "required": true,
+      "schema": {
+       "description": "Target revision ID",
+       "title": "To Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RevisionCompareResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compare Project Revisions",
+    "tags": [
+     "Project revisions"
+    ]
+   }
+  },
+  "/projects/{project_id}/revisions/{revision_id}": {
+   "delete": {
+    "description": "Delete a saved revision by ID.",
+    "operationId": "delete_project_revision_projects__project_id__revisions__revision_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "revision_id",
+      "required": true,
+      "schema": {
+       "title": "Revision Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Project Revision",
+    "tags": [
+     "Project revisions"
+    ]
+   },
+   "get": {
+    "description": "Get a single revision including its state snapshot and audio refs.",
+    "operationId": "get_project_revision_projects__project_id__revisions__revision_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "revision_id",
+      "required": true,
+      "schema": {
+       "title": "Revision Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectRevisionDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Project Revision",
+    "tags": [
+     "Project revisions"
+    ]
+   }
+  },
+  "/projects/{project_id}/revisions/{revision_id}/restore": {
+   "post": {
+    "description": "Restore a project to a saved revision (creating an automatic backup first).",
+    "operationId": "restore_project_revision_projects__project_id__revisions__revision_id__restore_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "title": "Project Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "revision_id",
+      "required": true,
+      "schema": {
+       "title": "Revision Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RevisionRestoreResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Restore Project Revision",
+    "tags": [
+     "Project revisions"
+    ]
    }
   },
   "/pronunciation": {

@@ -4770,5 +4770,43 @@
     "download": "ZIP indir",
     "build": "ZIP paketi oluştur",
     "building": "Paketleniyor..."
+  },
+  "batchAutomation": {
+    "section_title": "Otomasyon ve adlandırma",
+    "preset_label": "Toplu işlem ön ayarı",
+    "preset_none": "Özel (ön ayar yok)",
+    "project_name_label": "Toplu proje adı",
+    "project_name_placeholder": "örn. youtube_dub",
+    "naming_template_label": "Çıktı dosya adı şablonu",
+    "naming_preview": "Önizleme: {{name}}",
+    "new_preset_placeholder": "Yeni ön ayar adı...",
+    "save_preset": "Ön ayarı kaydet",
+    "report_button": "Çalıştırma raporu",
+    "report_title": "Toplu çalıştırma raporu",
+    "report_description": "JSON, CSV veya HTML biçiminde özet rapor oluşturun ve dışa aktarın.",
+    "report_ready": "Rapor hazır",
+    "report_summary": "Toplam: {{total}} · Tamamlanan: {{done}} · Başarısız: {{failed}}",
+    "report_generate": "Rapor oluştur",
+    "report_generating": "Oluşturuluyor..."
+  },
+  "revisions": {
+    "open_dialog": "Sürüm geçmişi",
+    "title": "Sürüm geçmişi",
+    "description": "Sesi yeniden oluşturmadan {{name}} anlık görüntülerini kaydedin, karşılaştırın ve geri yükleyin.",
+    "label_placeholder": "Sürüm etiketi (örn. v1 sakin ses)",
+    "note_placeholder": "İsteğe bağlı not...",
+    "create": "Sürümü kaydet",
+    "compare_title": "Sürümleri karşılaştır",
+    "compare_from": "Temel sürüm",
+    "compare_to": "Hedef sürüm",
+    "compare_button": "Karşılaştır",
+    "compare_summary": "Değişen segment: {{segments}} · Ayarlar: {{metadata}} · Ses +{{audioAdded}} / -{{audioRemoved}}",
+    "missing_audio": "Bu sürüme ait {{count}} ses dosyası diskte eksik.",
+    "empty": "Henüz kayıtlı sürüm yok.",
+    "restore": "Geri yükle",
+    "restored_notice": "v{{version}} sürümüne geri yüklendi (otomatik yedek kaydedildi).",
+    "source_user": "Kullanıcı",
+    "source_agent": "Yapay Zeka Ajanı",
+    "source_auto_before_restore": "Otomatik yedek"
   }
 }

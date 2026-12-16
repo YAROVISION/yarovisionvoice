@@ -20,25 +20,25 @@
 
 | Функція Pro | Чи можна дописати у цьому репозиторії | Наявна технічна база | Що потрібно дописати |
 | --- | --- | --- | --- |
-| **Preflight-перевірка проєкту** | **Так** (низька/середня складність) | Валідатори задач та проєктів у `backend/api/routers/projects.py`, `batch.py` | Чистий сервіс перевірки перед передачею (відсутні аудіофайли, невдалі завдання, дублікати/помилки іменування) + UI-звіт із переходом до проблемних елементів |
-| **Пакети доставки (Delivery packages)** | **Так** (середня складність) | Експорт бандлів у `backend/services/project_bundle.py`, `backend/api/routers/project_bundles.py` | Експортер клієнтського delivery ZIP-пакета: фінальне аудіо + субтитри (SRT/VTT) + нотатки проєкту + маніфест |
-| **Розширена автоматизація пакетних завдань** | **Так** (середня складність) | Черга та обробка в `backend/api/routers/batch.py`, `electron/src/renderer/src/features/batch/` | Пресети правил папок, шаблони іменування вихідних файлів (`{project}_{speaker}_{index}`), збереження звітів запусків (JSON/CSV/HTML) |
-| **Історія версій (Revision history)** | **Так** (середня/висока складність) | Alembic-міграції `backend/migrations/versions/`, `backend/api/routers/projects.py` | Таблиці ревізій/знімків у БД, збереження дублів з примітками, API для порівняння та відкату до попередньої версії без перегенерації, UI-порівняння дублів |
-| **Віддалені обчислення (Remote workers / GPU sharing)** | **Так, але висока складність** | Підключення Electron main до одного віддаленого бекенду (`docs/electron-connections.md`, `docs/remote-gpu.md`) | Повноцінний пул воркерів потребує окремої черги задач, реєстру вузлів, токенів авторизації та передачі/кешування аудіо-артефактів між нодами |
-| **Комерційне ліцензування / Enterprise (SSO/SAML, політики, підтримка)** | **Ні (організаційні/інфраструктурні сервіси)** | Чернетка клієнтського протоколу у `docs/specs/commercial-license-client.md` | Для внутрішнього або SaaS-деплою SSO/SAML можна додати через reverse-proxy/OIDC-шлюз, але сама **ліцензія GNU AGPL-3.0** вимагає відкривати модифікований код при публічному/мережевому розповсюдженні (якщо немає окремої комерційної угоди з правовласником) |
+| **Preflight-перевірка проєкту** | ✅ **Виконано** (див. [project-preflight-plan.md](project-preflight-plan.md)) | Валідатори задач та проєктів у `backend/api/routers/projects.py`, `batch.py` | Реалізовано `backend/services/project_preflight.py`, `backend/api/routers/project_preflight.py`, UI-діалог у `Projects`, `Dub`, `Longform`, `Batch` |
+| **Пакети доставки (Delivery packages)** | ✅ **Виконано** (див. [delivery-packages-plan.md](delivery-packages-plan.md)) | Експорт бандлів у `backend/services/project_bundle.py`, `backend/api/routers/project_bundles.py` | Реалізовано `backend/services/delivery_package.py`, `backend/api/routers/delivery_packages.py`, MCP `export_delivery_package` та UI-діалог у `Projects` |
+| **Розширена автоматизація пакетних завдань** | ✅ **Виконано** (див. [batch-automation-plan.md](batch-automation-plan.md)) | Черга та обробка в `backend/api/routers/batch.py`, `electron/src/renderer/src/features/batch/` | Реалізовано `backend/services/batch_automation.py`, `backend/api/routers/batch_automation.py`, шаблони іменування, пресети, звіти JSON/CSV/HTML, MCP і UI |
+| **Історія версій (Revision history)** | ✅ **Виконано** (див. [revision-history-plan.md](revision-history-plan.md)) | Alembic-міграції `backend/migrations/versions/`, `backend/api/routers/projects.py` | Реалізовано міграцію `0021_project_revisions`, `backend/services/project_revisions.py`, `backend/api/routers/project_revisions.py`, 4 MCP-інструменти та UI-діалог |
+| **Віддалені обчислення (Remote workers / GPU sharing)** | ⏭️ **Відсутня потреба у виконанні** (достатньо локального рушія або 1 віддаленого бекенду) | Підключення Electron main до одного віддаленого бекенду (`docs/electron-connections.md`, `docs/remote-gpu.md`) | Повноцінний пул воркерів потребує окремої черги задач, реєстру вузлів, токенів авторизації та передачі/кешування аудіо-артефактів між нодами |
+| **Комерційне ліцензування / Enterprise (SSO/SAML, політики, підтримка)** | ⏭️ **Не потрібно виконувати** (не потрібно для локального/ШІ-керованого застосунку) | Чернетка клієнтського протоколу у `docs/specs/commercial-license-client.md` | Для внутрішнього або SaaS-деплою SSO/SAML можна додати через reverse-proxy/OIDC-шлюз, але сама **ліцензія GNU AGPL-3.0** вимагає відкривати модифікований код при публічному/мережевому розповсюдженні (якщо немає окремої комерційної угоди з правовласником) |
 
 ### Рекомендована послідовність реалізації та оновлення UI
 
-1. **Preflight-перевірка проєкту** → найшвидший видимий результат, мінімальні ризики для існуючої БД.
-2. **Пакети доставки (Delivery packages)** → розширення вже існуючого `project_bundle.py`.
-3. **Розширена автоматизація пакетних завдань** (правила папок, шаблони імен, звіти).
-4. **Історія версій (Revision history)** (міграція БД + збереження дублів і приміток + UI-порівняння).
-5. **Remote workers / GPU sharing** → виносити в окремий етап після стабілізації попередніх пунктів.
+1. ✅ **Preflight-перевірка проєкту** → виконано.
+2. ✅ **Пакети доставки (Delivery packages)** → виконано.
+3. ✅ **Розширена автоматизація пакетних завдань** → виконано.
+4. ✅ **Історія версій (Revision history)** → виконано.
+5. ⏭️ **Remote workers / GPU sharing** → відсутня потреба у виконанні (достатньо одного локального або віддаленого бекенду).
 6. **Оновлення/прибирання вкладки `pro-page.tsx`**: прибрати зовнішню вітрину оплати або замінити її на огляд локально доступних виробничих інструментів.
 
 ---
 
-## 2. Зміна назви та логотипу (Rebranding)
+## 2. Зміна назви та логотипу (Rebranding) — ✅ Виконано
 
 ### Зміна назви проєкту
 
@@ -146,10 +146,10 @@
 
 ### Послідовність фаз
 
-1. **Фаза 1 — Ребрендинг:** оновлення назви, `config/app.json`, `docs/logo.svg`, генерація іконок (`render_brand_icons.py`), оновлення 21 локалі та брендингових тестів.
+1. ✅ **Фаза 1 — Ребрендинг:** виконано.
 2. **Фаза 2 — DeepSeek:** доопрацювання `llm_providers.py` / `llm_transport.py` для `deepseek-chat` та `deepseek-reasoner` (+ опційно прямий агентський ранер), тести.
 3. **Фаза 3 — Docker:** налаштування локального `build` у `deploy/docker-compose.yml`, `.env.example`, прокидання ключів, тестова збірка і smoke-перевірка контейнера.
-4. **Фаза 4 — Власна реалізація Pro-функцій:** послідовно `Preflight` → `Delivery packages` → `Batch rules & reports` → `Revision history` → (опційно) `Remote workers` + оновлення `pro-page.tsx`.
+4. **Фаза 4 — Власна реалізація Pro-функцій:** ✅ `Preflight` → ✅ `Delivery packages` → ✅ `Batch rules & reports` → ✅ `Revision history` → ⏭️ `Remote workers` (відсутня потреба) + оновлення `pro-page.tsx`.
 
 ### Команди перевірки після змін
 
