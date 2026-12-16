@@ -9,7 +9,7 @@ def test_public_skill_surfaces_use_current_identity_and_license() -> None:
     claude = (ROOT / ".claude/skills/omnivoice/LEGACY.md").read_text(encoding="utf-8")
 
     for skill in (canonical, claude):
-        assert "github.com/debpalash/VoiceStudio" in skill
+        assert "github.com/YAROVISION/yarovisionvoice" in skill
         assert "FSL-1.1" not in skill
 
     # The archived entry keeps only its pointer; the old helper scripts are gone.

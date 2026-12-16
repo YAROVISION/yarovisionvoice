@@ -350,7 +350,7 @@ handshakes:
   credential is not ambient.
 
 In addition, first-party cookie-authenticated HTTP requests that can mutate
-state must send a fixed custom header such as `X-VoiceStudio-CSRF: 1`. Requiring
+state must send a fixed custom header such as `X-YAROVISION voice-CSRF: 1`. Requiring
 the header forces a cross-origin script through CORS preflight; it is not a
 substitute for the exact origin check. `require_admin_action` must require this
 header even for the known side-effectful GET routes. For same-origin GET, where
@@ -619,7 +619,7 @@ Add table-driven tests covering both HTTP and WebSocket:
   unsafe cookie-authenticated requests.
 - Safe cookie-authenticated `GET` preserves the documented policy.
 - Bearer-authenticated CLI requests without `Origin` continue to work.
-- Cookie-authenticated unsafe requests without `X-VoiceStudio-CSRF: 1` fail.
+- Cookie-authenticated unsafe requests without `X-YAROVISION voice-CSRF: 1` fail.
 - Cross-origin requests with the marker still fail origin/CORS validation.
 - Side-effectful GET with marker plus `Sec-Fetch-Site: same-origin` succeeds;
   missing marker or any cross-site fetch metadata fails.

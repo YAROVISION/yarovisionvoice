@@ -139,7 +139,7 @@ jobs:
       - name: Verify Authenticode signatures
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe)
+          $installer = @(Get-ChildItem electron/release/YAROVISION voice-MicrosoftStore-*-win-${{ matrix.arch }}.exe)
           if ($installer.Count -ne 1) { throw "Expected one Store installer, found $($installer.Count)" }
           $unpacked = if ('${{ matrix.arch }}' -eq 'arm64') { 'electron/release/win-arm64-unpacked' } else { 'electron/release/win-unpacked' }
           $publisher = (Get-Content store/metadata.json | ConvertFrom-Json).identity.publisherLegalName
@@ -147,7 +147,7 @@ jobs:
       - name: Validate clean silent install, launch and uninstall
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe)[0]
+          $installer = @(Get-ChildItem electron/release/YAROVISION voice-MicrosoftStore-*-win-${{ matrix.arch }}.exe)[0]
           $result = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Silent install failed: $($result.ExitCode)" }
           $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'YAROVISION voice')
@@ -156,7 +156,7 @@ jobs:
           $version = (Get-Content package.json | ConvertFrom-Json).version
           if ($entry[0].Publisher -ne $metadata.identity.publisherLegalName) { throw "Unexpected uninstall publisher: $($entry[0].Publisher)" }
           if ($entry[0].DisplayVersion -ne $version) { throw "Unexpected installed version: $($entry[0].DisplayVersion)" }
-          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudio\VoiceStudio.exe'
+          $executable = Join-Path $env:LOCALAPPDATA 'Programs\YAROVISION voice\YAROVISION voice.exe'
           if (-not (Test-Path $executable)) { throw "Installed executable is missing: $executable" }
           $env:VOICESTUDIO_PACKAGED_EXE = $executable
           Push-Location electron
@@ -184,13 +184,13 @@ jobs:
           if ($null -eq $previous) { throw "No previous direct release exists before $currentVersion" }
           New-Item -ItemType Directory -Path previous-release | Out-Null
           # Direct installers are YAROVISION voice-<version>-win-x64.exe; releases up to
-          # v0.5.7-beta.3 named them VoiceStudio-Electron-<version>-win-x64.exe.
-          gh release download $previous.Tag --repo $env:GITHUB_REPOSITORY --pattern 'YAROVISION voice-[0-9]*-win-x64.exe' --pattern 'VoiceStudio-Electron-*-win-x64.exe' --dir previous-release
-          $directInstaller = @(Get-ChildItem previous-release/VoiceStudio-*-win-x64.exe)
+          # v0.5.7-beta.3 named them YAROVISION voice-Electron-<version>-win-x64.exe.
+          gh release download $previous.Tag --repo $env:GITHUB_REPOSITORY --pattern 'YAROVISION voice-[0-9]*-win-x64.exe' --pattern 'YAROVISION voice-Electron-*-win-x64.exe' --dir previous-release
+          $directInstaller = @(Get-ChildItem previous-release/YAROVISION voice-*-win-x64.exe)
           if ($directInstaller.Count -ne 1) { throw "Expected one previous direct installer, found $($directInstaller.Count)" }
           $result = Start-Process -FilePath $directInstaller[0].FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Previous release install failed: $($result.ExitCode)" }
-          $storeInstaller = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-x64.exe)[0]
+          $storeInstaller = @(Get-ChildItem electron/release/YAROVISION voice-MicrosoftStore-*-win-x64.exe)[0]
           $result = Start-Process -FilePath $storeInstaller.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Store upgrade failed: $($result.ExitCode)" }
           $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'YAROVISION voice')
@@ -198,7 +198,7 @@ jobs:
           if ([version]$entry[0].DisplayVersion -ne $currentVersion) { throw "Upgrade retained version $($entry[0].DisplayVersion)" }
           $publisher = (Get-Content store/metadata.json | ConvertFrom-Json).identity.publisherLegalName
           if ($entry[0].Publisher -ne $publisher) { throw "Upgrade retained publisher $($entry[0].Publisher)" }
-          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudio\VoiceStudio.exe'
+          $executable = Join-Path $env:LOCALAPPDATA 'Programs\YAROVISION voice\YAROVISION voice.exe'
           $env:VOICESTUDIO_PACKAGED_EXE = $executable
           Push-Location electron
           node tests/packaged-smoke.mjs --setup
@@ -216,8 +216,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe
-            electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe.blockmap
+            electron/release/YAROVISION voice-MicrosoftStore-*-win-${{ matrix.arch }}.exe
+            electron/release/YAROVISION voice-MicrosoftStore-*-win-${{ matrix.arch }}.exe.blockmap
             electron/release/electron-microsoft-store-stable-win32-${{ matrix.arch }}.yml
             electron/release/store-artifact-manifest-win32-${{ matrix.arch }}.json
             electron/release/authenticode-win32-${{ matrix.arch }}.json
@@ -301,7 +301,7 @@ jobs:
         run: |
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
           mkdir -p staged-verification
-          for package in microsoft-store-handoff/VoiceStudio-MicrosoftStore-*.exe microsoft-store-handoff/VoiceStudio-MicrosoftStore-*.exe.blockmap microsoft-store-handoff/electron-microsoft-store-stable-*.yml; do
+          for package in microsoft-store-handoff/YAROVISION voice-MicrosoftStore-*.exe microsoft-store-handoff/YAROVISION voice-MicrosoftStore-*.exe.blockmap microsoft-store-handoff/electron-microsoft-store-stable-*.yml; do
             NAME=$(basename "$package")
             if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$NAME"; then
               echo "Refusing to replace immutable Store package: $NAME"; exit 1

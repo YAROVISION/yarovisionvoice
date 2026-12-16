@@ -187,8 +187,22 @@ _PROVIDERS: tuple[Provider, ...] = (
     Provider("anthropic", "Anthropic (Claude)", "", "claude-sonnet-4-6",
              key_envs=("ANTHROPIC_API_KEY",), model_env="ANTHROPIC_MODEL",
              transport="sdk", sdk_provider="anthropic", signup_url="https://console.anthropic.com"),
-    Provider("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "deepseek-chat",
-             key_envs=("DEEPSEEK_API_KEY",), model_env="DEEPSEEK_MODEL"),
+    Provider(
+        "deepseek",
+        "DeepSeek",
+        "https://api.deepseek.com",
+        "deepseek-flash",
+        key_envs=("DEEPSEEK_API_KEY",),
+        base_url_env="DEEPSEEK_BASE_URL",
+        model_env="DEEPSEEK_MODEL",
+        signup_url="https://platform.deepseek.com/api_keys",
+        notes=(
+            "Models: deepseek-flash (DeepSeek-V4.1-Flash-1214), "
+            "deepseek-v4-pro (DeepSeek-V4-Pro-0813). "
+            "Supports non-thinking and thinking (default) modes. "
+            "Anthropic format base URL: https://api.deepseek.com/anthropic"
+        ),
+    ),
     Provider("xai", "xAI (Grok)", "https://api.x.ai/v1", "grok-4",
              key_envs=("XAI_API_KEY",), model_env="XAI_MODEL"),
     Provider("together", "Together AI", "https://api.together.xyz/v1", "",

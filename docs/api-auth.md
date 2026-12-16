@@ -225,7 +225,7 @@ is always evaluated and clears the failure window, so an attacker cannot lock
 an operator out by deliberately exhausting the limit.
 
 Cookie-authenticated mutations require both an exact allowed `Origin` and
-`X-VoiceStudio-CSRF: 1`. Side-effectful GET actions additionally require the
+`X-YAROVISION voice-CSRF: 1`. Side-effectful GET actions additionally require the
 browser's `Sec-Fetch-Site: same-origin`. Bearer/header clients are not subject
 to the ambient-cookie CSRF check.
 
@@ -512,7 +512,7 @@ call the API directly need their origin in `OMNIVOICE_ALLOWED_ORIGINS`.
 |---|---|---|
 | **401** | Consumption auth failed — `{"detail": "PIN required"}` or `{"detail": "API key required"}`. | Supply the PIN / key (header, cookie, or query param above). A refused WebSocket handshake returns HTTP **403**; browsers may expose a generic connection failure. |
 | **403** | Authorization failed: the request came from another website or used an unrecognized host name ([details](#requests-from-other-websites-and-host-names)), loopback/native access was required, cookie Origin/CSRF validation failed, a server-mode mutation lacked an admin credential, or a native path capability was invalid/expired. | A PIN cannot grant admin or filesystem access. Re-authenticate the UI; scripts should use the API-key header; run native operations from the desktop app. The admin gate names the key only when one can satisfy it: server mode with `OMNIVOICE_API_KEY` configured answers `{"detail": "loopback origin or admin API key required"}` (the bundled UI routes it to the API-key login form); PIN-only/no-key server mode and the desktop build answer `{"detail": "loopback origin required"}` (only loopback can satisfy the gate). |
-| **429** | A failed administrator-session exchange exceeded its per-client limit, the GPU pool is saturated, or a model download is rate-limited. Ships with `Retry-After`; workload throttles also carry `X-VoiceStudio-Retryable: true`. | Back off for `Retry-After` seconds. For authentication, verify the master before retrying; a correct master is never locked out. |
+| **429** | A failed administrator-session exchange exceeded its per-client limit, the GPU pool is saturated, or a model download is rate-limited. Ships with `Retry-After`; workload throttles also carry `X-YAROVISION voice-Retryable: true`. | Back off for `Retry-After` seconds. For authentication, verify the master before retrying; a correct master is never locked out. |
 
 ---
 

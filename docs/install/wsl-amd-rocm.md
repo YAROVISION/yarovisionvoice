@@ -79,7 +79,7 @@ MIOpen and hipBLASLt ship kernels for every GPU architecture.
 G:\WSL\
   images\vs-rocm-base.vhdx       # layer 1
   images\vs-0.5.7-ready.vhdx     # layer 2
-  VoiceStudio\                   # the live distro's disk (a copy)
+  YAROVISION voice\                   # the live distro's disk (a copy)
   scripts\provision-base.sh      # builds layer 1
   scripts\provision-voicestudio.sh  # builds layer 2
   scripts\verify-gpu.sh          # GPU check
@@ -221,7 +221,7 @@ set -euxo pipefail
 source /etc/profile.d/rocm-wsl.sh
 
 VS_TAG=v0.5.7
-VS_DIR="$HOME/VoiceStudio"
+VS_DIR="$HOME/YAROVISION voice"
 ROCM_WHEELS=https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/
 
 # Toolchain: uv (Python) and bun (JS), both per-user.
@@ -229,7 +229,7 @@ command -v uv  >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 command -v bun >/dev/null || curl -fsSL https://bun.sh/install | bash
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 
-[ -d "$VS_DIR/.git" ] || git clone --branch "$VS_TAG" --depth 1 https://github.com/debpalash/VoiceStudio.git "$VS_DIR"
+[ -d "$VS_DIR/.git" ] || git clone --branch "$VS_TAG" --depth 1 https://github.com/YAROVISION/yarovisionvoice.git "$VS_DIR"
 cd "$VS_DIR"
 git -c advice.detachedHead=false checkout "$VS_TAG"
 
@@ -252,7 +252,7 @@ cat > "$HOME/start-voicestudio.sh" <<'EOF'
 source /etc/profile.d/rocm-wsl.sh
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 export OMNIVOICE_TORCH_VARIANT=rocm
-cd "$HOME/VoiceStudio"
+cd "$HOME/YAROVISION voice"
 bun run dev:api &
 API=$!
 trap 'kill $API 2>/dev/null' EXIT
@@ -289,7 +289,7 @@ Save `G:\WSL\scripts\verify-gpu.sh`:
 # GPU sanity check for the YAROVISION voice venv: device, arch list, and a real matmul.
 source /etc/profile.d/rocm-wsl.sh
 export PATH="$HOME/.local/bin:$PATH"
-cd ~/VoiceStudio
+cd ~/YAROVISION voice
 uv pip show nvidia-ml-py >/dev/null 2>&1 || uv pip install -q nvidia-ml-py
 uv run --no-sync python - <<'EOF'
 import time, torch
@@ -314,7 +314,7 @@ image:
 [sparse VHDX warning](#sparse-vhd-warning).
 
 ```powershell
-wsl --import YAROVISION voice G:\WSL\VoiceStudio G:\WSL\images\vs-rocm-base.vhdx --vhd
+wsl --import YAROVISION voice G:\WSL\YAROVISION voice G:\WSL\images\vs-rocm-base.vhdx --vhd
 wsl --manage YAROVISION voice --set-sparse true --allow-unsafe
 wsl -d YAROVISION voice -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/provision-voicestudio.sh | bash"
 wsl -d YAROVISION voice -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/verify-gpu.sh | bash"
@@ -488,7 +488,7 @@ the system ROCm in `/opt/rocm`**. `rocm-hip-runtime` alone is not enough. To
 list what is missing:
 
 ```bash
-cd ~/VoiceStudio/.venv/lib/python3.11/site-packages
+cd ~/YAROVISION voice/.venv/lib/python3.11/site-packages
 for f in torch/lib/*.so torchaudio/lib/*.so torchvision/*.so; do ldd "$f" | grep 'not found'; done | sort -u
 ```
 

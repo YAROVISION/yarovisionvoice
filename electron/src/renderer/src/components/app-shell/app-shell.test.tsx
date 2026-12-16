@@ -57,7 +57,6 @@ describe('AppShell', () => {
 });
 
 it.each([
-  ['/pro', true],
   ['/integrations', true],
   ['/settings/general', false],
 ])('gives %s headers clearance from the macOS account corner: %s', (path, padded) => {

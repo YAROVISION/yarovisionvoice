@@ -1,7 +1,7 @@
 # Performance baselines
 
 Startup, idle and bundle-size numbers that the performance work in
-[#3924](https://github.com/debpalash/VoiceStudio/issues/3924) is judged against.
+[#3924](https://github.com/YAROVISION/yarovisionvoice/issues/3924) is judged against.
 Each change that claims a speed-up quotes a before/after from the same harness
 on the same machine. Earlier one-off measurements (first-launch slowness,
 per-import memory, model warm-up memory) are in [perf/baseline.md](perf/baseline.md).
@@ -20,7 +20,7 @@ bun install --frozen-lockfile && bun run --cwd electron build   # for bundle and
 .venv/bin/python scripts/bench/bench.py                          # everything, 5 runs
 .venv/bin/python scripts/bench/bench.py --only backend,imports --runs 3
 .venv/bin/python scripts/bench/bench.py --only app \
-    --app /Applications/VoiceStudio.app/Contents/MacOS/VoiceStudio  # an installed build
+    --app /Applications/YAROVISION voice.app/Contents/MacOS/YAROVISION voice  # an installed build
 node scripts/bench/bundle.mjs                                    # bundle sizes only
 ```
 
@@ -40,7 +40,7 @@ install (see [perf/baseline.md](perf/baseline.md)), and inference.
 ## Baseline: 0.5.8-beta.3, macOS (2026-11-09)
 
 Apple M2, 16 GB, macOS 27.0.1 (Darwin 27.0.1), Python 3.11.15, `main` at
-`d40fd359c` (0.5.8-beta.3). Installed app: `/Applications/VoiceStudio.app`
+`d40fd359c` (0.5.8-beta.3). Installed app: `/Applications/YAROVISION voice.app`
 0.5.8-beta.3. No models in the isolated caches. 5 runs each.
 
 ### Backend (dev `.venv`, repo backend)

@@ -336,7 +336,7 @@ jobs:
           name: signpath-unsigned-${{ matrix.platform }}-${{ matrix.arch }}
           retention-days: ${{ inputs.rehearsal && 3 || 7 }}
           if-no-files-found: error
-          path: electron/release/VoiceStudio-*.exe
+          path: electron/release/YAROVISION voice-*.exe
       - name: Sign the Windows installer with SignPath
         if: env.SIGNPATH_ENABLED == 'true'
         timeout-minutes: 70
@@ -377,7 +377,7 @@ jobs:
             echo "Explicit unsigned macOS publication: no Developer ID is configured"
             exit 0
           fi
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
+          APP=$(find electron/release -maxdepth 2 -name YAROVISION voice.app -type d -print -quit)
           test -n "$APP"
           codesign --verify --deep --strict "$APP"
           spctl --assess --type execute --verbose=2 "$APP"
@@ -386,7 +386,7 @@ jobs:
         if: inputs.publish == true && inputs.allow_unsigned != true && matrix.platform == 'win32'
         shell: pwsh
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/YAROVISION voice-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           foreach ($installer in $installers) {
             $signature = Get-AuthenticodeSignature $installer.FullName
@@ -399,8 +399,8 @@ jobs:
         env:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_MACOS_CSC_LINK != '' }}
         run: |
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
-          test -n "$APP" || { echo "No VoiceStudio.app to verify"; exit 1; }
+          APP=$(find electron/release -maxdepth 2 -name YAROVISION voice.app -type d -print -quit)
+          test -n "$APP" || { echo "No YAROVISION voice.app to verify"; exit 1; }
           # An invalid bundle signature makes browser downloads open as "damaged".
           codesign --verify --deep --strict "$APP" || { echo "macOS bundle signature is invalid"; exit 1; }
           # stapler validate reaches Apple over the network; retry so a dropped
@@ -428,7 +428,7 @@ jobs:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_WINDOWS_CSC_LINK != '' || env.SIGNPATH_ENABLED == 'true' }}
           TEST_SIGNED: ${{ env.REHEARSAL == 'true' && env.SIGNPATH_ENABLED == 'true' && env.SIGNPATH_POLICY == 'test-signing' }}
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/YAROVISION voice-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           # A rehearsal's test certificate chains to no trusted root. Accept that
           # one failure only: the signature must be intact (no HashMismatch) and
@@ -476,7 +476,7 @@ jobs:
         working-directory: electron
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
-            for image in release/VoiceStudio-*-linux-x64.AppImage; do
+            for image in release/YAROVISION voice-*-linux-x64.AppImage; do
               VOICESTUDIO_PACKAGED_EXE="electron/$image" xvfb-run -a node tests/packaged-smoke.mjs --setup
             done
           else
@@ -489,7 +489,7 @@ jobs:
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-*
+            electron/release/YAROVISION voice-*
             electron/release/electron-*.yml
             electron/release/store-artifact-manifest-*.json
 
@@ -548,13 +548,13 @@ jobs:
       - name: Download the Android build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: VoiceStudio-android-release
-          path: phone-assets/VoiceStudio-android-release
+          pattern: YAROVISION voice-android-release
+          path: phone-assets/YAROVISION voice-android-release
       - name: Download the iPhone build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: VoiceStudio-ios-unsigned
-          path: phone-assets/VoiceStudio-ios-unsigned
+          pattern: YAROVISION voice-ios-unsigned
+          path: phone-assets/YAROVISION voice-ios-unsigned
       - name: Collect phone binaries
         if: inputs.phones_later != true
         run: |
@@ -567,9 +567,9 @@ jobs:
             else echo "Missing phone binary $1"; exit 1
             fi
           }
-          collect phone-assets/VoiceStudio-android-release/VoiceStudio.apk "release-assets/VoiceStudio-${VERSION}-android.apk"
-          collect phone-assets/VoiceStudio-android-release/VoiceStudio.aab "release-assets/VoiceStudio-${VERSION}-android.aab"
-          collect phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudio-${VERSION}-ios-unsigned.ipa"
+          collect phone-assets/YAROVISION voice-android-release/YAROVISION voice.apk "release-assets/YAROVISION voice-${VERSION}-android.apk"
+          collect phone-assets/YAROVISION voice-android-release/YAROVISION voice.aab "release-assets/YAROVISION voice-${VERSION}-android.aab"
+          collect phone-assets/YAROVISION voice-ios-unsigned/YAROVISION voice-unsigned.ipa "release-assets/YAROVISION voice-${VERSION}-ios-unsigned.ipa"
       - name: Validate all platforms before creating a release
         run: |
           if [ "$REHEARSAL" = true ]; then

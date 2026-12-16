@@ -1,4 +1,4 @@
-"""VoiceStudio release-brand and source-launch contracts."""
+"""YAROVISION voice release-brand and source-launch contracts."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def test_current_version_is_in_lockstep_everywhere() -> None:
         assert match and Version(match.group(1)) == Version(CURRENT_VERSION), path
 
 
-def test_visible_brand_surfaces_say_voicestudio() -> None:
+def test_visible_brand_surfaces_say_yarovision_voice() -> None:
     visible_files = ("electron/build/Info.plist", "electron/src/renderer/index.html")
     product_name = json.loads((ROOT / "config/app.json").read_text(encoding="utf-8"))["productName"]
     assert product_name == "YAROVISION voice"
@@ -109,10 +109,10 @@ def test_canonical_logo_changes_run_mobile_builds(event: str) -> None:
     assert any(fnmatchcase("docs/logo.svg", pattern) for pattern in workflow["on"][event]["paths"])
 
 
-def test_python_package_metadata_points_to_voicestudio() -> None:
+def test_python_package_metadata_points_to_yarovisionvoice() -> None:
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'Homepage = "https://github.com/debpalash/VoiceStudio"' in pyproject
-    assert 'Repository = "https://github.com/debpalash/VoiceStudio"' in pyproject
+    assert 'Homepage = "https://github.com/YAROVISION/yarovisionvoice"' in pyproject
+    assert 'Repository = "https://github.com/YAROVISION/yarovisionvoice"' in pyproject
     assert '"Upstream TTS Model" = "https://github.com/k2-fsa/OmniVoice"' in pyproject
 
 

@@ -56,7 +56,6 @@ const SettingsPage = lazyRouteComponent(
   () => import('@/features/settings/settings-page'),
   'SettingsPage',
 );
-const ProPage = lazyRouteComponent(() => import('@/features/pro/pro-page'), 'ProPage');
 const SavedVoicesPage = lazyRouteComponent(
   () => import('@/features/clone/saved-voices-page'),
   'SavedVoicesPage',
@@ -81,7 +80,6 @@ export const PAGES = [
   IntegrationDetailPage,
   ApiActivityPage,
   SettingsPage,
-  ProPage,
 ];
 
 /**
@@ -302,11 +300,6 @@ export const storageRoute = createRoute({
   path: '/settings/storage',
   component: SettingsPage,
 });
-export const proRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/pro',
-  component: ProPage,
-});
 export const updatesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings/updates',
@@ -332,7 +325,6 @@ export const routeTree = rootRoute.addChildren([
   diagnosticsRoute,
   openApiRoute,
   updatesRoute,
-  proRoute,
   storageRoute,
   privacyRoute,
   permissionsRoute,

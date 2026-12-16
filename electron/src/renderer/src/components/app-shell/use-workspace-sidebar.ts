@@ -20,7 +20,6 @@ const SECONDARY_ROUTES = new Set([
   // workspace so the navigation never changes shape between pages.
   '/integrations',
   '/api-activity',
-  '/pro',
 ]);
 // Voice-section routes whose context pane is the shared library (ContextSidebar).
 export const LIBRARY_ROUTES = new Set(['/', '/clone']);

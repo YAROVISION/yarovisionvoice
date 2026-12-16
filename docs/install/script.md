@@ -3,7 +3,7 @@
 The shell installer supports macOS (Apple Silicon and Intel) and Linux x64.
 On Windows, download the `YAROVISION voice-…-win-x64.exe` installer (or
 `…-win-arm64.exe` on a Snapdragon/ARM PC) from
-[Releases](https://github.com/debpalash/VoiceStudio/releases).
+[Releases](https://github.com/YAROVISION/yarovisionvoice/releases).
 
 Or use PowerShell. Use the `.ps1` URL: the bare `/install` URL is not guaranteed to detect PowerShell and can return the shell script (#2973):
 
@@ -32,7 +32,7 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --main
 
 `--source` is an alias for `--main`. It cannot be combined with `--version`.
 Release packages are named `YAROVISION voice-<version>-<os>-<arch>`; the installers
-still find the `VoiceStudio-Electron-*` names that releases up to v0.5.7-beta.3 used.
+still find the `YAROVISION voice-Electron-*` names that releases up to v0.5.7-beta.3 used.
 After downloading the script for inspection, the equivalent local commands are
 `sh scripts/install.sh`, `sh scripts/install.sh --version X.Y.Z`, and
 `sh scripts/install.sh --main`.
@@ -43,7 +43,7 @@ If `voicestudio.sh/install` is unreachable or returns 404, run the same script
 straight from the repository, or clone it and run `scripts/install.sh`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/debpalash/VoiceStudio/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/YAROVISION/yarovisionvoice/main/scripts/install.sh | sh
 ```
 
 Requires curl and `shasum` (included on macOS) or `sha256sum`. The installer
@@ -57,14 +57,14 @@ Quit YAROVISION voice completely before replacing it (Command-Q on macOS). The s
 installer refuses to replace or uninstall a running app when `pgrep` is available,
 and checks again before replacing files. macOS refreshes the installed app's
 Launch Services registration so Launchpad can find the new version.
-macOS installs `VoiceStudio.app` in
+macOS installs `YAROVISION voice.app` in
 `/Applications`, or `~/Applications` if `/Applications` is not writable.
 On macOS the installer also clears the `com.apple.quarantine` flag and, when
 `codesign --verify --deep --strict` fails (releases shipped before the build
 signed ad hoc, #2763), re-signs the bundle ad hoc so Gatekeeper does not report
 "damaged". A valid or notarized signature is never touched. On an Intel Mac it
 prints that the local backend needs Apple Silicon.
-Linux installs the AppImage as `~/.local/bin/VoiceStudio`. Current builds expose
+Linux installs the AppImage as `~/.local/bin/YAROVISION voice`. Current builds expose
 the package's unified `voicestudio` command through `~/.local/bin` on macOS and
 Linux and configure PATH for Bash, Zsh, POSIX and Fish shells.
 No separate Python installation is required. An existing custom launcher is
@@ -217,7 +217,7 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall
 ```
 
 On macOS this removes the Electron app from `/Applications` and `~/Applications`;
-on Linux it removes the script-installed `~/.local/bin/VoiceStudio` AppImage.
+on Linux it removes the script-installed `~/.local/bin/YAROVISION voice` AppImage.
 It also removes its own command symlink, leaving independently installed CLI
 packages and custom launchers alone. Shared PATH entries remain available to
 other tools.

@@ -121,13 +121,13 @@ identical generic engine failures; absent or non-text class values are omitted.
 ## Source checkout
 
 Code repair edits YAROVISION voice's source, so the agent needs your own copy of the repository: a
-*source checkout*. The installed app (for example `/Applications/VoiceStudio.app`,
-`C:\Program Files\VoiceStudio` or the AppImage) holds packaged files, not source, and cannot be
+*source checkout*. The installed app (for example `/Applications/YAROVISION voice.app`,
+`C:\Program Files\YAROVISION voice` or the AppImage) holds packaged files, not source, and cannot be
 edited. A ZIP download from GitHub is not a checkout either, because it has no git history to diff
 against. Make one with:
 
 ```sh
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 ```
 
 Then turn on **Allow source-code repair**, click **Choose folder…** and pick the new `YAROVISION voice` folder.

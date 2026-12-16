@@ -51,9 +51,10 @@ it('lists the top ten plus More integrations, skipping slugs not in the director
   open();
   const items = await screen.findAllByRole('menuitem');
   const labels = items.map((item) => item.textContent);
-  expect(labels).toHaveLength(CONNECT_MENU_ITEMS.length - 1 + 1);
+  expect(labels).toHaveLength(CONNECT_MENU_ITEMS.length - 1 + 2);
   expect(labels).not.toContain('CURSOR');
   expect(labels[0]).toBe('CLAUDE');
+  expect(labels.at(-2)).toBe('connectMenu.deepseek');
   expect(labels.at(-1)).toBe('connectMenu.more');
 });
 
@@ -81,4 +82,15 @@ it('More integrations opens the directory', async () => {
   open();
   fireEvent.click(await screen.findByRole('menuitem', { name: 'connectMenu.more' }));
   expect(navigate).toHaveBeenCalledWith({ to: '/integrations' });
+});
+
+it('Connect DeepSeek opens LLM model settings', async () => {
+  render(<ConnectMenu />);
+  open();
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'connectMenu.deepseek' }));
+  expect(navigate).toHaveBeenCalledWith({
+    to: '/settings/models/$family',
+    params: { family: 'llm' },
+    search: { provider: 'deepseek' },
+  });
 });

@@ -4,14 +4,14 @@
     <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Badge Trendshift che mostra la posizione di YAROVISION voice tra i repository di tendenza" width="220" height="48" /></a>
   </p>
   <p>
-    <strong>🎉 <a href="https://github.com/debpalash/VoiceStudio/stargazers">100.000 stelle su GitHub — grazie!</a></strong>
+    <strong>🎉 <a href="https://github.com/YAROVISION/yarovisionvoice/stargazers">100.000 stelle su GitHub — grazie!</a></strong>
   </p>
   <h2>Studio vocale con IA. Sul tuo dispositivo.</h2>
   <h3>Clona e crea voci, doppia, detta, trascrivi e narra in 646 lingue.</h3>
   <p>Funziona su laptop, desktop, server, telefono, tablet e altro ancora</p>
   <p>
     <a href="https://voicestudio.sh/?utm_source=github&utm_medium=readme&utm_campaign=project">Sito web</a> ·
-    <a href="https://github.com/debpalash/VoiceStudio/releases/latest">Scarica</a> ·
+    <a href="https://github.com/YAROVISION/yarovisionvoice/releases/latest">Scarica</a> ·
     <a href="#get-started">Per iniziare</a> ·
     <a href="#documentation">Documentazione</a> ·
     <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">YAROVISION voice Pro</a> ·
@@ -26,8 +26,8 @@
   <!-- README_LANGUAGES_END -->
 
   <p>
-    <a href="https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a" alt="CI" /></a>
-    <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b" alt="Ultima versione" /></a>
+    <a href="https://github.com/YAROVISION/yarovisionvoice/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/YAROVISION/yarovisionvoice/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a" alt="CI" /></a>
+    <a href="https://github.com/YAROVISION/yarovisionvoice/releases/latest"><img src="https://img.shields.io/github/v/release/YAROVISION/yarovisionvoice?style=flat-square&amp;labelColor=27272a&amp;color=52525b" alt="Ultima versione" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a" alt="AGPL-3.0" /></a>
     <a href="https://discord.gg/bzQavDfVV9"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white" alt="Join Discord" /></a>
   </p>
@@ -51,10 +51,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/badge/Scarica-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff" alt="Scarica" height="24" /></a>
+  <a href="https://github.com/YAROVISION/yarovisionvoice/releases/latest"><img src="https://img.shields.io/badge/Scarica-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff" alt="Scarica" height="24" /></a>
   <a href="#get-started"><img src="https://img.shields.io/badge/Per%20iniziare-27272a?style=for-the-badge" alt="Per iniziare" height="24" /></a>
-  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge" alt="YAROVISION voice Pro" height="24" /></a>
-  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge" alt="YAROVISION voice Cloud" height="24" /></a>
+  <a href="https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/YAROVISION voice%20Pro-27272a?style=for-the-badge" alt="YAROVISION voice Pro" height="24" /></a>
+  <a href="https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge"><img src="https://img.shields.io/badge/YAROVISION voice%20Cloud-27272a?style=for-the-badge" alt="YAROVISION voice Cloud" height="24" /></a>
 </p>
 
 <a id="what-you-can-do"></a>
@@ -171,7 +171,7 @@ brew install --cask debpalash/tap/voicestudio
 
 Scarica DMG per il tuo Mac, aprilo e trascina YAROVISION voice in Applicazioni.
 
-[Scarica](https://github.com/debpalash/VoiceStudio/releases/latest) · [Guida](../../docs/install/macos.md)
+[Scarica](https://github.com/YAROVISION/yarovisionvoice/releases/latest) · [Guida](../../docs/install/macos.md)
 
 </details>
 
@@ -217,14 +217,14 @@ La [configurazione sperimentale Windows ROCm](../../docs/install/windows-rocm.md
 irm https://voicestudio.sh/install.ps1 | iex
 ```
 
-[Scarica il programma di installazione di Windows](https://github.com/debpalash/VoiceStudio/releases/latest) · [Guida](../../docs/install/windows.md) · [AMD ROCm](../../docs/install/windows-rocm.md)
+[Scarica il programma di installazione di Windows](https://github.com/YAROVISION/yarovisionvoice/releases/latest) · [Guida](../../docs/install/windows.md) · [AMD ROCm](../../docs/install/windows-rocm.md)
 
 <details>
 <summary>Windows su ARM · sperimentale</summary>
 
 Interfaccia utente nativa dell'app; il backend Python x64 viene eseguito in emulazione sulla CPU.
 
-[Scarica](https://github.com/debpalash/VoiceStudio/releases/latest) · [Guida](../../docs/install/windows.md)
+[Scarica](https://github.com/YAROVISION/yarovisionvoice/releases/latest) · [Guida](../../docs/install/windows.md)
 
 </details>
 
@@ -283,10 +283,10 @@ sudo pacman -U ./voicestudio-bin-*.pkg.tar.zst
 
 Scarica `.deb` nella cartella corrente, quindi installalo:
 
-[Scarica](https://github.com/debpalash/VoiceStudio/releases/latest)
+[Scarica](https://github.com/YAROVISION/yarovisionvoice/releases/latest)
 
 ```sh
-sudo apt install ./VoiceStudio-*-linux-x64.deb
+sudo apt install ./YAROVISION voice-*-linux-x64.deb
 ```
 
 </details>
@@ -315,11 +315,11 @@ sudo snap connect voicestudio:audio-record
 
 Scarica AppImage nella cartella corrente, quindi avviala:
 
-[Scarica](https://github.com/debpalash/VoiceStudio/releases/latest)
+[Scarica](https://github.com/YAROVISION/yarovisionvoice/releases/latest)
 
 ```sh
 chmod +x YAROVISION voice-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+./YAROVISION voice-*-linux-x64.AppImage
 ```
 
 </details>
@@ -330,7 +330,7 @@ chmod +x YAROVISION voice-*-linux-x64.AppImage
 Accedi all'ambiente di sviluppo FHS del repository, quindi esegui dal sorgente:
 
 ```sh
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 cd YAROVISION voice
 nix develop .#fhs
 bun run dev
@@ -355,7 +355,7 @@ bun run dev
 
 Immagini container stabili · CPU · NVIDIA CUDA · AMD ROCm.
 
-<a href="https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio"><img src="https://img.shields.io/badge/GHCR-27272a?style=flat-square&amp;logo=github&amp;logoColor=ffffff" alt="GHCR" height="20" /></a>
+<a href="https://github.com/YAROVISION/yarovisionvoice/pkgs/container/voicestudio"><img src="https://img.shields.io/badge/GHCR-27272a?style=flat-square&amp;logo=github&amp;logoColor=ffffff" alt="GHCR" height="20" /></a>
 
 **Esegui localmente sulla CPU (Bash)**
 
@@ -366,7 +366,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/yarovision/yarovisionvoice:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -389,7 +389,7 @@ Apri http://localhost:3900 e utilizza la chiave API stampata di seguito.
 
 Android 10+ · Anteprima · Sul dispositivo, offline dopo il download del modello.
 
-[Scarica APK](https://github.com/debpalash/VoiceStudio/releases/latest) · [Guida](../../docs/mobile.md#install)
+[Scarica APK](https://github.com/YAROVISION/yarovisionvoice/releases/latest) · [Guida](../../docs/mobile.md#install)
 
 <details>
 <summary>F-Droid · Archivio YAROVISION voice</summary>
@@ -397,7 +397,7 @@ Android 10+ · Anteprima · Sul dispositivo, offline dopo il download del modell
 Aggiungi questo repository in un client compatibile con F-Droid; verificare l'impronta digitale nella guida.
 
 ```text
-https://debpalash.github.io/VoiceStudio/fdroid/repo
+https://debpalash.github.io/YAROVISION voice/fdroid/repo
 ```
 
 [Guida](../../store/fdroid/README.md)
@@ -410,10 +410,10 @@ https://debpalash.github.io/VoiceStudio/fdroid/repo
 Aggiungi questa fonte in Obtainium o importa la configurazione fornita.
 
 ```text
-https://github.com/debpalash/VoiceStudio
+https://github.com/YAROVISION/yarovisionvoice
 ```
 
-[Importa configurazione](https://debpalash.github.io/VoiceStudio/obtainium.json)
+[Importa configurazione](https://debpalash.github.io/YAROVISION voice/obtainium.json)
 
 </details>
 
@@ -441,13 +441,13 @@ iOS/iPadOS 17+ · Anteprima · Sul dispositivo, offline dopo il download del mod
 
 Scarica l'IPA e segui le istruzioni per la firma e il sideload.
 
-[Scarica](https://github.com/debpalash/VoiceStudio/releases/latest) · [Guida](../../docs/mobile.md#install)
+[Scarica](https://github.com/YAROVISION/yarovisionvoice/releases/latest) · [Guida](../../docs/mobile.md#install)
 
 </blockquote>
 
 </details>
 
-I programmi di installazione per desktop e telefono si trovano sull'[ultima versione](https://github.com/debpalash/VoiceStudio/releases/latest); Le immagini Docker provengono da GHCR. Nessuna GPU? L'app è completamente utilizzabile sulla CPU, solo più lenta. I motori GGUF nativi possono anche utilizzare Vulkan su GPU AMD, Intel e NVIDIA; GGUF OmniVoice sceglie automaticamente la GPU e le dimensioni del modello su Windows e Linux ([OmniVoice](../../docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](../../docs/engines/cosyvoice-gguf.md)). Velocità per motore e hardware: [prestazioni](../../docs/performance.md).
+I programmi di installazione per desktop e telefono si trovano sull'[ultima versione](https://github.com/YAROVISION/yarovisionvoice/releases/latest); Le immagini Docker provengono da GHCR. Nessuna GPU? L'app è completamente utilizzabile sulla CPU, solo più lenta. I motori GGUF nativi possono anche utilizzare Vulkan su GPU AMD, Intel e NVIDIA; GGUF OmniVoice sceglie automaticamente la GPU e le dimensioni del modello su Windows e Linux ([OmniVoice](../../docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](../../docs/engines/cosyvoice-gguf.md)). Velocità per motore e hardware: [prestazioni](../../docs/performance.md).
 
 
 <a id="get-started"></a>
@@ -465,12 +465,12 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --main            # build c
 curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # remove the app, keep your data
 ```
 
-Se `voicestudio.sh` non è raggiungibile, esegui lo script direttamente dal repository: `curl -fsSL https://raw.githubusercontent.com/debpalash/VoiceStudio/main/scripts/install.sh | sh`. Prerequisiti e comportamento: [guida all'installazione](../../docs/install/script.md).
+Se `voicestudio.sh` non è raggiungibile, esegui lo script direttamente dal repository: `curl -fsSL https://raw.githubusercontent.com/YAROVISION/yarovisionvoice/main/scripts/install.sh | sh`. Prerequisiti e comportamento: [guida all'installazione](../../docs/install/script.md).
 
 **Dalla fonte**
 
 ```bash
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 cd YAROVISION voice
 bun run dev
 ```
@@ -483,7 +483,7 @@ Vedere [Configurazione dell'elettrone](../../electron/README.md).
 
 ```text
 Install the YAROVISION voice app on this device and verify it works, following
-https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
+https://github.com/YAROVISION/yarovisionvoice/blob/main/docs/install/agent.md
 ```
 
 Aggiornamento dalla 0.5.3 o precedente (l'app Tauri)? [Installa la nuova app separatamente](../../docs/electron-migration.md).
@@ -505,7 +505,7 @@ Aggiornamento dalla 0.5.3 o precedente (l'app Tauri)? [Installa la nuova app sep
 | App del telefono | [iOS e Android](../../docs/mobile.md) |
 | Sviluppo | [Contribuire](../../.github/CONTRIBUTING.md) ([firmare il CLA](../../.github/CONTRIBUTING.md#contribution-licensing) prima del tuo primo PR) · [Changelog](../../CHANGELOG.md) · [Criteri di firma del codice](../code-signing-policy.md) |
 
-Competenze per gli agenti: `npx skills add debpalash/VoiceStudio` (**voicestudio** per l’audio, **voicestudio-maintainer** per il repository).
+Competenze per gli agenti: `npx skills add YAROVISION/yarovisionvoice` (**voicestudio** per l’audio, **voicestudio-maintainer** per il repository).
 
 <a id="sponsors"></a>
 
@@ -521,7 +521,7 @@ YAROVISION voice è gratuito e non dipende da un servizio cloud a pagamento. Gli
 Per richieste di sponsorizzazione, contattare [sponsor@voicestudio.sh](mailto:sponsor@voicestudio.sh).
 
 <a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor su GitHub Sponsor" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Livelli e vantaggi](../../SPONSORS.md) · [Inserisci il tuo logo nell'elenco](https://github.com/debpalash/VoiceStudio/issues/new?template=sponsor.yml)
+[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Livelli e vantaggi](../../SPONSORS.md) · [Inserisci il tuo logo nell'elenco](https://github.com/YAROVISION/yarovisionvoice/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -555,7 +555,7 @@ Altri progetti: [debpalash](https://github.com/debpalash?tab=repositories) · [v
 
 <a href="https://github.com/kevin9327"><img src="https://github.com/kevin9327.png?size=96" width="44" height="44" alt="@kevin9327" title="@kevin9327"></a> <a href="https://github.com/jaketame"><img src="https://github.com/jaketame.png?size=96" width="44" height="44" alt="@jaketame" title="@jaketame"></a> <a href="https://github.com/psiberfunk"><img src="https://github.com/psiberfunk.png?size=96" width="44" height="44" alt="@psiberfunk" title="@psiberfunk"></a> <a href="https://github.com/rudycelekli"><img src="https://github.com/rudycelekli.png?size=96" width="44" height="44" alt="@rudycelekli" title="@rudycelekli"></a> <a href="https://github.com/paoloantinori"><img src="https://github.com/paoloantinori.png?size=96" width="44" height="44" alt="@paoloantinori" title="@paoloantinori"></a> <a href="https://github.com/Chang-Jin-Lee"><img src="https://github.com/Chang-Jin-Lee.png?size=96" width="44" height="44" alt="@Chang-Jin-Lee" title="@Chang-Jin-Lee"></a> <a href="https://github.com/swadhinbiswas"><img src="https://github.com/swadhinbiswas.png?size=96" width="44" height="44" alt="@swadhinbiswas" title="@swadhinbiswas"></a> <a href="https://github.com/BichengWang"><img src="https://github.com/BichengWang.png?size=96" width="44" height="44" alt="@BichengWang" title="@BichengWang"></a> <a href="https://github.com/nirmalchatur"><img src="https://github.com/nirmalchatur.png?size=96" width="44" height="44" alt="@nirmalchatur" title="@nirmalchatur"></a> <a href="https://github.com/Shivendra-Coherent"><img src="https://github.com/Shivendra-Coherent.png?size=96" width="44" height="44" alt="@Shivendra-Coherent" title="@Shivendra-Coherent"></a> <a href="https://github.com/marreiradigital"><img src="https://github.com/marreiradigital.png?size=96" width="44" height="44" alt="@marreiradigital" title="@marreiradigital"></a> <a href="https://github.com/nvtoan0201-swe"><img src="https://github.com/nvtoan0201-swe.png?size=96" width="44" height="44" alt="@nvtoan0201-swe" title="@nvtoan0201-swe"></a>
 
-Grazie a tutti coloro che inviano codice, report, traduzioni e idee. [Tutti i contributori](https://github.com/debpalash/VoiceStudio/graphs/contributors) · [Contribuisci](../../.github/CONTRIBUTING.md)
+Grazie a tutti coloro che inviano codice, report, traduzioni e idee. [Tutti i contributori](https://github.com/YAROVISION/yarovisionvoice/graphs/contributors) · [Contribuisci](../../.github/CONTRIBUTING.md)
 
 <a id="license--responsible-use"></a>
 

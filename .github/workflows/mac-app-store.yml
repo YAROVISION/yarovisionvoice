@@ -99,7 +99,7 @@ jobs:
           for value in "$PROFILE" "$APP_CERTIFICATE" "$APP_CERTIFICATE_PASSWORD" "$INSTALLER_CERTIFICATE" "$INSTALLER_CERTIFICATE_PASSWORD"; do
             test -n "$value" || { echo "Mac App Store signing inputs are incomplete"; exit 1; }
           done
-          PROFILE_PATH="$RUNNER_TEMP/VoiceStudio.provisionprofile"
+          PROFILE_PATH="$RUNNER_TEMP/YAROVISION voice.provisionprofile"
           printf '%s' "$PROFILE" | base64 -D > "$PROFILE_PATH"
           chmod 600 "$PROFILE_PATH"
           echo "VOICESTUDIO_MAS_PROVISIONING_PROFILE=$PROFILE_PATH" >> "$GITHUB_ENV"
@@ -116,8 +116,8 @@ jobs:
       - name: Verify Apple Distribution signatures and sandbox
         working-directory: electron
         run: |
-          APP=$(find release -type d -path '*mas*' -name VoiceStudio.app -print -quit)
-          PKG=$(find release -maxdepth 1 -type f -name 'VoiceStudio-MacAppStore-*-mac-${{ matrix.arch }}.pkg' -print -quit)
+          APP=$(find release -type d -path '*mas*' -name YAROVISION voice.app -print -quit)
+          PKG=$(find release -maxdepth 1 -type f -name 'YAROVISION voice-MacAppStore-*-mac-${{ matrix.arch }}.pkg' -print -quit)
           test -n "$APP" && test -n "$PKG"
           codesign --verify --deep --strict "$APP"
           codesign --display --entitlements :- "$APP" > "$RUNNER_TEMP/mas-entitlements.plist"
@@ -144,6 +144,6 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-MacAppStore-*-mac-${{ matrix.arch }}.pkg
+            electron/release/YAROVISION voice-MacAppStore-*-mac-${{ matrix.arch }}.pkg
             electron/release/store-artifact-manifest-darwin-${{ matrix.arch }}.json
             electron/release/apple-signing-darwin-${{ matrix.arch }}.json

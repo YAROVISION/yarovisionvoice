@@ -32,7 +32,7 @@ you don't have the repo, so the script below isn't available to you.
 The Windows uninstaller (Settings → Apps) asks **"Also delete YAROVISION voice's
 downloaded runtime and models?"**. The default is **No**, so a quick uninstall
 and reinstall does not re-download several GB, and a silent (`/S`) uninstall
-also keeps them. Choose **Yes** to delete `%APPDATA%\VoiceStudio\runtime` (the
+also keeps them. Choose **Yes** to delete `%APPDATA%\YAROVISION voice\runtime` (the
 managed Python environment) and `%LOCALAPPDATA%\OmniVoice\hf_cache` (model
 weights) and free that space. Your voices and projects in `%APPDATA%\OmniVoice`
 are never deleted by the uninstaller; **Settings → Storage → Remove all data**
@@ -131,8 +131,8 @@ Four kinds of data, in up to four locations:
 
 ```
 ~/Library/Application Support/OmniVoice/      ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
-~/Library/Application Support/VoiceStudio/    ← app folder + the managed Python env (runtime/project/.venv)
-~/Library/Logs/VoiceStudio/                   ← desktop-shell logs
+~/Library/Application Support/YAROVISION voice/    ← app folder + the managed Python env (runtime/project/.venv)
+~/Library/Logs/YAROVISION voice/                   ← desktop-shell logs
 ~/Library/Caches/voicestudio-electron-updater/ ← downloaded updates
 ~/.config/omnivoice/                          ← saved env file (cache location, HF token, ROCm choice)
 ~/.cache/huggingface/                         ← model weights (shared HF cache — see caveat)
@@ -142,7 +142,7 @@ Four kinds of data, in up to four locations:
 
 ```
 ~/.omnivoice/                                 ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
-~/.config/VoiceStudio/                        ← app folder, desktop logs, AND the managed Python env (runtime/project/.venv)
+~/.config/YAROVISION voice/                        ← app folder, desktop logs, AND the managed Python env (runtime/project/.venv)
 ~/.cache/voicestudio-electron-updater/        ← downloaded updates
 ~/.config/omnivoice/                          ← saved env file (cache location, HF token, ROCm choice)
 ~/.cache/huggingface/                         ← model weights (shared HF cache — see caveat)
@@ -154,7 +154,7 @@ Four kinds of data, in up to four locations:
 
 ```
 %APPDATA%\OmniVoice\                           ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
-%APPDATA%\VoiceStudio\                         ← app folder, desktop logs, AND the managed Python env (runtime\project\.venv)
+%APPDATA%\YAROVISION voice\                         ← app folder, desktop logs, AND the managed Python env (runtime\project\.venv)
 %LOCALAPPDATA%\voicestudio-electron-updater\   ← downloaded updates
 %USERPROFILE%\.config\omnivoice\               ← saved env file (cache location, HF token, ROCm choice)
 %LOCALAPPDATA%\OmniVoice\hf_cache\             ← model weights (YAROVISION voice uses a short path here to dodge MAX_PATH)
@@ -168,7 +168,7 @@ the script removes them too:
 ```
 macOS:   ~/Library/Application Support/com.debpalash.omnivoice-studio/, ~/Library/Logs/OmniVoice/,
          ~/Library/Logs/com.debpalash.omnivoice-studio/
-Linux:   ~/.local/share/com.debpalash.omnivoice-studio/, ~/.local/state/VoiceStudio/
+Linux:   ~/.local/share/com.debpalash.omnivoice-studio/, ~/.local/state/YAROVISION voice/
 Windows: %LOCALAPPDATA%\com.debpalash.omnivoice-studio\, %LOCALAPPDATA%\OmniVoice\Logs\
 ```
 
@@ -184,7 +184,7 @@ model paths don't hit the 260-character `MAX_PATH` limit.
   runtime you moved to another drive lives in the `YAROVISION voice` folder you
   picked. When you picked that folder during first-run setup, your data and models
   live inside it too (`data`, `models`) and are offered as separate choices.
-- **Portable mode:** everything lives in an `OmniVoiceStudio-Data/` folder next
+- **Portable mode:** everything lives in an `OmniYAROVISION voice-Data/` folder next
   to the app binary — delete that one folder and you're done.
 - **App-managed engine sidecars:** if YAROVISION voice installed IndexTTS 2.5,
   CosyVoice, or another sidecar, its isolated venv lives under `engines/` in the
@@ -208,7 +208,7 @@ model paths don't hit the 260-character `MAX_PATH` limit.
 The steps above clear the **data**; removing the installed **app** is the
 normal per-platform step:
 
-- **macOS:** drag **VoiceStudio.app** from `/Applications` to the Trash.
+- **macOS:** drag **YAROVISION voice.app** from `/Applications` to the Trash.
 - **Windows:** **Settings → Apps → Installed apps → YAROVISION voice →
   Uninstall** (or via "Add or remove programs"). The non-elevated artifact
   appears as **YAROVISION voice (Current User)** and can be removed by that user

@@ -12,7 +12,7 @@ and declining or skipping it keeps them off. Set
 `-e OMNIVOICE_ANALYTICS_DISABLED=1` to switch analytics off entirely. Model
 weights download from Hugging Face when you install a model.
 
-**Official images:** [`ghcr.io/debpalash/voicestudio`](https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio)
+**Official images:** [`ghcr.io/yarovision/yarovisionvoice`](https://github.com/YAROVISION/yarovisionvoice/pkgs/container/voicestudio)
 and [`palashdeb/omnivoice-studio` on Docker Hub](https://hub.docker.com/r/palashdeb/omnivoice-studio) — same images, same tags.
 The former `ghcr.io/debpalash/omnivoice-studio` path remains a compatible alias.
 
@@ -102,14 +102,14 @@ master key.
 ## Pull and run (CPU)
 
 ```bash
-docker pull ghcr.io/debpalash/voicestudio:stable
+docker pull ghcr.io/yarovision/yarovisionvoice:stable
 
 docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/yarovision/yarovisionvoice:stable
 ```
 
 > **Docker Hub mirror:** the same images are published to
@@ -129,7 +129,7 @@ docker run -d --name omnivoice --gpus all \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/yarovision/yarovisionvoice:stable
 ```
 
 GPU mode requires the
@@ -149,7 +149,7 @@ docker run -d --name omnivoice --gpus all \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-cuda-arm64
+  ghcr.io/yarovision/yarovisionvoice:stable-cuda-arm64
 ```
 
 It needs the NVIDIA Container Toolkit and a driver that supports CUDA 12.9.
@@ -194,7 +194,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-rocm
+  ghcr.io/yarovision/yarovisionvoice:stable-rocm
 ```
 
 ### AMD GPU on WSL2
@@ -219,7 +219,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-rocm
+  ghcr.io/yarovision/yarovisionvoice:stable-rocm
 ```
 
 The image currently uses ROCm 7.2.x, so `HSA_ENABLE_DXG_DETECTION=1` is
@@ -262,7 +262,7 @@ The same flags work with **Podman** (`podman run --device /dev/kfd
 ```ini
 # ~/.config/containers/systemd/omnivoice.container
 [Container]
-Image=ghcr.io/debpalash/voicestudio:stable-rocm
+Image=ghcr.io/yarovision/yarovisionvoice:stable-rocm
 AddDevice=/dev/kfd
 AddDevice=/dev/dri
 PublishPort=127.0.0.1:3900:3900
@@ -499,7 +499,7 @@ docker run -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_PUBLIC_API_BASE=https://api.your-host.example \
   -e OMNIVOICE_ALLOWED_ORIGINS=https://ui.your-host.example \
   -p 0.0.0.0:3900:3900 \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/yarovision/yarovisionvoice:stable
 ```
 
 List the UI's origin in `OMNIVOICE_ALLOWED_ORIGINS` so the API accepts its
@@ -538,7 +538,7 @@ docker run -d -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_TRUST_HOST_LOOPBACK=1 \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v voicestudio_data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/yarovision/yarovisionvoice:stable
 ```
 
 With `OMNIVOICE_TRUST_HOST_LOOPBACK=1`, requests whose socket address is

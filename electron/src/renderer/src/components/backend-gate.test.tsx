@@ -949,10 +949,7 @@ it('offers help links before opening either install option', () => {
     'href',
     discord.getAttribute('href'),
   );
-  expect(header.getByRole('link', { name: i18n.t('supportPlans.pro') })).toHaveAttribute(
-    'href',
-    'https://voicestudio.sh/pro',
-  );
+  expect(header.queryByRole('link', { name: i18n.t('supportPlans.pro') })).toBeNull();
   for (const action of actions)
     expect(action.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
   expect(help).toHaveTextContent(i18n.t('setup.help_install'));

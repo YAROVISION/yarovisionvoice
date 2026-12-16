@@ -117,7 +117,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: mobile/native/android/build
-          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Lame/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/VoiceStudioKit/Sources/VSNative/include/Mp3Encoder.h') }}
+          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Lame/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/include/Mp3Encoder.h') }}
 
       # Robolectric's android-all jars (~100 MB each) come from Maven Central, which
       # rate-limits (HTTP 429) shared runner IPs. setup-gradle's cache is read-only
@@ -225,15 +225,15 @@ jobs:
         if: steps.pass.outputs.hit != 'true'
         run: python3 mobile/ios/scripts/test_resources.py
 
-      - name: Build VoiceStudioKit tests
+      - name: Build YAROVISION voiceKit tests
         if: steps.pass.outputs.hit != 'true'
-        working-directory: mobile/ios/VoiceStudioKit
+        working-directory: mobile/ios/YAROVISION voiceKit
         timeout-minutes: 20
         run: swift build --build-tests
 
-      - name: VoiceStudioKit tests
+      - name: YAROVISION voiceKit tests
         if: steps.pass.outputs.hit != 'true'
-        working-directory: mobile/ios/VoiceStudioKit
+        working-directory: mobile/ios/YAROVISION voiceKit
         # Serial on purpose: in parallel the suite hangs on the 3-core runner. The
         # watchdog runs it on a terminal so each test's start line reaches the log at
         # once; a test that prints nothing for 120 s is named, its process stacks are
@@ -272,7 +272,7 @@ jobs:
         if: steps.pass.outputs.hit != 'true'
         run: |
           brew install xcodegen
-          xcodegen generate --spec mobile/ios/VoiceStudio/project.yml
+          xcodegen generate --spec mobile/ios/YAROVISION voice/project.yml
 
       - name: Build app and UI tests (simulator)
         if: steps.pass.outputs.hit != 'true'
@@ -288,7 +288,7 @@ jobs:
           # for UI testing" (kAXErrorCannotComplete).
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
             -scheme YAROVISION voice -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO build-for-testing
 
@@ -301,7 +301,7 @@ jobs:
         # moves on; the step cap bounds anything the allowance cannot.
         timeout-minutes: 60
         run: |
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
             -scheme YAROVISION voice -destination "id=$SIM_UDID" \
             -resultBundlePath "$RUNNER_TEMP/ui.xcresult" \
@@ -310,11 +310,11 @@ jobs:
       - name: Native video export and playback regressions
         if: steps.pass.outputs.hit != 'true'
         run: |
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
-            -scheme VoiceStudioNative -destination "id=$SIM_UDID" \
-            '-only-testing:VoiceStudioKitTests/phoneVideoMuxPreservesOrientationAndMarksPlayableAudio()' \
-            '-only-testing:VoiceStudioKitTests/phoneDubPlaybackRestoresPlaybackAfterDictation()' \
-            '-only-testing:VoiceStudioKitTests/phoneDictationConverterKeepsRightStereoChannel()' \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
+            -scheme YAROVISION voiceNative -destination "id=$SIM_UDID" \
+            '-only-testing:YAROVISION voiceKitTests/phoneVideoMuxPreservesOrientationAndMarksPlayableAudio()' \
+            '-only-testing:YAROVISION voiceKitTests/phoneDubPlaybackRestoresPlaybackAfterDictation()' \
+            '-only-testing:YAROVISION voiceKitTests/phoneDictationConverterKeepsRightStereoChannel()' \
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
       # ScreenshotTour keeps a screenshot of every screen; export them for review.
       - name: Export UI screenshots
@@ -351,32 +351,32 @@ jobs:
       - name: Unsigned iPhone build
         if: steps.pass.outputs.hit != 'true'
         run: |
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
             -scheme YAROVISION voice -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
-          python3 mobile/ios/scripts/validate_privacy_manifests.py "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/VoiceStudio.app"
+          python3 mobile/ios/scripts/validate_privacy_manifests.py "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/YAROVISION voice.app"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/VoiceStudio.app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/VoiceStudio-unsigned.ipa" Payload)
+          cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/YAROVISION voice.app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/YAROVISION voice-unsigned.ipa" Payload)
 
       - id: ios_unsigned_upload
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.pass.outputs.hit != 'true'
         with:
-          name: VoiceStudio-ios-unsigned
-          path: ${{ runner.temp }}/VoiceStudio-unsigned.ipa
+          name: YAROVISION voice-ios-unsigned
+          path: ${{ runner.temp }}/YAROVISION voice-unsigned.ipa
           retention-days: 7
-      - name: Wait before retrying VoiceStudio-ios-unsigned upload
+      - name: Wait before retrying YAROVISION voice-ios-unsigned upload
         if: steps.pass.outputs.hit != 'true' && !cancelled() && steps.ios_unsigned_upload.outcome == 'failure'
         run: sleep 10
-      - name: Retry VoiceStudio-ios-unsigned upload
+      - name: Retry YAROVISION voice-ios-unsigned upload
         if: steps.pass.outputs.hit != 'true' && !cancelled() && steps.ios_unsigned_upload.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VoiceStudio-ios-unsigned
-          path: ${{ runner.temp }}/VoiceStudio-unsigned.ipa
+          name: YAROVISION voice-ios-unsigned
+          path: ${{ runner.temp }}/YAROVISION voice-unsigned.ipa
           retention-days: 7
 
       # Last: record that these inputs passed, for later runs to skip.
@@ -519,7 +519,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: mobile/native/android/build
-          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Lame/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/VoiceStudioKit/Sources/VSNative/include/Mp3Encoder.h') }}
+          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Lame/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/include/Mp3Encoder.h') }}
 
       # Maven Central rate-limits (HTTP 429) shared runner IPs; download every
       # dependency here, with backoff, rather than inside the emulator run.
@@ -585,7 +585,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: mobile/native/android/build
-          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Lame/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/VoiceStudioKit/Sources/VSNative/include/Mp3Encoder.h') }}
+          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Lame/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/include/Mp3Encoder.h') }}
 
       # Maven Central rate-limits (HTTP 429) shared runner IPs; download every
       # dependency here, with backoff, rather than inside the emulator run.

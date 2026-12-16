@@ -49,7 +49,7 @@ Snapcraft Builds the variable is not read, so use
 <a id="install-appimage"></a>
 
 Download a package from the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest):
+[Releases page](https://github.com/YAROVISION/yarovisionvoice/releases/latest):
 
 | Package | File |
 |---|---|
@@ -60,13 +60,13 @@ Download a package from the
 
 ```bash
 chmod +x YAROVISION voice-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+./YAROVISION voice-*-linux-x64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime, so it does not need `libfuse2`.
 The [shell installer](script.md) (`curl -fsSL https://voicestudio.sh/install | sh`)
 downloads the latest AppImage, verifies it against the release's
-`SHA256SUMS.txt`, and installs it as `~/.local/bin/VoiceStudio`.
+`SHA256SUMS.txt`, and installs it as `~/.local/bin/YAROVISION voice`.
 
 Current builds include the unified terminal command. Debian packages expose
 `voicestudio` through `/usr/bin` and the shell installer through `~/.local/bin`.
@@ -82,7 +82,7 @@ The .deb also keeps the pre-rename `voicestudio-electron` command as a link to
 **.deb:**
 
 ```bash
-sudo apt install ./VoiceStudio-<version>-linux-x64.deb
+sudo apt install ./YAROVISION voice-<version>-linux-x64.deb
 ```
 
 AppImage installs a downloaded update when you quit. An official `.deb`
@@ -152,7 +152,7 @@ Prerequisites:
 Then, from a clone of the repository:
 
 ```bash
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 cd YAROVISION voice
 node electron/scripts/node-version.mjs
 ```
@@ -291,7 +291,7 @@ AppImage no longer apply. If the window stays blank or the terminal shows GPU
 process errors, start the app once with Chromium's GPU acceleration disabled:
 
 ```bash
-./VoiceStudio-*-linux-x64.AppImage --disable-gpu
+./YAROVISION voice-*-linux-x64.AppImage --disable-gpu
 ```
 
 On Wayland sessions you can also try forcing X11 (XWayland) with
@@ -350,7 +350,7 @@ an AMD-only machine `torch.cuda.is_available()` is `False` and YAROVISION voice 
 on CPU until you opt into the ROCm variant.
 
 > **Running in Docker or Podman instead?** There's a prebuilt ROCm image —
-> `ghcr.io/debpalash/voicestudio:stable-rocm` — with GPU acceleration out of the
+> `ghcr.io/yarovision/yarovisionvoice:stable-rocm` — with GPU acceleration out of the
 > box; see [docker.md](docker.md#pull-and-run-amd-gpu--rocm). The rest of this
 > section is about source/desktop installs. Windows has its own opt-in ROCm
 > setup; see [windows-rocm.md](windows-rocm.md).
@@ -368,7 +368,7 @@ Ways to opt in, in order of preference:
 **1. Packaged app (environment variable).** Install the ROCm userspace
 (`/opt/rocm` or `rocminfo` on PATH), then launch YAROVISION voice once with
 `OMNIVOICE_TORCH_VARIANT=rocm` set, for example
-`OMNIVOICE_TORCH_VARIANT=rocm ./VoiceStudio-*-linux-x64.AppImage`.
+`OMNIVOICE_TORCH_VARIANT=rocm ./YAROVISION voice-*-linux-x64.AppImage`.
 Once setup finishes, the choice is saved in `~/.config/omnivoice/env`, so later
 launches and app updates keep ROCm without the variable. To leave ROCm, launch
 once with `OMNIVOICE_TORCH_VARIANT=cpu`.
@@ -492,7 +492,7 @@ Notes:
   support is incomplete and its cuDNN path can be slower than the CPU. Use
   the native ROCm builds above.
 
-Tracking issue: [#124](https://github.com/debpalash/VoiceStudio/issues/124).
+Tracking issue: [#124](https://github.com/YAROVISION/yarovisionvoice/issues/124).
 
 ## Hugging Face token (optional but recommended)
 

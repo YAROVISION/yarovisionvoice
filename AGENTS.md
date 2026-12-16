@@ -32,6 +32,7 @@ Electron only.
 Binding for every AI agent (Claude, Codex, Cursor, review bots, …). CLAUDE.md is the full constitution; this is the operating contract. When they conflict, CLAUDE.md wins.
 
 ## Token economy (owner directive, 2026-07-20; tightened 2026-07-28)
+
 - **Default to the shortest response that fully answers.** Outlines and tables over prose; no preamble, no recap of what you just did, no re-explaining a fix the diff already shows. Applies to every response, not just status updates.
 - Lead with the outcome. No narration, no restating diffs, no filler praise, no plans you're about to execute anyway.
 - Status updates: one line. Final reports: only what changes the reader's next action.
@@ -41,11 +42,13 @@ Binding for every AI agent (Claude, Codex, Cursor, review bots, …). CLAUDE.md 
 - Tests and CI simulate CI honestly: `HF_HUB_OFFLINE=1` + empty `HF_HUB_CACHE` — a populated dev cache masks real failures.
 
 ## Cross-platform parity: behaviour, not performance
+
 - The parity rule covers user-visible BEHAVIOUR. Hardware acceleration varies by host by design (CUDA/MPS/DirectML, Triton availability, `torch.compile`); skipping an optimization where it physically cannot work is not a parity violation.
 - Do not "fix" a parity finding by disabling a working optimization everywhere. That trades a real regression for a semantic one.
 - A feature the user can see and use on one OS but not another IS a violation. Judge by what the user can do, not by how fast it runs.
 
 ## Merge protocol (hard rules)
+
 1. Never merge without review. Harvest CodeRabbit + Greptile comments first; never merge with an unread Critical/P1.
 2. Never accept a PR as-is: fix findings ON the PR branch pre-merge (maintainer commits fine; credit contributors in the changelog fragment). No merge-then-fix, no comment-and-walk-away.
 3. Merge current `main` into stale branches before judging their CI — PR-green under an old workflow ≠ main-green.
@@ -60,6 +63,7 @@ runtime/config/dependency changes still run CI, as do bundled app assets and
 licence/catalog data. CLA, identity and secret checks remain enabled.
 
 ## Change rules (see CLAUDE.md for full text)
+
 - Root-cause the class, not the instance; fail-before/pass-after regression test; smallest correct change.
 - Default behavior identical on macOS/Windows/Linux; platform-only features go behind explicit opt-in. Divergent default = P0.
 - Local-first: no new required network calls; any HF download gated on installed-ness or explicit user action; all synthetic audio through the `mark_synthetic` chokepoint. Sanctioned calls are listed in `.github/CONTRIBUTING.md` → Quality gates: user-started first-run setup (ffmpeg from GitHub `zackees/ffmpeg_bins`, the huggingface.co/hf-mirror.com reachability probe, `uv.lock`-pinned package downloads from their locked URLs or the chosen/auto-selected regional mirror incl. the parallel wheel prefetch, the Auto region's one-wheel PyPI vs Aliyun speed check, a user-clicked setup connection check (256 KiB from the affected pinned package URL, 15-second limit, no uploads), HF model downloads), opening/enabling the galleries (jsDelivr manifest, GitHub Releases), the dubbing demo videos only when the user clicks Download (sha256-pinned `voicestudio-gallery` GitHub Release assets, owner-approved 2026-11-21, `backend/services/demo_assets.py`), packaged update checks, user-clicked yt-dlp updates from PyPI, user-selected Windows ROCm setup (owner-approved 2026-10-26, hash-pinned: `repo.radeon.com` and `stable.repo.amd.com/rocm/whl-next/` wheels, the OpenNMT/CTranslate2 GitHub release, and this repository's own HIP CTranslate2 release (2026-11-09)), user-clicked optional engine installs/repairs (owner-approved 2026-11-07: GitHub source (branch clone, then the reviewed commit or its archive, plus pinned helper-source archives), a uv-managed python-build-standalone Python when missing, PyPI or mirror packages, the matching `download.pytorch.org` CUDA/CPU/ROCm PyTorch build, HF weights at install or first use), consent-gated analytics, prefilled-URL bug reports, phone content reports sent from a result's Report sheet, the Pro licence check after a key is entered, and YAROVISION voice Cloud sign-in/account calls (and settings sync once cloud sync is on) only after the user turns them on (off by default; switching off stops them at once). Owner-approved exception (2026-09-28): the public GitHub star count may refresh automatically every 20 minutes, without credentials/referrer or user content; offline use remains unaffected.
@@ -84,7 +88,7 @@ Repository rules and tracker mappings override generic skill guidance.
 
 ### Issue tracker
 
-GitHub Issues on `debpalash/VoiceStudio`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `YAROVISION/yarovisionvoice`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

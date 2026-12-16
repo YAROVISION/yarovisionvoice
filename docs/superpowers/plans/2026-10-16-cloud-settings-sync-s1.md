@@ -23,7 +23,7 @@
 - Commits carry no AI attribution (CLAUDE.md).
 
 ## Rulings (made while planning)
-- **Table names.** Tables are `cloud_sync_state`, `cloud_sync_items`, `cloud_sync_outbox` and `cloud_sync_local` (the renderer mirror), not the guide's `sync_*`. VoiceStudioPro already has a `sync_state` table (migration 0019, folder sync) with another schema, and both apps share this code. Cost if wrong: renaming four tables.
+- **Table names.** Tables are `cloud_sync_state`, `cloud_sync_items`, `cloud_sync_outbox` and `cloud_sync_local` (the renderer mirror), not the guide's `sync_*`. YAROVISION voicePro already has a `sync_state` table (migration 0019, folder sync) with another schema, and both apps share this code. Cost if wrong: renaming four tables.
 - **Device and Organization.** The token bridge answer also carries `organization_id` (`personal_organization_id`) and the `sync_api` base URL, so the backend needs no environment table of its own.
 - **Renderer stores.** Renderer keys reach the backend over the renderer's existing loopback HTTP channel (`apiJson`), not through main. Renderer → backend is the path every other renderer setting already uses. Cost if wrong: none; the guide's "via main" was a suggestion.
 - **Favorites.** `voicestudio.gallery.favorites.v1` is an ID array, so the mirror records `added_at` the first time it sees each ID.

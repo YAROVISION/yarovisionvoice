@@ -28,7 +28,6 @@ import {
   BlocksIcon,
   BookOpenIcon,
   BoxesIcon,
-  CrownIcon,
   FilmIcon,
   FolderIcon,
   HistoryIcon,
@@ -220,14 +219,6 @@ export function CommandPaletteDialog({
       icon: BlocksIcon,
       keywords: ['integrations', 'mcp', 'n8n', 'twilio', 'api'],
       run: () => navigate({ to: '/integrations' }),
-    },
-    {
-      id: 'pro',
-      label: t('proPage.title'),
-      group: workspaceGroup,
-      icon: CrownIcon,
-      keywords: ['pro', 'upgrade', 'license'],
-      run: () => navigate({ to: '/pro' }),
     },
     {
       id: 'models',

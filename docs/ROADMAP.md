@@ -1,8 +1,8 @@
 # YAROVISION voice roadmap
 
-The live roadmap is [issue #3425](https://github.com/debpalash/VoiceStudio/issues/3425).
-Use the [open issues](https://github.com/debpalash/VoiceStudio/issues) and
-[open pull requests](https://github.com/debpalash/VoiceStudio/pulls) for current
+The live roadmap is [issue #3425](https://github.com/YAROVISION/yarovisionvoice/issues/3425).
+Use the [open issues](https://github.com/YAROVISION/yarovisionvoice/issues) and
+[open pull requests](https://github.com/YAROVISION/yarovisionvoice/pulls) for current
 scope, decisions, dependencies and implementation status.
 
 For what the app supports today, see the [feature catalog](feature-catalog.md),

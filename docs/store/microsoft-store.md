@@ -27,7 +27,7 @@ requires a separate EXE/MSI listing.
 YAROVISION voice uses Microsoft's unpackaged Win32 EXE path. The Store package is a
 separately named build of the existing NSIS installer:
 
-`VoiceStudio-MicrosoftStore-<version>-win-<arch>.exe`
+`YAROVISION voice-MicrosoftStore-<version>-win-<arch>.exe`
 
 It embeds `VOICESTUDIO_DISTRIBUTION=microsoft-store`, remains a standalone
 installer, accepts the silent `/S` switch and keeps YAROVISION voice's application

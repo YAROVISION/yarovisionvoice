@@ -10,7 +10,7 @@
 
 **Spec:** `account_login/HANDOFF.md` plus `account_login/desktop-app-guide.md` §1–2, 10, 11, and `account_login/desktop-account-client.md`. The folder is git-ignored. The canonical copies are in the `vssaas` repo at `b91dd08`.
 
-**Out of scope (later plans):** S1 settings sync (allowlist, change hooks, sync tables, merge, SSE, "Choose what to sync" UI), S2 voice-sync prep (`sync_id` on voices, consent capture, `VSB1`), and every VoiceStudioPro task (S0-11, S0-12, S1-29). Each gets its own plan once this one lands, because they all consume the interfaces defined here.
+**Out of scope (later plans):** S1 settings sync (allowlist, change hooks, sync tables, merge, SSE, "Choose what to sync" UI), S2 voice-sync prep (`sync_id` on voices, consent capture, `VSB1`), and every YAROVISION voicePro task (S0-11, S0-12, S1-29). Each gets its own plan once this one lands, because they all consume the interfaces defined here.
 
 ## Global Constraints
 
@@ -1852,7 +1852,7 @@ export interface AccountPublicState {
 }
 ```
 
-Then add an `account` member with the bridge signature above to `VoiceStudioBridge`.
+Then add an `account` member with the bridge signature above to `YAROVISION voiceBridge`.
 
 - [ ] **Step 4: Run the test to confirm it passes**
 
@@ -2586,4 +2586,4 @@ git commit -m "docs(account): sanction opt-in YAROVISION voice Cloud calls and n
 
 1. **S1 settings sync:** `sync_allowlist`, change hooks (`prefs.set`, `settings_store.set`, `syncedStorage`), alembic `sync_state`/`sync_items`/`sync_outbox`, Base62 IDs, `merge3`, the pull/push loop against the Prism mock (`npx @stoplight/prism-cli@5.12.0 mock account_login/sync-v1.yaml --port 8090`), an SSE client, and "Choose what to sync". The sync engine gets its token only from `cloud_account.access_token()`, which already returns `None` when sync is off. S1 adds a main→backend "sync stopped" push, so that the backend also closes its SSE stream and outbox at once when the switch flips.
 2. **S2 prep:** `sync_id` on `voice_profiles`, consent capture in the voice UI, and `VSB1` encrypt/decrypt with tests.
-3. **VoiceStudioPro:** port this plan with `voicestudio-desktop-pro`, then "Sign in to activate" (S0-12) and the Cloud transport in `data_sync` (S1-29).
+3. **YAROVISION voicePro:** port this plan with `voicestudio-desktop-pro`, then "Sign in to activate" (S0-12) and the Cloud transport in `data_sync` (S1-29).

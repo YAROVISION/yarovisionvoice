@@ -1,4 +1,4 @@
-import { BookOpenIcon, BugIcon, CpuIcon, GemIcon, WrenchIcon } from 'lucide-react';
+import { BookOpenIcon, BugIcon, CpuIcon, WrenchIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UpdatePill } from './app-shell/update-pill';
@@ -8,7 +8,7 @@ import { appVersion, platformFamily } from './bridge';
 import { ExternalLink } from './external-link';
 import { ReleaseNotesDialog } from './release-notes-dialog';
 
-const REPO = 'https://github.com/debpalash/VoiceStudio';
+const REPO = 'https://github.com/YAROVISION/yarovisionvoice';
 const INSTALL_GUIDES = {
   mac: `${REPO}/blob/main/docs/install/macos.md`,
   windows: `${REPO}/blob/main/docs/install/windows.md`,
@@ -89,11 +89,6 @@ export function SetupHeaderLinks() {
   const { t } = useTranslation();
   const links = [
     { label: t('setupHelp.discord_short'), href: DISCORD_URL, icon: <DiscordMark /> },
-    {
-      label: t('supportPlans.pro'),
-      href: 'https://voicestudio.sh/pro',
-      icon: <GemIcon aria-hidden="true" />,
-    },
   ];
   return (
     <div className="ms-auto flex shrink-0 items-center gap-0.5">

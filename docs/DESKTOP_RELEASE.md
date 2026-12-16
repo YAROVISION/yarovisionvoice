@@ -173,7 +173,7 @@ Each phase produces a testable artifact. Don't proceed to the next phase until t
 **Deliverable:** signed-but-not-notarized DMG that works on a virgin Mac after right-click → Open.
 
 1. `bun run tauri build` (via `scripts/build_desktop.sh` we'll add).
-2. Artifact: `frontend/src-tauri/target/release/bundle/dmg/VoiceStudio_0.1.0_aarch64.dmg`.
+2. Artifact: `frontend/src-tauri/target/release/bundle/dmg/YAROVISION voice_0.1.0_aarch64.dmg`.
 3. Copy to a fresh macOS user account (or a second Mac).
 4. Right-click → Open once, walk the wizard, dub the Fireship fixture.
 5. Fix whatever breaks.

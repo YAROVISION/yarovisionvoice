@@ -9,7 +9,7 @@ internet.
 ```yaml
 services:
   voicestudio:
-    image: ghcr.io/debpalash/voicestudio:0.5.6
+    image: ghcr.io/yarovision/yarovisionvoice:0.5.6
     restart: unless-stopped
     environment:
       OMNIVOICE_API_KEY: ${OMNIVOICE_API_KEY:?set a long random key}
@@ -66,7 +66,7 @@ If a reverse proxy is used:
 - set its read timeout above YAROVISION voice's generation timeout;
 - discard client-supplied `Forwarded` and `X-Forwarded-*` headers, then set
   forwarding headers from the proxy's observed connection;
-- configure VoiceStudio/Uvicorn to trust forwarding headers only from that
+- configure YAROVISION voice/Uvicorn to trust forwarding headers only from that
   proxy's exact address. Never make authorization decisions from an untrusted
   forwarded address: a same-host proxy otherwise lets a remote caller appear
   loopback-local and bypass the key gate;

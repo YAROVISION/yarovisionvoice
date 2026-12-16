@@ -9,7 +9,7 @@ is no longer maintained; if you still run it, follow the
 > PyTorch stopped shipping Intel-Mac (macOS
 > x86_64) wheels after 2.2.x and YAROVISION voice's dependencies need a newer torch,
 > so a local Python backend cannot install on an Intel Mac — from the DMG *or*
-> from source ([#889](https://github.com/debpalash/VoiceStudio/issues/889)).
+> from source ([#889](https://github.com/YAROVISION/yarovisionvoice/issues/889)).
 > On Intel, packaged setup stops before creating a Python environment or
 > downloading dependencies and shows remote-backend guidance instead: use the
 > remote connection controls on the setup screen to point the app at a backend
@@ -17,7 +17,7 @@ is no longer maintained; if you still run it, follow the
 > Linux. A source checkout behaves the same way: `bun run setup:api` stops
 > before syncing anything, and the app opens the same remote-backend screen
 > instead of reporting an incomplete Python environment
-> ([#3584](https://github.com/debpalash/VoiceStudio/issues/3584)).
+> ([#3584](https://github.com/YAROVISION/yarovisionvoice/issues/3584)).
 
 ## Requirements
 
@@ -58,8 +58,8 @@ launch, follow the [Gatekeeper instructions](#gatekeeper-quarantine).
 
 Download the DMG that matches your Mac (check **Apple menu → About This Mac →
 Chip/Processor**) from the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest),
-double-click to mount it, and drag **VoiceStudio.app** into `/Applications`.
+[Releases page](https://github.com/YAROVISION/yarovisionvoice/releases/latest),
+double-click to mount it, and drag **YAROVISION voice.app** into `/Applications`.
 
 Current builds link the bundled `voicestudio` command into `~/.local/bin` on
 the first launch of the installed app (or during shell-script installation), and
@@ -72,7 +72,7 @@ are preserved; see the [CLI migration instructions](script.md#terminal-command).
 | Mac | DMG to download |
 |-----|-----------------|
 | Apple Silicon (any M-series chip) | `YAROVISION voice-<version>-mac-arm64.dmg` |
-| Intel | `YAROVISION voice-<version>-mac-x64.dmg` — **UI only**: the local backend cannot run on Intel ([#889](https://github.com/debpalash/VoiceStudio/issues/889)) |
+| Intel | `YAROVISION voice-<version>-mac-x64.dmg` — **UI only**: the local backend cannot run on Intel ([#889](https://github.com/YAROVISION/yarovisionvoice/issues/889)) |
 
 Every Apple Silicon Mac takes the `arm64` DMG, including chips newer than this
 page: YAROVISION voice checks the CPU architecture, never the chip's name. If macOS
@@ -89,7 +89,7 @@ your voices and projects are kept. Compare the download with the release's
 
 Or install the latest release from Terminal with the
 [shell installer](script.md), which picks the right DMG, verifies its
-checksum, and installs `VoiceStudio.app` into `/Applications` (or
+checksum, and installs `YAROVISION voice.app` into `/Applications` (or
 `~/Applications` when `/Applications` is not writable):
 
 ```bash
@@ -124,7 +124,7 @@ Gatekeeper is not a substitute.
 `SHA256SUMS.txt` from the same GitHub Release:
 
 ```bash
-shasum -a 256 ~/Downloads/VoiceStudio*.dmg
+shasum -a 256 ~/Downloads/YAROVISION voice*.dmg
 ```
 
 If the values match, the file is intact and downloading it again will give the
@@ -134,7 +134,7 @@ same dialog. Only re-download when the checksum does **not** match.
 clear the quarantine attribute:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/VoiceStudio.app"
+xattr -dr com.apple.quarantine "/Applications/YAROVISION voice.app"
 ```
 
 (Change the path if the app lives elsewhere.) This is a one-time step per
@@ -145,14 +145,14 @@ signature of older releases.
 verify the result:
 
 ```bash
-codesign --force --deep --sign - "/Applications/VoiceStudio.app"
-codesign --verify --deep --strict "/Applications/VoiceStudio.app"
+codesign --force --deep --sign - "/Applications/YAROVISION voice.app"
+codesign --verify --deep --strict "/Applications/YAROVISION voice.app"
 ```
 
 The verify command prints nothing when the signature is valid.
 
 **Fix for "developer cannot be verified" (no Terminal).** In Finder,
-**right-click** (or Control-click) **VoiceStudio.app** → **Open** → click
+**right-click** (or Control-click) **YAROVISION voice.app** → **Open** → click
 **Open** again in the dialog. On macOS 15 Sequoia, double-click once, then go to
 **System Settings → Privacy & Security**, scroll down and click **"Open
 Anyway"**. You confirm once per install; later launches work by double-click.
@@ -186,7 +186,7 @@ Prerequisites (use a native arm64 terminal on Apple Silicon):
   Electron native helper.
 
 ```bash
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 cd YAROVISION voice
 node electron/scripts/node-version.mjs
 ```
@@ -220,7 +220,7 @@ publishing. Local packages are unsigned. See
   never regresses; pin `ASR_MODEL_PARAKEET_MLX` to force it).
 - **Intel Macs:** the local backend is **unsupported** — PyTorch no longer
   ships Intel-Mac wheels, so the Python environment can never install
-  ([#889](https://github.com/debpalash/VoiceStudio/issues/889)). The UI
+  ([#889](https://github.com/YAROVISION/yarovisionvoice/issues/889)). The UI
   works only when connected to a remote backend.
 
 The picker in **Model Catalogue** shows which backend is active.
@@ -254,12 +254,12 @@ deeplinks back into this docs tree at the right section for the error class.
 ### The app closes right after launch (no window)
 
 YAROVISION voice appends one line per launch and per early exit to
-`~/Library/Logs/VoiceStudio/VoiceStudio-startup.log` (on Windows
-`%LOCALAPPDATA%\VoiceStudio\Logs`, on Linux `~/.local/state/VoiceStudio`). It is written before the app data folder exists, so it is the
+`~/Library/Logs/YAROVISION voice/YAROVISION voice-startup.log` (on Windows
+`%LOCALAPPDATA%\YAROVISION voice\Logs`, on Linux `~/.local/state/YAROVISION voice`). It is written before the app data folder exists, so it is the
 first place to look. To capture more, run the app from Terminal and attach the output:
 
 ```bash
-/Applications/VoiceStudio.app/Contents/MacOS/VoiceStudio --enable-logging
+/Applications/YAROVISION voice.app/Contents/MacOS/YAROVISION voice --enable-logging
 ```
 
 A `task_name_for_pid: (os/kern) failure (5)` line in that output is harmless macOS noise.

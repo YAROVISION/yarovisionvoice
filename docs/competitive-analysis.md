@@ -728,7 +728,7 @@ binding + stdio shim (ported from voicebox, MIT attribution).
 - **Files:** `backend/mcp_server.py` (existing FastMCP: keep tools, add
   `transcribe`); mount on the main app in `backend/main.py` with lifespan
   composition (wrap existing startup hooks via AsyncExitStack — do not replace);
-  new middleware + `ContextVar` for `X-VoiceStudio-Client-Id`; new alembic migration
+  new middleware + `ContextVar` for `X-YAROVISION voice-Client-Id`; new alembic migration
   for `mcp_client_bindings {client_id, label, profile_id, default_engine,
   last_seen_at}` (additive — satisfies the backward-compat constraint); REST CRUD
   router `backend/api/routers/mcp_bindings.py`; new `backend/mcp_shim/` (port
@@ -933,7 +933,7 @@ content is in [positioning moves](#positioning-moves).*
 ## Roadmap directions (community discussion #346)
 
 *Researched 2026-06-12 (third pass, four research agents + five verification
-sub-agents). The maintainer's [discussion #346](https://github.com/debpalash/VoiceStudio/discussions/346)
+sub-agents). The maintainer's [discussion #346](https://github.com/YAROVISION/yarovisionvoice/discussions/346)
 announced a feature roadmap toward full ElevenLabs feature-parity. This section
 grounds each direction in the landscape: what exists, what's license-clean, what
 the honest constraints are, and a scope ladder per direction.*

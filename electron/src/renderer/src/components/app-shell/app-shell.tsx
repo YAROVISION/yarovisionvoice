@@ -18,7 +18,7 @@ export function AppShell() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  const shellOnly = pathname.startsWith('/settings') || pathname === '/pro';
+  const shellOnly = pathname.startsWith('/settings');
   // Once a kept page (Dubbing) exists, the workspace stays mounted, hidden,
   // while Settings or Pro shows, so going back doesn't rebuild that page.
   const [keeping, setKeeping] = useState(false);

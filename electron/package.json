@@ -1,13 +1,13 @@
 {
-  "name": "voicestudio-electron",
+  "name": "yarovisionvoice-electron",
   "version": "0.0.0-electron",
   "private": true,
   "description": "YAROVISION voice desktop shell (Electron) - local voice cloning, no cloud.",
-  "homepage": "https://github.com/debpalash/VoiceStudio",
+  "homepage": "https://github.com/YAROVISION/yarovisionvoice",
   "license": "AGPL-3.0-only",
   "author": {
     "name": "YAROVISION voice contributors",
-    "email": "hi@voicestudio.sh"
+    "email": "yarovision@google.com"
   },
   "type": "module",
   "main": "./out/main/index.js",

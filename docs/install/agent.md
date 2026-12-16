@@ -18,12 +18,12 @@ points here. Complete the setup, not just a plan.
    [Windows](windows.md) · [Linux](linux.md); [Docker](docker.md) is a headless backend, not the desktop app),
    [performance](../performance.md) and
    [`skills/voicestudio/SKILL.md`](../../skills/voicestudio/SKILL.md). If your agent
-   supports skills, install it with `npx skills add debpalash/VoiceStudio`.
+   supports skills, install it with `npx skills add YAROVISION/yarovisionvoice`.
 2. **Inspect the device.** OS, CPU architecture, GPU, RAM/VRAM, free disk, and any
    existing YAROVISION voice install, backend or downloaded models.
 3. **Install.**
    - Default: the latest stable release asset named `YAROVISION voice-<version>-*` for this
-     OS and architecture (`VoiceStudio-Electron-*` up to v0.5.7-beta.3) (macOS `.dmg`, Windows `.exe`, Linux `.AppImage` or `.deb`),
+     OS and architecture (`YAROVISION voice-Electron-*` up to v0.5.7-beta.3) (macOS `.dmg`, Windows `.exe`, Linux `.AppImage` or `.deb`),
      or the [install script](script.md).
    - From source: follow [`electron/README.md`](../../electron/README.md) —
      run `bun run dev` from the repository root. It installs the JavaScript and,

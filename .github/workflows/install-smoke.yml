@@ -198,22 +198,22 @@ jobs:
             git push "$RUNNER_TEMP/voicestudio-main.git" HEAD:refs/heads/main
             export GIT_CONFIG_COUNT=1
             export GIT_CONFIG_KEY_0="url.file://$RUNNER_TEMP/voicestudio-main.git.insteadOf"
-            export GIT_CONFIG_VALUE_0=https://github.com/debpalash/VoiceStudio.git
+            export GIT_CONFIG_VALUE_0=https://github.com/YAROVISION/yarovisionvoice.git
           fi
           sh scripts/install.sh --main
       - name: Verify and uninstall Electron (macOS/Linux)
         if: runner.os != 'Windows'
         run: |
           if [ "$(uname)" = Darwin ]; then
-            test -f /Applications/VoiceStudio.app/Contents/Resources/app.asar
+            test -f /Applications/YAROVISION voice.app/Contents/Resources/app.asar
           else
-            test -x "$HOME/.local/bin/VoiceStudio"
+            test -x "$HOME/.local/bin/YAROVISION voice"
           fi
           sh scripts/install.sh --uninstall
           if [ "$(uname)" = Darwin ]; then
-            test ! -e /Applications/VoiceStudio.app
+            test ! -e /Applications/YAROVISION voice.app
           else
-            test ! -e "$HOME/.local/bin/VoiceStudio"
+            test ! -e "$HOME/.local/bin/YAROVISION voice"
           fi
       - name: Install latest release (Windows)
         if: runner.os == 'Windows'
@@ -224,10 +224,10 @@ jobs:
         shell: pwsh
         run: |
           $keys = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')
-          $entry = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall VoiceStudio.exe' } | Select-Object -First 1
+          $entry = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall YAROVISION voice.exe' } | Select-Object -First 1
           if (-not $entry) { throw 'Electron NSIS product not registered' }
           & ./scripts/install.ps1 -Uninstall -Silent
-          if (Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall VoiceStudio.exe' }) { throw 'Electron remains registered after uninstall' }
+          if (Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall YAROVISION voice.exe' }) { throw 'Electron remains registered after uninstall' }
       - name: Build and install main (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -239,7 +239,7 @@ jobs:
             git --git-dir $bare config receive.shallowUpdate true
             git push $bare HEAD:refs/heads/main
             $env:GIT_CONFIG_COUNT = '1'
-            $env:GIT_CONFIG_VALUE_0 = 'https://github.com/debpalash/VoiceStudio.git'
+            $env:GIT_CONFIG_VALUE_0 = 'https://github.com/YAROVISION/yarovisionvoice.git'
             $env:GIT_CONFIG_KEY_0 = "url.file:///$($bare.Replace('\', '/')).insteadOf"
           }
           ./scripts/install.ps1 -Main -Silent
@@ -248,7 +248,7 @@ jobs:
         shell: pwsh
         run: |
           $keys = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')
-          $entry = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall VoiceStudio.exe' } | Select-Object -First 1
+          $entry = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall YAROVISION voice.exe' } | Select-Object -First 1
           if (-not $entry) { throw 'Electron NSIS product not registered' }
           & ./scripts/install.ps1 -Uninstall -Silent
-          if (Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall VoiceStudio.exe' }) { throw 'Electron remains registered after uninstall' }
+          if (Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^YAROVISION voice(?: \d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)?$' -and $_.UninstallString -match 'Uninstall YAROVISION voice.exe' }) { throw 'Electron remains registered after uninstall' }

@@ -48,7 +48,7 @@ download.
 
 ## API clients
 
-Tracked responses include an `X-VoiceStudio-Request-ID` header. Use that ID to
+Tracked responses include an `X-YAROVISION voice-Request-ID` header. Use that ID to
 find the matching row in API Activity. The diagnostic endpoints are:
 
 - `GET /system/api-activity`: read the current activity snapshot.

@@ -126,7 +126,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: mobile/native/android/build
-          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Lame/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/VoiceStudioKit/Sources/VSNative/include/Mp3Encoder.h') }}
+          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Lame/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/include/Mp3Encoder.h') }}
 
       # Maven Central rate-limits (HTTP 429) shared runner IPs; download every
       # dependency with backoff before the signed build.
@@ -162,8 +162,8 @@ jobs:
       - name: Collect outputs
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/out/VoiceStudio.apk"
-          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/VoiceStudio.aab"
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/out/YAROVISION voice.apk"
+          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/YAROVISION voice.aab"
 
       - name: Measure Android APK signing
         env:
@@ -173,7 +173,7 @@ jobs:
           # has no new helper script. Measure the collected bytes, not its name.
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$APKSIGNER" || { echo "::error::Android apksigner is unavailable"; exit 1; }
-          APK="$RUNNER_TEMP/out/VoiceStudio.apk"
+          APK="$RUNNER_TEMP/out/YAROVISION voice.apk"
           mkdir -p "$RUNNER_TEMP/android-signing"
           if "$APKSIGNER" verify --min-sdk-version 29 --verbose --print-certs "$APK" > "$RUNNER_TEMP/android-signing/apk-verification.log" 2>&1; then
             STATUS=signed
@@ -209,7 +209,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VoiceStudio-android-release
+          name: YAROVISION voice-android-release
           path: ${{ runner.temp }}/out
           if-no-files-found: error
           retention-days: ${{ inputs.rehearsal && 3 || 30 }}
@@ -274,25 +274,25 @@ jobs:
       - name: Generate Xcode project
         run: |
           brew install xcodegen
-          xcodegen generate --spec mobile/ios/VoiceStudio/project.yml
+          xcodegen generate --spec mobile/ios/YAROVISION voice/project.yml
 
       # Unsigned device build for people who sideload with their own Apple ID
       # (the store IPA above is signed for App Store Connect and will not install
       # outside TestFlight).
       - name: Unsigned iPhone build for sideloading
         run: |
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
             -scheme YAROVISION voice -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p "$RUNNER_TEMP/unsigned/Payload"
-          cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/VoiceStudio.app" "$RUNNER_TEMP/unsigned/Payload/"
-          (cd "$RUNNER_TEMP/unsigned" && zip -qry "$RUNNER_TEMP/VoiceStudio-unsigned.ipa" Payload)
+          cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/YAROVISION voice.app" "$RUNNER_TEMP/unsigned/Payload/"
+          (cd "$RUNNER_TEMP/unsigned" && zip -qry "$RUNNER_TEMP/YAROVISION voice-unsigned.ipa" Payload)
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VoiceStudio-ios-unsigned
-          path: ${{ runner.temp }}/VoiceStudio-unsigned.ipa
+          name: YAROVISION voice-ios-unsigned
+          path: ${{ runner.temp }}/YAROVISION voice-unsigned.ipa
           if-no-files-found: error
           retention-days: ${{ inputs.rehearsal && 3 || 30 }}
 
@@ -340,10 +340,10 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           VOICESTUDIO_IOS_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
         run: |
-          xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
+          xcodebuild -project mobile/ios/YAROVISION voice/YAROVISION voice.xcodeproj \
             -scheme YAROVISION voice -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/VoiceStudio.xcarchive" \
+            -archivePath "$RUNNER_TEMP/YAROVISION voice.xcarchive" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/asc_api_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
@@ -358,14 +358,14 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          python3 .ci-signing-tools/mobile/ios/scripts/validate_privacy_manifests.py "$RUNNER_TEMP/VoiceStudio.xcarchive/Products/Applications/VoiceStudio.app"
+          python3 .ci-signing-tools/mobile/ios/scripts/validate_privacy_manifests.py "$RUNNER_TEMP/YAROVISION voice.xcarchive/Products/Applications/YAROVISION voice.app"
           /usr/libexec/PlistBuddy -c 'Add :method string app-store-connect' \
             -c 'Add :destination string export' \
             -c "Add :teamID string $TEAM_ID" \
             -c 'Add :signingStyle string automatic' \
             "$RUNNER_TEMP/ExportOptions.plist"
           xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/VoiceStudio.xcarchive" \
+            -archivePath "$RUNNER_TEMP/YAROVISION voice.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -exportPath "$RUNNER_TEMP/ipa" \
             -allowProvisioningUpdates \
@@ -377,7 +377,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/mobile-v')) || inputs.signed_ios) && !inputs.rehearsal
         with:
-          name: VoiceStudio-ios-release
+          name: YAROVISION voice-ios-release
           path: ${{ runner.temp }}/ipa/*.ipa
           if-no-files-found: error
           retention-days: 30
@@ -413,10 +413,10 @@ jobs:
         run: |
           set -eu
           mkdir -p out
-          cp assets/VoiceStudio-android-release/VoiceStudio.apk "out/VoiceStudio-${TAG}.apk"
-          cp assets/VoiceStudio-android-release/VoiceStudio.aab "out/VoiceStudio-${TAG}.aab"
-          cp assets/VoiceStudio-ios-release/*.ipa "out/VoiceStudio-${TAG}-appstore.ipa"
-          cp assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "out/VoiceStudio-${TAG}-unsigned.ipa"
+          cp assets/YAROVISION voice-android-release/YAROVISION voice.apk "out/YAROVISION voice-${TAG}.apk"
+          cp assets/YAROVISION voice-android-release/YAROVISION voice.aab "out/YAROVISION voice-${TAG}.aab"
+          cp assets/YAROVISION voice-ios-release/*.ipa "out/YAROVISION voice-${TAG}-appstore.ipa"
+          cp assets/YAROVISION voice-ios-unsigned/YAROVISION voice-unsigned.ipa "out/YAROVISION voice-${TAG}-unsigned.ipa"
           (cd out && sha256sum * > SHA256SUMS.txt)
           cat > notes.md <<NOTES
           YAROVISION voice phone apps ${TAG}. Preview builds; they run models on the phone.

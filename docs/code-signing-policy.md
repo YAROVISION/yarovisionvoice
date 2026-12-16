@@ -17,10 +17,10 @@ and Windows SmartScreen shows a warning.
 | | |
 |---|---|
 | Project | YAROVISION voice |
-| Repository | <https://github.com/debpalash/VoiceStudio> |
+| Repository | <https://github.com/YAROVISION/yarovisionvoice> |
 | Licence | AGPL-3.0 (see [LICENSE](../LICENSE)) |
 | Product name in signed files | YAROVISION voice |
-| Downloads | <https://github.com/debpalash/VoiceStudio/releases/latest> |
+| Downloads | <https://github.com/YAROVISION/yarovisionvoice/releases/latest> |
 | Description | Local voice cloning, voice design, video dubbing and dictation. Runs on the user's own machine. |
 
 ## What is signed
@@ -72,7 +72,7 @@ program makes, all started or consented to by the user, are listed in the
   and Hugging Face model downloads.
 - The dubbing demo videos (~10 MB), only when the user clicks Download in
   the Dub demo card: sha256-pinned GitHub Release assets of
-  `debpalash/voicestudio-gallery`.
+  `YAROVISION/yarovisionvoice-gallery`.
 - Update checks of packaged builds against GitHub Releases, and the background
   download of a found update from that same release. Both are on by default
   (an owner-approved exception to the local-first rule). Settings, Updates,
@@ -96,7 +96,7 @@ them). More detail: [Electron privacy](electron-privacy.md).
 Report suspected misuse of the certificate, or any vulnerability in a signed
 release, through the private channel in [SECURITY.md](../.github/SECURITY.md),
 not a public issue. Other problems with a signed file can go to
-[GitHub Issues](https://github.com/debpalash/VoiceStudio/issues). We will
+[GitHub Issues](https://github.com/YAROVISION/yarovisionvoice/issues). We will
 cooperate with SignPath Foundation on any investigation.
 
 ## Owner checklist: enabling SignPath signing

@@ -57,9 +57,28 @@ export function useLlmProviderCatalogue() {
       }>(endpoint, { signal }),
   });
 }
+function readInitialProvider(): string {
+  try {
+    const hashQuery = window.location.hash.split('?')[1] || '';
+    const searchQuery = window.location.search || '';
+    const fromUrl =
+      new URLSearchParams(hashQuery).get('provider') ||
+      new URLSearchParams(searchQuery).get('provider');
+    if (fromUrl) return fromUrl;
+    const fromStorage = sessionStorage.getItem('voicestudio.llmProvider.initial');
+    if (fromStorage) {
+      sessionStorage.removeItem('voicestudio.llmProvider.initial');
+      return fromStorage;
+    }
+  } catch {
+    // Ignore storage/URL read errors.
+  }
+  return '';
+}
+
 export function LlmProviders() {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState('');
+  const [selected, setSelected] = useState(readInitialProvider);
   const [disabling, setDisabling] = useState(false);
   const [disableFailed, setDisableFailed] = useState(false);
   const client = useQueryClient();

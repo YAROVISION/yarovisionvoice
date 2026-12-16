@@ -199,7 +199,7 @@ its feed is checked only when it was published), validates packaged startup and 
 updates a draft, and uploads:
 
 - Electron installers named `YAROVISION voice-<version>-<os>-<arch>.<ext>` (releases up to
-  v0.5.7-beta.3 used `VoiceStudio-Electron-*`) and platform-specific
+  v0.5.7-beta.3 used `YAROVISION voice-Electron-*`) and platform-specific
   `electron-stable-*.yml` feeds; feed file names never change, and each feed names
   its own installer, so older clients update across the rename
 - per-platform `store-artifact-manifest-*.json` provenance records
@@ -389,7 +389,7 @@ images follow the latest stable GitHub release. The build uses `readelf` and
 `zsyncmake` (Ubuntu package `zsync`) to embed this information before
 regenerating electron-updater's blockmap and checksums; the existing in-app
 updater still uses its separate channel manifest. Images up to v0.5.7-beta.3 look
-for `VoiceStudio-Electron-*-linux-x64.AppImage.zsync`, so AppImageUpdate cannot
+for `YAROVISION voice-Electron-*-linux-x64.AppImage.zsync`, so AppImageUpdate cannot
 move them to a renamed release; they update through the in-app updater. Verify both update paths
 against the final downloaded artifact, not the pre-publish build.
 

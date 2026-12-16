@@ -33,12 +33,12 @@ correction does not claim those controls are already implemented.
 
 Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION voice" name is not overloaded in the wild — both `Serveurperso/OmniVoice-GGUF` and `ModelsLab/omnivoice-singing` are direct descendants of `k2-fsa/OmniVoice` (the same upstream model YAROVISION voice already ships as its default cloning engine). Their shared lineage does not establish commercial permission; see the licence correction above. Both use the **same Higgs Audio v2 codec at 24 kHz mono**, the same Qwen3-0.6B language model backbone, and the same overall architecture — they differ only in (a) quantization + runtime (GGUF/`omnivoice.cpp`) and (b) finetune dataset + emotion/singing control tags (ModelsLab).
 
-**The framing changes once that's confirmed.** SPIKE-01 is not "adopt a new engine" — it is "ship a quantized runtime variant of the engine already inside YAROVISION voice, selectable by hardware probe." SPIKE-02 is not "adopt a new engine architecture" — it is "ship a domain-adapted finetune of the same YAROVISION voice model with singing-mode tags, callable through the existing `VoiceStudioBackend` API surface with a different `from_pretrained` ID."
+**The framing changes once that's confirmed.** SPIKE-01 is not "adopt a new engine" — it is "ship a quantized runtime variant of the engine already inside YAROVISION voice, selectable by hardware probe." SPIKE-02 is not "adopt a new engine architecture" — it is "ship a domain-adapted finetune of the same YAROVISION voice model with singing-mode tags, callable through the existing `YAROVISION voiceBackend` API surface with a different `from_pretrained` ID."
 
 **Primary recommendations:**
 
 - **SPIKE-01 (OmniVoice-GGUF): technical GO**, conditional on a Phase 4-internal Apple Silicon `buildmetal.sh` smoke (no published Metal build script visible in `omnivoice.cpp/README.md`; only Vulkan and CPU are documented). The integration shape is `SubprocessBackend` wrapping the `omnivoice-tts` C++ CLI, with quant selected by a `detect_capabilities()` hardware probe.
-- **SPIKE-02 (omnivoice-singing): GO with reduced scope**, treating it as a **second `from_pretrained` ID against the existing `VoiceStudioBackend`** rather than a new backend class — it is the same `omnivoice` PyPI library, same `transformers` pipeline, same model interface. The dubbing-pipeline "singing mode" toggle (SING-02) and Demucs vocal-stem routing (SING-03) remain real work, but they're pipeline integration, not engine integration. Net: 5 SING-* requirements stay in scope; SING-01's framing simplifies.
+- **SPIKE-02 (omnivoice-singing): GO with reduced scope**, treating it as a **second `from_pretrained` ID against the existing `YAROVISION voiceBackend`** rather than a new backend class — it is the same `omnivoice` PyPI library, same `transformers` pipeline, same model interface. The dubbing-pipeline "singing mode" toggle (SING-02) and Demucs vocal-stem routing (SING-03) remain real work, but they're pipeline integration, not engine integration. Net: 5 SING-* requirements stay in scope; SING-01's framing simplifies.
 
 **Phase 2 dependency:** Both engines build on the `SubprocessBackend` primitive from Phase 2. Phase 4 cannot finalize PLAN.md until Phase 2 RESEARCH.md exists and confirms the subprocess + venv + `mp.get_context("spawn")` + `HF_HOME` inheritance contract. **Capture this as a planner gate, not as research blocked-on-Phase-2** — research can proceed using `SubprocessBackend` as a stable contract (the ROADMAP and SUMMARY both define it). PLAN.md cannot reference its internals until Phase 2 RESEARCH lands.
 
@@ -51,7 +51,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION 
 | GGUF model inference | API/Backend (subprocess) | OS/native binary (`omnivoice-tts`) | Subprocess wrapper around C++ CLI; no Python-level inference work inside YAROVISION voice's main process |
 | Hardware probe + quant selection | API/Backend | Frontend (Settings UI surface) | `detect_capabilities()` extension lives in `backend/services/`; UI just renders the result |
 | Quant override UI | Frontend | API/Backend (persistence) | User-facing one-click switch; backend stores choice in SQLite settings |
-| Singing model inference | API/Backend (in-process via `omnivoice` pip lib) | — | Drop-in alternative `from_pretrained` ID on existing `VoiceStudioBackend`; no new tier |
+| Singing model inference | API/Backend (in-process via `omnivoice` pip lib) | — | Drop-in alternative `from_pretrained` ID on existing `YAROVISION voiceBackend`; no new tier |
 | Dubbing pipeline "singing mode" toggle | API/Backend (dub_pipeline.py extension) | Frontend (dub-job UI) | Routing logic lives in dubbing service; UI exposes the toggle |
 | Speech vs singing segment auto-detect | API/Backend (signal-processing heuristic) | — | Pitch-stability + energy on Demucs vocal stem; pure backend |
 | Decision documents | Repo metadata | — | `.planning/decisions/*.md` ADRs — neither tier owns these |
@@ -75,7 +75,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION 
 |-----------|---------|---------|--------------|
 | `omnivoice` (PyPI, already a dep) | 0.1.5 (verified 2026-04-28) | YAROVISION voice inference library — same one YAROVISION voice already uses for `k2-fsa/OmniVoice` | Identical API surface; just a different `from_pretrained` ID. **No new dep.** |
 | `ModelsLab/omnivoice-singing` model | pinned by commit SHA | Singing-finetuned weights | Reuses HF token + cache, ~same size as base model |
-| Existing `VoiceStudioBackend` in `tts_backend.py` | n/a | Engine adapter | New subclass `VoiceStudioSingingBackend(VoiceStudioBackend)` overriding `from_pretrained` ID + `display_name` + emitting `[singing]` control tag in `generate()`. Same `SubprocessBackend` host pattern Phase 2 ships. |
+| Existing `YAROVISION voiceBackend` in `tts_backend.py` | n/a | Engine adapter | New subclass `YAROVISION voiceSingingBackend(YAROVISION voiceBackend)` overriding `from_pretrained` ID + `display_name` + emitting `[singing]` control tag in `generate()`. Same `SubprocessBackend` host pattern Phase 2 ships. |
 | Demucs (already pinned) | already pinned | Vocal-stem isolation | Already used in dubbing pipeline; no new dep. Routes vocal stem → singing engine, instrumental stem preserved untouched. |
 | `numpy` + `librosa`-equivalents already in deps | already pinned | Pitch-stability + energy heuristic for SING-03 segment detection | No new deps; segment boundaries computed from existing Demucs output |
 
@@ -85,7 +85,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION 
 |------------|-----------|----------|
 | `omnivoice.cpp` for GGUF inference | llama.cpp directly | **Rejected.** Quants use `omnivoice-lm` architecture, not standard llama. Won't load in vanilla llama.cpp; would require maintaining a fork. |
 | `omnivoice.cpp` for GGUF inference | ONNX export + onnxruntime | **Rejected.** No published ONNX path for YAROVISION voice's diffusion-LM hybrid; would require us to do the conversion work upstream. Out of scope for v0.3.x. |
-| New `SingingBackend` class | Reuse `VoiceStudioBackend` with different model ID + control tag | **Recommended.** Same library, same architecture, same codec — code duplication would be 95% verbatim. A subclass overriding 3 attributes is the lower-risk shape. |
+| New `SingingBackend` class | Reuse `YAROVISION voiceBackend` with different model ID + control tag | **Recommended.** Same library, same architecture, same codec — code duplication would be 95% verbatim. A subclass overriding 3 attributes is the lower-risk shape. |
 | Model-based singing-vs-speech classifier | Pitch-stability + energy heuristic per Demucs vocal stem | **Recommended for v0.3.** REQUIREMENTS.md already defers model classifier to v2. Heuristic is sufficient because users can override per segment in the dubbing UI. |
 | Bundle `omnivoice-tts` binary in installer | Build at install time via `bootstrap.rs` extension | **Bundle** for v0.3.x. Building from source at install adds a C++ toolchain dep we don't otherwise need. Per-platform binaries (3-4 MB compressed) ship alongside the installer; mirror-cascade work from Phase 3 already gives us a graceful fallback path for restricted networks. |
 
@@ -93,7 +93,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION 
 
 ```bash
 # Singing variant — zero new deps
-# Just adds a model entry; VoiceStudioSingingBackend reuses the existing omnivoice library
+# Just adds a model entry; YAROVISION voiceSingingBackend reuses the existing omnivoice library
 
 # GGUF variant — adds a bundled binary, not a Python dep
 # Built once per platform in CI and stored alongside the Tauri installer:
@@ -106,7 +106,7 @@ Both spike URLs are **real, live, and the intended artifacts**. The "YAROVISION 
 ```bash
 # Confirmed live on PyPI (verified 2026-05-18 via WebFetch):
 #   omnivoice 0.1.5 — released 2026-04-28, Apache-2.0
-# Already a transitive/direct dependency of YAROVISION voice (per tts_backend.py:VoiceStudioBackend)
+# Already a transitive/direct dependency of YAROVISION voice (per tts_backend.py:YAROVISION voiceBackend)
 
 # Confirmed live on HuggingFace (verified 2026-05-18 via WebFetch):
 #   Serveurperso/OmniVoice-GGUF — 10,603 downloads last month, 4 quant variants
@@ -206,8 +206,8 @@ User opens app / first run           │  Settings → Engines → Default      
 │                                        │                                │
 │                                        ▼                                │
 │                    Route segments:                                      │
-│                      kind=speech → VoiceStudioBackend (existing default)  │
-│                      kind=sing   → VoiceStudioSingingBackend (NEW)        │
+│                      kind=speech → YAROVISION voiceBackend (existing default)  │
+│                      kind=sing   → YAROVISION voiceSingingBackend (NEW)        │
 │                                        │                                │
 │                                        ▼                                │
 │                    Re-attach to instrumental stem                       │
@@ -216,8 +216,8 @@ User opens app / first run           │  Settings → Engines → Default      
 │                              Final dubbed mix                           │
 └─────────────────────────────────────────────────────────────────────────┘
 
-VoiceStudioSingingBackend (NEW class, ≤ 30 lines):
-  class VoiceStudioSingingBackend(VoiceStudioBackend):
+YAROVISION voiceSingingBackend (NEW class, ≤ 30 lines):
+  class YAROVISION voiceSingingBackend(YAROVISION voiceBackend):
       id            = "omnivoice-singing"
       display_name  = "YAROVISION voice (singing)"
       model_id      = "ModelsLab/omnivoice-singing"
@@ -232,13 +232,13 @@ VoiceStudioSingingBackend (NEW class, ≤ 30 lines):
 backend/engines/
 ├── omnivoice_gguf/
 │   ├── __init__.py
-│   ├── backend.py            # VoiceStudioGGUFBackend(TTSBackend) — SubprocessBackend host
+│   ├── backend.py            # YAROVISION voiceGGUFBackend(TTSBackend) — SubprocessBackend host
 │   ├── quant_map.json        # compute_class → quant filename (updatable without release)
 │   ├── hardware_probe.py     # extends services/gpu_sandbox.py probe
 │   └── README.md             # engine card content (license, source URL, hardware notes)
 └── omnivoice_singing/
     ├── __init__.py
-    ├── backend.py            # VoiceStudioSingingBackend(VoiceStudioBackend) — subclass
+    ├── backend.py            # YAROVISION voiceSingingBackend(YAROVISION voiceBackend) — subclass
     ├── segment_detector.py   # SING-03 pitch + energy heuristic
     └── README.md             # engine card content
 
@@ -261,7 +261,7 @@ bin/                          # bundled in installer (per platform)
 ### Pattern 1: Hardware-Adaptive Default Engine (GGUF-05)
 
 **What:** First-launch hardware probe runs `detect_capabilities()`, picks the quant from `quant_map.json`, sets OmniVoice-GGUF as the cloning default. User can override in Settings → Engines → Default.
-**When to use:** Only on hardware where the probe succeeds AND the quant loads cleanly. Failure modes fall back to the pre-existing `VoiceStudioBackend` (the in-process Python path) — never to "no engine available."
+**When to use:** Only on hardware where the probe succeeds AND the quant loads cleanly. Failure modes fall back to the pre-existing `YAROVISION voiceBackend` (the in-process Python path) — never to "no engine available."
 
 ```python
 # Source: synthesized from Phase 2 SubprocessBackend contract + GGUF-01..05 requirements
@@ -280,9 +280,9 @@ def select_default_engine() -> str:
         return "omnivoice"  # the existing in-process default
 
     # Probe load (sub-second timeout) — if the runtime binary or quant won't load,
-    # don't make it default; keep falling back to the in-process VoiceStudioBackend
+    # don't make it default; keep falling back to the in-process YAROVISION voiceBackend
     try:
-        VoiceStudioGGUFBackend.probe_load(quant=quant, timeout=5.0)
+        YAROVISION voiceGGUFBackend.probe_load(quant=quant, timeout=5.0)
         return "omnivoice-gguf"
     except (RuntimeError, FileNotFoundError, subprocess.TimeoutExpired) as e:
         logger.warning("GGUF probe failed; falling back to in-process YAROVISION voice: %s", e)
@@ -298,7 +298,7 @@ def select_default_engine() -> str:
 # Source: omnivoice.cpp README CLI invocation [VERIFIED via WebFetch 2026-05-18]
 # Combined with SubprocessBackend contract from Phase 2 ROADMAP
 
-class VoiceStudioGGUFBackend(TTSBackend):
+class YAROVISION voiceGGUFBackend(TTSBackend):
     id = "omnivoice-gguf"
     display_name = "YAROVISION voice (GGUF)"
 
@@ -332,7 +332,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 
 - **Loading GGUF via vanilla llama.cpp Python bindings (`llama-cpp-python`).** The quants use a custom `omnivoice-lm` architecture; only `omnivoice.cpp` parses them. Trying `llama-cpp-python` will silently load random tokens or fail with cryptic errors.
 - **Building `omnivoice.cpp` at install time.** Adds a C++17 toolchain dep to every user's machine and breaks on Russia/China mirror failures (Phase 3 territory we can't re-litigate). Bundle prebuilt binaries per platform in the installer; CI does the building.
-- **Treating `omnivoice-singing` as a totally separate engine class.** It is the same library, same architecture, same codec, same API; only the model ID and a `[singing]` text tag differ. A fresh `SingingBackend(TTSBackend)` would be 95% copy-paste of `VoiceStudioBackend` with one constant changed. Subclass instead.
+- **Treating `omnivoice-singing` as a totally separate engine class.** It is the same library, same architecture, same codec, same API; only the model ID and a `[singing]` text tag differ. A fresh `SingingBackend(TTSBackend)` would be 95% copy-paste of `YAROVISION voiceBackend` with one constant changed. Subclass instead.
 - **Auto-routing singing mode without user consent.** SING-03 heuristic detection is correct as a *default routing suggestion*; per-segment override must be available in the dubbing UI before any segment is committed to a singing-engine render. The user owns the final route.
 - **Bundling `omnivoice-tts` without code-signing on macOS.** macOS Sequoia + Gatekeeper will quarantine an unsigned binary the same way it quarantines the unsigned `.app` (REL-05 already tracks the cert work; until that ships, the same `xattr -cr` workaround from Phase 1 applies — surface it in the same error UI path).
 - **Re-downloading quants on every launch.** Quants live in `$HF_HUB_CACHE`. The download check is "is the SHA-pinned file present" — never "always re-download for safety."
@@ -350,7 +350,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 | Hardware probe / VRAM bucketing | A new GPU-detection library | Extend the existing `backend/services/gpu_sandbox.py` probe | Already detects CUDA/MPS/ROCm/CPU; just adds VRAM bucketing on top. |
 | GGUF quant download manager | A custom file mirror + resume | `huggingface_hub` with `$HF_HUB_CACHE` | Already pinned, already handles tokens/mirrors/resume/SHA verification. |
 
-**Key insight:** Phase 4 is almost entirely **plumbing existing tools together** — every architectural primitive already exists (`SubprocessBackend` from Phase 2, `huggingface_hub`, Demucs, `VoiceStudioBackend`, hardware probe). The only genuinely new artifact is the `omnivoice.cpp` binary bundled per platform, and that's source-available + MIT-licensed + 6 open issues / 59 commits / small enough to audit at the pinned commit.
+**Key insight:** Phase 4 is almost entirely **plumbing existing tools together** — every architectural primitive already exists (`SubprocessBackend` from Phase 2, `huggingface_hub`, Demucs, `YAROVISION voiceBackend`, hardware probe). The only genuinely new artifact is the `omnivoice.cpp` binary bundled per platform, and that's source-available + MIT-licensed + 6 open issues / 59 commits / small enough to audit at the pinned commit.
 
 ---
 
@@ -374,7 +374,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 
 **What goes wrong:** The README lists `buildcpu.sh`, `buildcuda.sh`, `buildvulkan.sh`, `buildall.sh` — but no `buildmetal.sh` or `buildmacos.sh`. README *mentions* Metal in the feature description with no corresponding build command [VERIFIED via WebFetch 2026-05-18].
 **Why it happens:** Project is at 38 stars / 59 commits / 6 open issues; likely a maintenance gap, not a fundamental block. GGML itself supports Metal, so the build should be a `cmake -DGGML_METAL=ON` flag away.
-**How to avoid:** Phase 4 Wave 1 includes a "build `omnivoice-tts` for Apple Silicon Metal" task with explicit acceptance criteria. If that task fails or hits an upstream block, downgrade SPIKE-01 from "default cloning engine" to "opt-in alternative on CUDA + Linux/Windows AVX2" and leave the `VoiceStudioBackend` (in-process Python) as the macOS default. The decision doc must capture this.
+**How to avoid:** Phase 4 Wave 1 includes a "build `omnivoice-tts` for Apple Silicon Metal" task with explicit acceptance criteria. If that task fails or hits an upstream block, downgrade SPIKE-01 from "default cloning engine" to "opt-in alternative on CUDA + Linux/Windows AVX2" and leave the `YAROVISION voiceBackend` (in-process Python) as the macOS default. The decision doc must capture this.
 **Warning signs:** macOS CI fails to produce a `omnivoice-tts-darwin-arm64` binary, or the binary produces all-zero or all-noise audio on M-series Macs.
 
 ### Pitfall 2: Quant file size on Q4_K_M is too small for VRAM budget — but inference quality drops
@@ -382,7 +382,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 **What goes wrong:** "Q4_K_M fits in 4 GB VRAM, use it" reasoning leads to deploying Q4_K_M as the *default* on low-VRAM hardware; output quality is audibly worse than Q8_0 and users perceive the GGUF engine as a regression.
 **Why it happens:** Quant maps usually optimize for *fit*, not for *quality given fit*. There is no published quality benchmark across quants for OmniVoice-GGUF (verified — model card does not provide MOS or perceptual scores).
 **How to avoid:** Default to `Q8_0` for any hardware with ≥ ~1 GB available VRAM (covers 4 GB+ GPUs comfortably). Use Q4_K_M only on truly constrained hardware (≤ 2-3 GB VRAM, CPU-only). Make `quant_map.json` user-editable so audiophile users can force BF16/F32. Surface the trade in the Settings UI: "Auto-selected: Q8_0 (recommended). Override: …".
-**Warning signs:** Smoke test on 8 GB VRAM macOS/Windows class (per GGUF-06) produces audibly worse output than the in-process `VoiceStudioBackend`.
+**Warning signs:** Smoke test on 8 GB VRAM macOS/Windows class (per GGUF-06) produces audibly worse output than the in-process `YAROVISION voiceBackend`.
 
 ### Pitfall 3: `omnivoice-tts` binary is unsigned, gets quarantined on macOS Sequoia
 
@@ -395,7 +395,7 @@ class VoiceStudioGGUFBackend(TTSBackend):
 
 **What goes wrong:** Calling `omnivoice-singing` without the `[singing]` control tag produces nonsense or near-silent output; user reports "the singing engine is broken."
 **Why it happens:** The finetune was trained on tagged data; the tag is the gate.
-**How to avoid:** `VoiceStudioSingingBackend.generate()` injects `[singing]` automatically unless the prompt already starts with a `[`-prefixed tag (so power users can compose `[singing] [happy]` etc. manually). Surface the supported tag set in the engine card README and Settings.
+**How to avoid:** `YAROVISION voiceSingingBackend.generate()` injects `[singing]` automatically unless the prompt already starts with a `[`-prefixed tag (so power users can compose `[singing] [happy]` etc. manually). Surface the supported tag set in the engine card README and Settings.
 **Warning signs:** First end-to-end singing-mode dubbing test produces speech-like output instead of melodic output.
 
 ### Pitfall 5: SING-03 heuristic misclassifies operatic / sustained-vowel speech as "speech" (or vibrato speech as "singing")
@@ -542,19 +542,19 @@ def detect_singing_segments(
 # Confidence: HIGH (existing pattern preserved)
 
 # In tts_backend.py (additive):
-class VoiceStudioGGUFBackend(TTSBackend):
+class YAROVISION voiceGGUFBackend(TTSBackend):
     id = "omnivoice-gguf"
     display_name = "YAROVISION voice (GGUF, hardware-adaptive)"
     # … see Pattern 2 above
 
-class VoiceStudioSingingBackend(VoiceStudioBackend):
+class YAROVISION voiceSingingBackend(YAROVISION voiceBackend):
     id = "omnivoice-singing"
     display_name = "YAROVISION voice (singing)"
     # See Architecture Diagram inset
 
 _REGISTRY.update({
-    "omnivoice-gguf":    VoiceStudioGGUFBackend,
-    "omnivoice-singing": VoiceStudioSingingBackend,
+    "omnivoice-gguf":    YAROVISION voiceGGUFBackend,
+    "omnivoice-singing": YAROVISION voiceSingingBackend,
 })
 ```
 
@@ -604,7 +604,7 @@ _REGISTRY.update({
 3. **What's the right behavior when the GGUF probe succeeds but the user's network can't reach HF to download quants (China/Russia path from Phase 3)?**
    - What we know: Phase 3 establishes mirror cascade for the *Python install* (`UV_PYTHON_INSTALL_MIRROR`), not for model downloads. HF itself has a `HF_ENDPOINT` env var that routes to an HF mirror.
    - What's unclear: Whether Phase 4 inherits Phase 3's mirror choices for *model* downloads, or whether HF mirroring is a separate Phase 4 task.
-   - Recommendation: Document this in the Phase 4 PLAN as "uses `HF_ENDPOINT` if set, otherwise default HF — does not introduce a new mirror cascade beyond what Phase 1 token resolver and Phase 3 install mirroring already provide." If quant download fails, fall back to in-process `VoiceStudioBackend` rather than blocking the engine.
+   - Recommendation: Document this in the Phase 4 PLAN as "uses `HF_ENDPOINT` if set, otherwise default HF — does not introduce a new mirror cascade beyond what Phase 1 token resolver and Phase 3 install mirroring already provide." If quant download fails, fall back to in-process `YAROVISION voiceBackend` rather than blocking the engine.
 
 4. **Does the existing dubbing pipeline already have a per-segment routing API, or does SING-02 require new pipeline infrastructure?**
    - What we know: `dub_pipeline.py` exists in `backend/services/`; details of its segment-routing surface require reading the file.
@@ -617,9 +617,9 @@ _REGISTRY.update({
 
 | Dependency | Required By | Available | Version | Fallback |
 |------------|-------------|-----------|---------|----------|
-| `omnivoice` Python lib | SPIKE-02 backend (`VoiceStudioSingingBackend`) | ✓ (already pinned via base engine) | 0.1.5 | — |
+| `omnivoice` Python lib | SPIKE-02 backend (`YAROVISION voiceSingingBackend`) | ✓ (already pinned via base engine) | 0.1.5 | — |
 | `huggingface_hub` | Both spikes (quant + singing-model download) | ✓ (Phase 1 dep) | ≥1.12.x | — |
-| `omnivoice-tts` binary (built from `omnivoice.cpp`) | SPIKE-01 inference | ✗ at research time | — | Bundle in installer per platform; if Apple Silicon Metal build blocks, fall back to in-process `VoiceStudioBackend` on macOS |
+| `omnivoice-tts` binary (built from `omnivoice.cpp`) | SPIKE-01 inference | ✗ at research time | — | Bundle in installer per platform; if Apple Silicon Metal build blocks, fall back to in-process `YAROVISION voiceBackend` on macOS |
 | C++17 toolchain + CMake (for CI binary build only) | CI binary build job | ✓ (standard GitHub-hosted runners) | varies | — |
 | `SubprocessBackend` primitive | Both spikes' engine isolation | ✗ at research time (Phase 2 dependency) | — | **Hard dependency** — Phase 4 PRs cannot merge until Phase 2 ships |
 | Demucs | SING-02/SING-03 vocal-stem routing | ✓ (existing dubbing pipeline) | already pinned | — |
@@ -627,7 +627,7 @@ _REGISTRY.update({
 | macOS code signing cert | GGUF binary on macOS Sequoia | ✗ (REL-05 tracking issue, out of scope this milestone) | — | Same `xattr -cr` workaround as #54; documented in `docs/install/macos.md` |
 
 **Missing dependencies with no fallback:** none (binary build is in our control via CI).
-**Missing dependencies with fallback:** `omnivoice-tts` on Apple Silicon Metal — graceful degradation to in-process `VoiceStudioBackend` if the Metal build doesn't materialize.
+**Missing dependencies with fallback:** `omnivoice-tts` on Apple Silicon Metal — graceful degradation to in-process `YAROVISION voiceBackend` if the Metal build doesn't materialize.
 
 ---
 
@@ -654,7 +654,7 @@ _REGISTRY.update({
 | GGUF-04 | Settings → quant override persists to SQLite + reloads on next launch | integration | `pytest tests/services/test_settings_store.py::test_quant_override_round_trip -x` | ❌ Wave 0 |
 | GGUF-05 | `select_default_engine()` returns `omnivoice-gguf` on hardware that passes probe, falls back on probe failure | unit (mocked probe) | `pytest tests/engines/test_omnivoice_gguf.py::test_default_selection -x` | ❌ Wave 0 |
 | GGUF-06 | End-to-end clone 3s in 3 hardware classes — quant matches table, output intelligible | smoke (manual + CI matrix) | `scripts/smoke-gguf.sh --hardware-class {cpu,mid,high}` | ❌ Wave 0 (CI matrix integration) |
-| SING-01 | `VoiceStudioSingingBackend` loads, generates 1s with `[singing]` tag auto-injected | unit | `pytest tests/engines/test_omnivoice_singing.py::test_generate_with_auto_tag -x` | ❌ Wave 0 |
+| SING-01 | `YAROVISION voiceSingingBackend` loads, generates 1s with `[singing]` tag auto-injected | unit | `pytest tests/engines/test_omnivoice_singing.py::test_generate_with_auto_tag -x` | ❌ Wave 0 |
 | SING-02 | Dubbing pipeline routes vocal stem → singing engine when toggle is on; instrumental preserved | integration | `pytest tests/services/test_dub_pipeline_singing.py::test_singing_mode_preserves_instrumental -x` | ❌ Wave 0 |
 | SING-03 | Segment detector returns valid `Segment` list with kind + confidence on a known mixed clip | unit | `pytest tests/services/test_segment_detector.py::test_mixed_clip_routing -x` | ❌ Wave 0 |
 | SING-04 | License surfacing must distinguish code, weights and upstream restrictions; acceptance/enforcement remains to be implemented | unit + UI | `pytest tests/engines/test_omnivoice_singing.py::test_license_gate -x` | ❌ Wave 0 |
@@ -712,7 +712,7 @@ _REGISTRY.update({
 1. **Web-fetch model cards** [DONE 2026-05-18]: Confirmed both `Serveurperso/OmniVoice-GGUF` and `ModelsLab/omnivoice-singing` exist, are public, are descendants of `k2-fsa/OmniVoice`, with shared upstream lineage. The original licence-compatibility conclusion is withdrawn; see the correction above and `huggingface.co/k2-fsa/OmniVoice`.
 2. **Web-fetch runtime repo** [DONE 2026-05-18]: Confirmed `github.com/ServeurpersoCom/omnivoice.cpp` is the only runtime for the quants; documented MIT license, build script set, CLI invocation pattern, and maintenance state (38 stars, 59 commits, 6 open issues).
 3. **PyPI package verification** [DONE 2026-05-18]: Confirmed `omnivoice` 0.1.5 on PyPI (2026-04-28, Apache-2.0) — already a project dep, no new dependency for SPIKE-02.
-4. **Architecture compatibility check** [DONE]: Both downstream models share the same architecture as the project's existing default `VoiceStudioBackend` (Qwen3-0.6B + Higgs Audio v2 codec, 24 kHz mono). This is the load-bearing finding that re-frames both spikes from "new engines" to "variants of the engine already shipping."
+4. **Architecture compatibility check** [DONE]: Both downstream models share the same architecture as the project's existing default `YAROVISION voiceBackend` (Qwen3-0.6B + Higgs Audio v2 codec, 24 kHz mono). This is the load-bearing finding that re-frames both spikes from "new engines" to "variants of the engine already shipping."
 5. **Integration-shape proposal** [DONE]: Documented both backend classes' shape, subprocess wiring, hardware probe extension, segment detector skeleton — all using existing project primitives.
 6. **GO/NO-GO recommendation** [DONE]: Below, with explicit rationale.
 7. **Decision doc templates** [provided below in `## Decision Doc Templates`]: Ready to copy into `.planning/decisions/SPIKE-01-gguf.md` and `SPIKE-02-singing.md` after human review.
@@ -740,7 +740,7 @@ This establishes technical feasibility only. Free-app acceptance also requires t
 
 **GO conditions (must be true in PLAN.md):**
 1. Phase 2 `SubprocessBackend` primitive lands first.
-2. Wave 1 includes a build-and-verify task for the macOS Apple Silicon Metal binary; if that task fails, scope contracts to non-Apple-Silicon platforms with documented fallback to in-process `VoiceStudioBackend` on macOS.
+2. Wave 1 includes a build-and-verify task for the macOS Apple Silicon Metal binary; if that task fails, scope contracts to non-Apple-Silicon platforms with documented fallback to in-process `YAROVISION voiceBackend` on macOS.
 3. `omnivoice.cpp` is pinned by commit SHA at integration time; quants pinned by commit SHA in `quant_map.json`.
 4. Bundled binaries get the same `xattr -cr` workaround surfaced as #54.
 
@@ -748,7 +748,7 @@ This establishes technical feasibility only. Free-app acceptance also requires t
 
 **Rationale:**
 - Historical model/runtime review dated 2026-05-18; commercial clearance superseded above.
-- ✓ Same `omnivoice` PyPI library, same architecture, same codec — load-bearing finding: this is *not* a new engine, it's a new model ID consumed by the engine class we already have. `VoiceStudioSingingBackend` is a ≤30-line subclass.
+- ✓ Same `omnivoice` PyPI library, same architecture, same codec — load-bearing finding: this is *not* a new engine, it's a new model ID consumed by the engine class we already have. `YAROVISION voiceSingingBackend` is a ≤30-line subclass.
 - The former training-versus-use licence conclusion is withdrawn. The singing model requires upstream clarification before commercial approval.
 - ✓ Hardware: same footprint as existing YAROVISION voice; runs on existing-engine-compatible hardware.
 
@@ -785,7 +785,7 @@ Two files, written by the planner after Phase 4 PLAN.md is locked, using this re
 
 ## Context
 
-YAROVISION voice v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec) as its default voice-cloning engine via `backend/services/tts_backend.py:VoiceStudioBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU.
+YAROVISION voice v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.6B Qwen3 backbone, Higgs Audio v2 codec) as its default voice-cloning engine via `backend/services/tts_backend.py:YAROVISION voiceBackend`. The Python in-process path requires PyTorch + CUDA / MPS / CPU.
 
 `Serveurperso/OmniVoice-GGUF` publishes 4 quantizations of the same model (Q4_K_M / Q8_0 / BF16 / F32) consumable through the MIT-licensed `omnivoice.cpp` runtime (a custom GGML-based C++ inference binary). This decision is whether to integrate the GGUF engine as a hardware-adaptive default with overridable fallback.
 
@@ -807,7 +807,7 @@ YAROVISION voice v0.2.7 ships `k2-fsa/OmniVoice` (separate code/weight terms; 0.
 
 **Mitigations:**
 - Pin `omnivoice.cpp` by commit SHA; rebuild from pinned SHA in CI.
-- In-process `VoiceStudioBackend` remains and is the fallback if any GGUF step fails.
+- In-process `YAROVISION voiceBackend` remains and is the fallback if any GGUF step fails.
 - macOS Apple Silicon Metal build is verified in Wave 1; if blocked, downgrade SPIKE-01 default on macOS to in-process path.
 
 ## Sources
@@ -893,7 +893,7 @@ This is a planner-gate, not a research-blocker. Research completes here; PLAN.md
 - https://huggingface.co/k2-fsa/OmniVoice — upstream model card, license, safety language, arXiv 2604.00688
 - https://github.com/ServeurpersoCom/omnivoice.cpp — runtime repo, build scripts, CLI args, license
 - https://pypi.org/project/omnivoice/ — PyPI 0.1.5, Apache-2.0, 2026-04-28
-- `backend/services/tts_backend.py` — existing VoiceStudioBackend pattern (read 2026-05-18)
+- `backend/services/tts_backend.py` — existing YAROVISION voiceBackend pattern (read 2026-05-18)
 - `.planning/REQUIREMENTS.md` — SPIKE-01, SPIKE-02, GGUF-01..06, SING-01..05 (read 2026-05-18)
 - `.planning/ROADMAP.md` — Phase 4 success criteria (read 2026-05-18)
 - `.planning/research/SUMMARY.md` — Phase 2 SubprocessBackend dependency (read 2026-05-18)

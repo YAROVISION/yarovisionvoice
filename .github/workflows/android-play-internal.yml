@@ -68,7 +68,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: mobile/native/android/build
-          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Lame/**', 'mobile/ios/VoiceStudioKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/VoiceStudioKit/Sources/VSNative/include/Mp3Encoder.h') }}
+          key: android-native-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**', 'mobile/native/mp3/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Lame/**', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/Mp3Encoder.c', 'mobile/ios/YAROVISION voiceKit/Sources/VSNative/include/Mp3Encoder.h') }}
 
       # Maven Central rate-limits (HTTP 429) shared runner IPs; download every
       # dependency with backoff before the signed build.
@@ -116,7 +116,7 @@ jobs:
       # Kept for the Play Console's one-time manual first upload.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VoiceStudio-android-play
+          name: YAROVISION voice-android-play
           path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           retention-days: 7
 

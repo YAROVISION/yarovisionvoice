@@ -1,39 +1,8 @@
-import { Link } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
-import './support-shortcut.css';
-import { cn } from '@/lib/utils';
-import { VoiceStudioProIcon } from '@/components/brand-icons';
-import { GithubStar } from './github-star';
-
-const CLASSES =
-  'support-shortcut app-no-drag flex items-center gap-1.5 px-1.5 focus-visible:outline-2 focus-visible:outline-ring';
-
 export function SupportShortcut({
-  labelClassName,
+  labelClassName: _labelClassName,
 }: {
-  /** Lets a narrow header drop the visible word; the link keeps its full name. */
+  /** Kept for caller compatibility; header shortcut is intentionally hidden. */
   labelClassName?: string;
 }) {
-  const { t } = useTranslation();
-  const label = t('supportPlans.get_pro');
-  return (
-    <div className="flex shrink-0 items-center gap-0.5">
-      <Tooltip>
-        <TooltipTrigger
-          render={<Link to="/pro" aria-label={label} className={CLASSES} />}
-        >
-          <VoiceStudioProIcon aria-hidden="true" className="size-4 shrink-0" />
-          {/* The mark and the word; the full name is the link's name and its tooltip. */}
-          <span className={cn('hidden text-xs font-medium sm:inline', labelClassName)}>
-            {t('supportPlans.pro')}
-          </span>
-        </TooltipTrigger>
-        <TooltipContent surface="theme" side="bottom">
-          {label}
-        </TooltipContent>
-      </Tooltip>
-      <GithubStar />
-    </div>
-  );
+  return null;
 }

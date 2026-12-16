@@ -963,8 +963,8 @@ jobs:
       - name: macOS bundle signature is valid
         if: steps.pass.outputs.hit != 'true' && runner.os == 'macOS'
         run: |
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
-          test -n "$APP" || { echo "No VoiceStudio.app to verify"; exit 1; }
+          APP=$(find electron/release -maxdepth 2 -name YAROVISION voice.app -type d -print -quit)
+          test -n "$APP" || { echo "No YAROVISION voice.app to verify"; exit 1; }
           codesign --verify --deep --strict "$APP"
 
       - name: Bundled native code must run on the Snap base (glibc <= 2.35)

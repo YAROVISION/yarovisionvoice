@@ -216,7 +216,7 @@ this into your client's MCP config (`docs/mcp.json` is a template):
     "omnivoice": {
       "command": "python",
       "args": ["-m", "backend.mcp_shim"],
-      "cwd": "/path/to/VoiceStudio",
+      "cwd": "/path/to/YAROVISION voice",
       "env": { "OMNIVOICE_PORT": "3900", "OMNIVOICE_CLIENT_ID": "claude-code" }
     }
   }
@@ -300,7 +300,7 @@ Native MCP clients should send `Authorization: Bearer <credential>` for an API
 key or administrator session. Legacy `?api_key=` remains a master-key-only query
 credential, with the original precedence over cookies; URL credentials can
 appear in proxy/access logs, so prefer the header. Browser cookie calls must
-carry their existing allowed `Origin` and `X-VoiceStudio-CSRF: 1` proof. The
+carry their existing allowed `Origin` and `X-YAROVISION voice-CSRF: 1` proof. The
 bridge forwards that proof for the destination to verify; it does not invent
 proof or turn an ambient cookie into local administrator access.
 

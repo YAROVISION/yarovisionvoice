@@ -7,7 +7,7 @@ computer (desktop app, Docker or a server), you can pair the phone with it and
 choose, per task, to run on **This phone** or **My computer**.
 
 > **Preview.** The apps aren't in the App Store or Google Play yet. Download them
-> from [Releases](https://github.com/debpalash/VoiceStudio/releases/latest)
+> from [Releases](https://github.com/YAROVISION/yarovisionvoice/releases/latest)
 > ([Install](#install)) or build them from source (below).
 
 | | iOS | Android |
@@ -18,11 +18,11 @@ choose, per task, to run on **This phone** or **My computer**.
 ## Install
 
 Each release attaches the phone apps next to the desktop installers on the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest).
+[Releases page](https://github.com/YAROVISION/yarovisionvoice/releases/latest).
 
 - **Android:** download `YAROVISION voice-<version>-android.apk` on the phone, open
   it and allow installs from that source when Android asks.
-  For release updates, add `https://github.com/debpalash/VoiceStudio` in
+  For release updates, add `https://github.com/YAROVISION/yarovisionvoice` in
   [Obtainium](https://obtainium.imranr.dev/), or add the
   [publisher-operated F-Droid repository](../store/fdroid/README.md). It carries
   the same release-signed APK; it is separate from F-Droid.org's main catalogue.
@@ -339,7 +339,7 @@ production. To test against the development API, copy `mobile/.env.example` to
 that variable; the environment wins over the file. Rebuild after changing it.
 
 **Try the iPhone app without Xcode.** Each `mobile` workflow run uploads an
-unsigned build, `VoiceStudio-ios-unsigned` (kept 7 days). Download it from the
+unsigned build, `YAROVISION voice-ios-unsigned` (kept 7 days). Download it from the
 run's Artifacts, then install it with a sideloading tool that signs it with your
 own Apple ID (for example Sideloadly). With a free Apple ID the install expires
 after 7 days; turn on Developer Mode on the iPhone (Settings → Privacy &
@@ -410,7 +410,7 @@ App Store version for public sale. See Apple's
 The workflow builds on the `macos-26` runner because App Store Connect accepts
 only the current iOS SDK; the `mobile` and `mobile-release` iOS jobs use the same runner.
 The app icon is `Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, a
-1024×1024 opaque PNG rendered from `mobile/ios/VoiceStudio/AppIcon.svg`.
+1024×1024 opaque PNG rendered from `mobile/ios/YAROVISION voice/AppIcon.svg`.
 Generated `Brand.xcassets` supplies launch and Home artwork; it removes the former
 generated app icon so incremental builds also bundle exactly one icon catalog.
 
@@ -458,7 +458,7 @@ answers are in [`store/google-play.md`](../store/google-play.md). One-time setup
    `release_ref` empty, enable `android`, and disable `ios` and `signed_ios`.
    Its `mobile-release` environment needs the same four Android upload-key
    secrets (use the existing key, including for later Play builds). Download
-   `VoiceStudio-android-release`, then upload its `YAROVISION voice.aab` to internal
+   `YAROVISION voice-android-release`, then upload its `YAROVISION voice.aab` to internal
    testing by hand. This manual build produces artifacts only; it creates no
    release or tag and contacts no store. Until the app's first release is rolled
    out, dispatch **Android Play internal testing** with status `draft`.

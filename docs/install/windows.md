@@ -37,7 +37,7 @@ each. To place them on another drive, set `OMNIVOICE_ENGINES_DIR` before
 launching YAROVISION voice, for example in PowerShell:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\VoiceStudio\engines', 'User')
+[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\YAROVISION voice\engines', 'User')
 ```
 
 Restart YAROVISION voice afterwards. Voices, projects and settings stay in the data
@@ -48,7 +48,7 @@ old folder are not moved: reinstall them from Engines, or move the
 ## Install
 
 Download the installer matching your PC from the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest):
+[Releases page](https://github.com/YAROVISION/yarovisionvoice/releases/latest):
 
 | PC | Installer |
 |---|---|
@@ -227,7 +227,7 @@ Prerequisites:
   tools on Windows on ARM).
 
 ```powershell
-git clone https://github.com/debpalash/VoiceStudio.git
+git clone https://github.com/YAROVISION/yarovisionvoice.git
 cd YAROVISION voice
 node electron/scripts/node-version.mjs
 ```
@@ -291,7 +291,7 @@ $env:TORCH_COMPILE_DISABLE = "1"
 bun run dev
 ```
 
-Although [#65](https://github.com/debpalash/VoiceStudio/issues/65) describes a Windows-only memory problem, the control is intentionally not restricted to Windows. Other hosts can need the same eager fallback for compiler failures, including the older-NVIDIA crash tracked in [#2135](https://github.com/debpalash/VoiceStudio/issues/2135).
+Although [#65](https://github.com/YAROVISION/yarovisionvoice/issues/65) describes a Windows-only memory problem, the control is intentionally not restricted to Windows. Other hosts can need the same eager fallback for compiler failures, including the older-NVIDIA crash tracked in [#2135](https://github.com/YAROVISION/yarovisionvoice/issues/2135).
 
 ## Hugging Face token (optional but recommended)
 

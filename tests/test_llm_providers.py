@@ -204,6 +204,29 @@ def test_api_route_provider_contract(lp, monkeypatch):
     assert "env-api-route-key" not in json.dumps(lp.describe(p))
 
 
+def test_deepseek_provider_contract(lp, monkeypatch):
+    p = lp.get_provider("deepseek")
+    assert p.display_name == "DeepSeek"
+    assert p.default_base_url == "https://api.deepseek.com"
+    assert p.default_model == "deepseek-flash"
+    assert p.key_envs == ("DEEPSEEK_API_KEY",)
+    assert p.base_url_env == "DEEPSEEK_BASE_URL"
+    assert p.model_env == "DEEPSEEK_MODEL"
+    assert p.signup_url == "https://platform.deepseek.com/api_keys"
+    assert "deepseek-v4-pro" in p.notes
+    assert "DeepSeek-V4.1-Flash-1214" in p.notes
+    assert "DeepSeek-V4-Pro-0813" in p.notes
+    assert "https://api.deepseek.com/anthropic" in p.notes
+
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "ds-test-key")
+    monkeypatch.setenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
+    monkeypatch.setenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/anthropic")
+    assert lp.resolve_api_key(p) == "ds-test-key"
+    assert lp.resolve_model(p) == "deepseek-v4-pro"
+    assert lp.resolve_base_url(p) == "https://api.deepseek.com/anthropic"
+    assert "ds-test-key" not in json.dumps(lp.describe(p))
+
+
 def test_iflytek_provider_contract(lp, monkeypatch):
     p = lp.get_provider("iflytek")
     assert p.default_base_url == "https://maas-api.cn-huabei-1.xf-yun.com/v2"

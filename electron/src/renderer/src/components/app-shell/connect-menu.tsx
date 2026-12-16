@@ -10,6 +10,7 @@ import {
 } from '@/features/integrations/connectors/priority';
 import { runRendererTask } from '@/lib/global-error-recovery';
 import { cn } from '@/lib/utils';
+import deepseekMark from '@/features/settings/model-list/marks/deepseek.svg';
 import './support-shortcut.css';
 
 export const CONNECT_MENU_STORAGE_KEY = 'voicestudio.connectMenu.default';
@@ -109,6 +110,31 @@ export function ConnectMenu({ labelClassName }: { labelClassName?: string }) {
                 </Menu.Item>
               ))}
               {items.length > 0 && <div role="separator" className="my-1 h-px bg-border/70" />}
+              <Menu.Item
+                className={ITEM}
+                onClick={() =>
+                  runRendererTask('Open DeepSeek settings', () => {
+                    try {
+                      sessionStorage.setItem('voicestudio.llmProvider.initial', 'deepseek');
+                    } catch {
+                      /* Ignore storage errors. */
+                    }
+                    return navigate({
+                      to: '/settings/models/$family',
+                      params: { family: 'llm' },
+                      search: { provider: 'deepseek' } as never,
+                    });
+                  })
+                }
+              >
+                <img
+                  src={deepseekMark}
+                  alt=""
+                  draggable={false}
+                  className="size-4 shrink-0 object-contain"
+                />
+                <span className="truncate">{t('connectMenu.deepseek')}</span>
+              </Menu.Item>
               <Menu.Item className={ITEM} onClick={() => open('/integrations')}>
                 <LayoutGridIcon aria-hidden="true" className="size-4 shrink-0" />
                 <span className="truncate">{t('connectMenu.more')}</span>
