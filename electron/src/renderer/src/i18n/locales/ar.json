@@ -4813,5 +4813,22 @@
       "duplicate_output_name": "تم اكتشاف اسم ملف تصدير مكرر: {{name}}.",
       "unsafe_output_name": "يحتوي اسم الملف على أحرف غير آمنة عبر الأنظمة: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "تصدير حزمة التسليم",
+    "title": "حزمة التسليم (ZIP)",
+    "description": "تجميع المخرجات النهائية للمشروع {{name}} في أرشيف ZIP جاهز للعميل.",
+    "include_audio": "تضمين الملفات الصوتية النهائية",
+    "include_srt": "تضمين ترجمات SRT",
+    "include_vtt": "تضمين ترجمات VTT",
+    "include_notes": "تضمين ملاحظات المشروع (NOTES.md)",
+    "run_preflight": "تشغيل فحص الجاهزية قبل التغليف",
+    "notes_label": "ملاحظات المشروع",
+    "notes_placeholder": "ملاحظات اختيارية للعميل أو الفريق...",
+    "ready": "الحزمة جاهزة: {{name}}",
+    "summary": "{{count}} ملفات · {{size}}",
+    "download": "تنزيل ZIP",
+    "build": "إنشاء حزمة ZIP",
+    "building": "جارٍ التغليف..."
   }
 }

@@ -14,6 +14,7 @@ import {
   FilmIcon,
   FingerprintIcon,
   FolderOpenIcon,
+  PackageIcon,
   PencilIcon,
   ShieldCheckIcon,
   TrashIcon,
@@ -64,6 +65,7 @@ interface ProjectLibraryRowsProps {
   busy: boolean;
   scrollRef: RefObject<HTMLElement | null>;
   onPreflight?: (row: LibraryRow) => void;
+  onDelivery?: (row: LibraryRow) => void;
 }
 
 export function ProjectLibraryRows({
@@ -87,6 +89,7 @@ export function ProjectLibraryRows({
   busy,
   scrollRef,
   onPreflight,
+  onDelivery,
 }: ProjectLibraryRowsProps) {
   return (
     <div>
@@ -254,6 +257,17 @@ export function ProjectLibraryRows({
                         onClick={() => onPreflight(row)}
                       >
                         <ShieldCheckIcon />
+                      </Button>
+                    )}
+                    {onDelivery && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t('delivery.open_dialog') + ' ' + row.name}
+                        disabled={locked}
+                        onClick={() => onDelivery(row)}
+                      >
+                        <PackageIcon />
                       </Button>
                     )}
                     <Button

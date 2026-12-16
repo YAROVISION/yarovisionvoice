@@ -1445,6 +1445,52 @@ def create_mcp_server(app=None):
             data["state_omitted"] = f"{len(state_text)} characters"
         return json.dumps(_scrubbed(data))
 
+    @mcp.tool(title="Export delivery package", annotations=creates)
+    async def export_delivery_package(
+        project_id: str | None = None,
+        kind: str = "dub",
+        notes: str | None = None,
+        subtitle_formats: list[str] | None = None,
+        run_preflight: bool = True,
+        allow_warnings: bool = True,
+    ) -> str:
+        """Build a client-ready delivery ZIP (final audio, SRT/VTT subtitles, notes, SHA-256 manifest).
+
+        Args:
+            project_id: Saved studio project id (from list_projects).
+            kind: Project kind: "dub" (default), "audiobook", "stories", or "batch".
+            notes: Optional project notes to include in NOTES.md.
+            subtitle_formats: Subtitle formats to include (default ["srt", "vtt"]).
+            run_preflight: Run preflight validation before packaging (default true).
+            allow_warnings: Allow packaging when preflight has warnings only (default true).
+
+        Returns JSON with package_id, filename, size_bytes, download_url, manifest, and preflight.
+        """
+        if kind not in ("dub", "audiobook", "stories", "batch"):
+            return json.dumps({"error": "kind must be 'dub', 'audiobook', 'stories', or 'batch'"})
+        if project_id is not None and not _SAFE_AUDIO_ID.fullmatch(project_id or ""):
+            return json.dumps({"error": "project_id must be 1-64 letters, digits, '-' or '_'"})
+        formats = subtitle_formats if subtitle_formats is not None else ["srt", "vtt"]
+        if any(fmt not in ("srt", "vtt") for fmt in formats):
+            return json.dumps({"error": "subtitle_formats may only contain 'srt' and 'vtt'"})
+        payload: dict = {
+            "kind": kind,
+            "include_audio": True,
+            "subtitle_formats": formats,
+            "include_notes": True,
+            "run_preflight": run_preflight,
+            "allow_warnings": allow_warnings,
+        }
+        if project_id is not None:
+            payload["project_id"] = project_id
+        if notes is not None:
+            payload["notes"] = notes
+        try:
+            data = await _submit_json("/delivery-packages", payload)
+            return json.dumps(_scrubbed(data))
+        except Exception as exc:
+            return _request_failure(exc)
+
     @mcp.tool(title="List generation history", annotations=read_only)
     async def list_history(limit: int = 20) -> str:
         """List recent speech generations (newest first), without audio bytes.

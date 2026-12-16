@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Phát hiện tên tệp xuất bị trùng lặp: {{name}}.",
       "unsafe_output_name": "Tên tệp chứa ký tự không an toàn giữa các hệ điều hành: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Xuất gói bàn giao",
+    "title": "Gói bàn giao (ZIP)",
+    "description": "Đóng gói các tệp thành phẩm cho {{name}} thành tệp ZIP sẵn sàng giao cho khách hàng.",
+    "include_audio": "Bao gồm tệp âm thanh cuối cùng",
+    "include_srt": "Bao gồm phụ đề SRT",
+    "include_vtt": "Bao gồm phụ đề VTT",
+    "include_notes": "Bao gồm ghi chú dự án (NOTES.md)",
+    "run_preflight": "Kiểm tra trước khi đóng gói",
+    "notes_label": "Ghi chú dự án",
+    "notes_placeholder": "Ghi chú tùy chọn cho khách hàng hoặc nhóm...",
+    "ready": "Gói đã sẵn sàng: {{name}}",
+    "summary": "{{count}} tệp · {{size}}",
+    "download": "Tải xuống ZIP",
+    "build": "Tạo gói ZIP",
+    "building": "Đang đóng gói..."
   }
 }

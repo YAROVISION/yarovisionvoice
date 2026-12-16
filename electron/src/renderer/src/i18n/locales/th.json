@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "พบชื่อไฟล์ส่งออกซ้ำกัน: {{name}}",
       "unsafe_output_name": "ชื่อไฟล์มีอักขระที่ไม่ปลอดภัยข้ามแพลตฟอร์ม: {{name}}"
     }
+  },
+  "delivery": {
+    "open_dialog": "ส่งออกแพ็กเกจส่งมอบ",
+    "title": "แพ็กเกจส่งมอบ (ZIP)",
+    "description": "รวมไฟล์ผลลัพธ์สุดท้ายสำหรับ {{name}} ลงในไฟล์ ZIP ที่พร้อมส่งให้ลูกค้า",
+    "include_audio": "รวมไฟล์เสียงสุดท้าย",
+    "include_srt": "รวมคำบรรยาย SRT",
+    "include_vtt": "รวมคำบรรยาย VTT",
+    "include_notes": "รวมบันทึกโปรเจกต์ (NOTES.md)",
+    "run_preflight": "ตรวจสอบความพร้อมก่อนแพ็ก",
+    "notes_label": "บันทึกโปรเจกต์",
+    "notes_placeholder": "บันทึกเพิ่มเติมสำหรับลูกค้าหรือทีม...",
+    "ready": "แพ็กเกจพร้อมแล้ว: {{name}}",
+    "summary": "{{count}} ไฟล์ · {{size}}",
+    "download": "ดาวน์โหลด ZIP",
+    "build": "สร้างแพ็กเกจ ZIP",
+    "building": "กำลังแพ็ก..."
   }
 }

@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Dubblett av exportfilnamn upptäckt: {{name}}.",
       "unsafe_output_name": "Filnamnet innehåller osäkra tecken över plattformar: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Exportera leveranspaket",
+    "title": "Leveranspaket (ZIP)",
+    "description": "Packa slutgiltiga filer för {{name}} i ett kundklart ZIP-arkiv.",
+    "include_audio": "Inkludera slutliga ljudfiler",
+    "include_srt": "Inkludera SRT-undertexter",
+    "include_vtt": "Inkludera VTT-undertexter",
+    "include_notes": "Inkludera projektanteckningar (NOTES.md)",
+    "run_preflight": "Kör förkontroll före packning",
+    "notes_label": "Projektanteckningar",
+    "notes_placeholder": "Valfria anteckningar för kund eller team...",
+    "ready": "Paketet är klart: {{name}}",
+    "summary": "{{count}} filer · {{size}}",
+    "download": "Ladda ner ZIP",
+    "build": "Skapa ZIP-paket",
+    "building": "Packar..."
   }
 }

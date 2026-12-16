@@ -99,3 +99,6 @@ async def delete_project(project_id: str):
 # Project handoff shares the existing authenticated projects router.
 from api.routers.project_bundles import router as project_bundles_router
 router.include_router(project_bundles_router)
+
+from api.routers.delivery_packages import router as delivery_packages_router
+router.include_router(delivery_packages_router)

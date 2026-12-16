@@ -6,6 +6,8 @@ import {
   runProjectPreflight,
 } from './preflight-client';
 import { ProjectPreflightDialog } from './project-preflight-panel';
+import { DeliveryPackageDialog } from './delivery-package-dialog';
+import type { DeliveryPackageRequest } from '@shared/api/delivery-package';
 import type { PreflightReport } from '@shared/api/preflight';
 import { SecondarySidebar } from '@/components/workspace-sidebar';
 import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
@@ -86,6 +88,10 @@ export function ProjectsPage() {
   const [preflightReport, setPreflightReport] = useState<PreflightReport | null>(null);
   const [preflightLoading, setPreflightLoading] = useState(false);
   const [preflightError, setPreflightError] = useState<string | null>(null);
+  const [deliveryTarget, setDeliveryTarget] = useState<{
+    name: string;
+    request: DeliveryPackageRequest;
+  } | null>(null);
   const pending = useRef(false);
   const projectLoad = useRef<AbortController | null>(null);
   useLayoutEffect(() => () => projectLoad.current?.abort(), []);
@@ -293,6 +299,30 @@ export function ProjectsPage() {
       setPreflightLoading(false);
     }
   };
+  const openRowDelivery = (row: LibraryRow) => {
+    if (!row.projectKind) return;
+    if (row.projectKind === 'dub') {
+      setDeliveryTarget({
+        name: row.name,
+        request: { kind: 'dub', project_id: row.id, project_name: row.name },
+      });
+      return;
+    }
+    const book = (books.data || []).find(
+      (item) => item.id === row.id && item.mode === row.projectKind,
+    );
+    if (!book) return;
+    const preflightReq = buildLongformPreflightRequest(book.mode, book.draft, book.name);
+    setDeliveryTarget({
+      name: row.name,
+      request: {
+        kind: book.mode,
+        project_id: book.id,
+        project_name: book.name,
+        snapshot: preflightReq.snapshot,
+      },
+    });
+  };
   const loading =
     query.isPending ||
     books.isPending ||
@@ -406,6 +436,7 @@ export function ProjectsPage() {
               busy={busy}
               scrollRef={scrollRef}
               onPreflight={(row) => void runRowPreflight(row)}
+              onDelivery={(row) => openRowDelivery(row)}
             />
           </div>
         </section>
@@ -430,6 +461,14 @@ export function ProjectsPage() {
           }
           setPreflightTarget(null);
         }}
+      />
+      <DeliveryPackageDialog
+        open={deliveryTarget !== null}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setDeliveryTarget(null);
+        }}
+        projectName={deliveryTarget?.name ?? ''}
+        baseRequest={deliveryTarget?.request ?? null}
       />
       <ProjectsDeleteDialog
         deleting={deleting}

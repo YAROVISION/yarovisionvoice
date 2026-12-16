@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "重複したエクスポートファイル名が検出されました: {{name}}。",
       "unsafe_output_name": "ファイル名にOS間で安全でない文字が含まれています: {{name}}。"
     }
+  },
+  "delivery": {
+    "open_dialog": "納品パッケージをエクスポート",
+    "title": "納品パッケージ (ZIP)",
+    "description": "{{name}} の最終成果物をクライアント向けの ZIP アーカイブにまとめます。",
+    "include_audio": "最終音声ファイルを含める",
+    "include_srt": "SRT 字幕を含める",
+    "include_vtt": "VTT 字幕を含める",
+    "include_notes": "プロジェクトノートを含める (NOTES.md)",
+    "run_preflight": "パッケージ前にプリフライトチェックを実行",
+    "notes_label": "プロジェクトノート",
+    "notes_placeholder": "クライアントやチーム向けの任意のメモ...",
+    "ready": "パッケージ準備完了: {{name}}",
+    "summary": "{{count}} ファイル · {{size}}",
+    "download": "ZIP をダウンロード",
+    "build": "ZIP パッケージを作成",
+    "building": "パッケージ中..."
   }
 }

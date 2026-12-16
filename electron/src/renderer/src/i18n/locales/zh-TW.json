@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "偵測到重複的匯出檔案名稱：{{name}}。",
       "unsafe_output_name": "檔案名稱包含跨平台不安全字元：{{name}}。"
     }
+  },
+  "delivery": {
+    "open_dialog": "匯出交付套件",
+    "title": "交付套件 (ZIP)",
+    "description": "將 {{name}} 的最終成果打包為可直接交付給客戶的 ZIP 壓縮檔。",
+    "include_audio": "包含最終音訊檔案",
+    "include_srt": "包含 SRT 字幕",
+    "include_vtt": "包含 VTT 字幕",
+    "include_notes": "包含專案備註 (NOTES.md)",
+    "run_preflight": "打包前執行預檢",
+    "notes_label": "專案備註",
+    "notes_placeholder": "給客戶或團隊的選填說明...",
+    "ready": "交付套件已就緒：{{name}}",
+    "summary": "{{count}} 個檔案 · {{size}}",
+    "download": "下載 ZIP",
+    "build": "建立 ZIP 交付套件",
+    "building": "正在打包..."
   }
 }

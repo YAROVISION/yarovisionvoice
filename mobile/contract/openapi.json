@@ -2485,6 +2485,293 @@
     "title": "CustomPathRequest",
     "type": "object"
    },
+   "DeliveryManifest": {
+    "description": "Machine-readable manifest written to manifest.json inside the ZIP.",
+    "properties": {
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/DeliveryPackageFileEntry"
+      },
+      "title": "Files",
+      "type": "array"
+     },
+     "format": {
+      "const": "yarovision.delivery",
+      "default": "yarovision.delivery",
+      "title": "Format",
+      "type": "string"
+     },
+     "preflight_status": {
+      "enum": [
+       "passed",
+       "warnings",
+       "skipped"
+      ],
+      "title": "Preflight Status",
+      "type": "string"
+     },
+     "project_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Id"
+     },
+     "project_kind": {
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories",
+       "batch"
+      ],
+      "title": "Project Kind",
+      "type": "string"
+     },
+     "project_name": {
+      "title": "Project Name",
+      "type": "string"
+     },
+     "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "created_at",
+     "project_name",
+     "project_kind",
+     "preflight_status",
+     "files"
+    ],
+    "title": "DeliveryManifest",
+    "type": "object"
+   },
+   "DeliveryPackageFileEntry": {
+    "description": "Metadata and SHA-256 digest for a file inside a delivery package.",
+    "properties": {
+     "archive_path": {
+      "title": "Archive Path",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "audio",
+       "subtitles",
+       "notes",
+       "manifest"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "sha256": {
+      "title": "Sha256",
+      "type": "string"
+     },
+     "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "archive_path",
+     "kind",
+     "size_bytes",
+     "sha256"
+    ],
+    "title": "DeliveryPackageFileEntry",
+    "type": "object"
+   },
+   "DeliveryPackageListItem": {
+    "description": "Summary entry for a retained delivery package on disk.",
+    "properties": {
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "download_url": {
+      "title": "Download Url",
+      "type": "string"
+     },
+     "filename": {
+      "title": "Filename",
+      "type": "string"
+     },
+     "package_id": {
+      "title": "Package Id",
+      "type": "string"
+     },
+     "project_kind": {
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories",
+       "batch"
+      ],
+      "title": "Project Kind",
+      "type": "string"
+     },
+     "project_name": {
+      "title": "Project Name",
+      "type": "string"
+     },
+     "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "package_id",
+     "filename",
+     "size_bytes",
+     "created_at",
+     "project_name",
+     "project_kind",
+     "download_url"
+    ],
+    "title": "DeliveryPackageListItem",
+    "type": "object"
+   },
+   "DeliveryPackageRequest": {
+    "description": "Request body for building a client delivery ZIP package.",
+    "properties": {
+     "allow_warnings": {
+      "default": true,
+      "title": "Allow Warnings",
+      "type": "boolean"
+     },
+     "include_audio": {
+      "default": true,
+      "title": "Include Audio",
+      "type": "boolean"
+     },
+     "include_notes": {
+      "default": true,
+      "title": "Include Notes",
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "dub",
+       "audiobook",
+       "stories",
+       "batch"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "project_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Id"
+     },
+     "project_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Name"
+     },
+     "run_preflight": {
+      "default": true,
+      "title": "Run Preflight",
+      "type": "boolean"
+     },
+     "snapshot": {
+      "additionalProperties": true,
+      "title": "Snapshot",
+      "type": "object"
+     },
+     "subtitle_formats": {
+      "items": {
+       "enum": [
+        "srt",
+        "vtt"
+       ],
+       "type": "string"
+      },
+      "title": "Subtitle Formats",
+      "type": "array"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "DeliveryPackageRequest",
+    "type": "object"
+   },
+   "DeliveryPackageResponse": {
+    "description": "Result returned after building a client delivery ZIP package.",
+    "properties": {
+     "download_url": {
+      "title": "Download Url",
+      "type": "string"
+     },
+     "filename": {
+      "title": "Filename",
+      "type": "string"
+     },
+     "manifest": {
+      "$ref": "#/components/schemas/DeliveryManifest"
+     },
+     "package_id": {
+      "title": "Package Id",
+      "type": "string"
+     },
+     "preflight": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PreflightReport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "package_id",
+     "filename",
+     "size_bytes",
+     "download_url",
+     "manifest"
+    ],
+    "title": "DeliveryPackageResponse",
+    "type": "object"
+   },
    "DescribeRequest": {
     "properties": {
      "description": {
@@ -12075,6 +12362,113 @@
      }
     },
     "summary": "Convert Speech"
+   }
+  },
+  "/delivery-packages": {
+   "get": {
+    "description": "List retained delivery packages.",
+    "operationId": "get_delivery_packages_delivery_packages_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DeliveryPackageListItem"
+         },
+         "title": "Response Get Delivery Packages Delivery Packages Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Delivery Packages",
+    "tags": [
+     "Delivery packages"
+    ]
+   },
+   "post": {
+    "description": "Build a client delivery ZIP package from project outputs.",
+    "operationId": "create_delivery_package_delivery_packages_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeliveryPackageRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeliveryPackageResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Delivery Package",
+    "tags": [
+     "Delivery packages"
+    ]
+   }
+  },
+  "/delivery-packages/{package_id}/download": {
+   "get": {
+    "description": "Download a retained delivery ZIP package.",
+    "operationId": "download_delivery_package_delivery_packages__package_id__download_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "package_id",
+      "required": true,
+      "schema": {
+       "title": "Package Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Download Delivery Package",
+    "tags": [
+     "Delivery packages"
+    ]
    }
   },
   "/demo/dubbing/download": {

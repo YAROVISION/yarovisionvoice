@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "检测到重复的导出文件名：{{name}}。",
       "unsafe_output_name": "文件名包含跨平台不安全字符：{{name}}。"
     }
+  },
+  "delivery": {
+    "open_dialog": "导出交付包",
+    "title": "交付包 (ZIP)",
+    "description": "将 {{name}} 的最终成果打包为可直接交付给客户的 ZIP 压缩包。",
+    "include_audio": "包含最终音频文件",
+    "include_srt": "包含 SRT 字幕",
+    "include_vtt": "包含 VTT 字幕",
+    "include_notes": "包含项目备注 (NOTES.md)",
+    "run_preflight": "打包前运行预检",
+    "notes_label": "项目备注",
+    "notes_placeholder": "给客户或团队的可选说明...",
+    "ready": "交付包已就绪：{{name}}",
+    "summary": "{{count}} 个文件 · {{size}}",
+    "download": "下载 ZIP",
+    "build": "创建 ZIP 交付包",
+    "building": "正在打包..."
   }
 }

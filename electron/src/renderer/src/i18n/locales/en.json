@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Duplicate export filename detected: {{name}}.",
       "unsafe_output_name": "Filename contains cross-platform unsafe characters: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Export delivery package",
+    "title": "Delivery package (ZIP)",
+    "description": "Package final deliverables for {{name}} into a client-ready ZIP archive.",
+    "include_audio": "Include final audio files",
+    "include_srt": "Include SRT subtitles",
+    "include_vtt": "Include VTT subtitles",
+    "include_notes": "Include project notes (NOTES.md)",
+    "run_preflight": "Run preflight check before packaging",
+    "notes_label": "Project notes",
+    "notes_placeholder": "Optional delivery notes for the client or team...",
+    "ready": "Package ready: {{name}}",
+    "summary": "{{count}} files · {{size}}",
+    "download": "Download ZIP",
+    "build": "Create ZIP package",
+    "building": "Packaging..."
   }
 }

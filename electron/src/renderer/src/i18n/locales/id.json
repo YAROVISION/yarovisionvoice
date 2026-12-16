@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Nama berkas ekspor duplikat terdeteksi: {{name}}.",
       "unsafe_output_name": "Nama berkas mengandung karakter yang tidak aman lintas platform: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Ekspor paket pengiriman",
+    "title": "Paket pengiriman (ZIP)",
+    "description": "Kemas hasil akhir untuk {{name}} ke dalam arsip ZIP siap kirim.",
+    "include_audio": "Sertakan file audio akhir",
+    "include_srt": "Sertakan takarir SRT",
+    "include_vtt": "Sertakan takarir VTT",
+    "include_notes": "Sertakan catatan proyek (NOTES.md)",
+    "run_preflight": "Jalankan pemeriksaan awal sebelum mengemas",
+    "notes_label": "Catatan proyek",
+    "notes_placeholder": "Catatan opsional untuk klien atau tim...",
+    "ready": "Paket siap: {{name}}",
+    "summary": "{{count}} file · {{size}}",
+    "download": "Unduh ZIP",
+    "build": "Buat paket ZIP",
+    "building": "Mengemas..."
   }
 }

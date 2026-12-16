@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "중복된 내보내기 파일 이름이 감지되었습니다: {{name}}.",
       "unsafe_output_name": "파일 이름에 플랫폼 간 안전하지 않은 문자가 포함되어 있습니다: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "전달 패키지 내보내기",
+    "title": "전달 패키지 (ZIP)",
+    "description": "{{name}}의 최종 결과물을 클라이언트용 ZIP 아카이브로 묶습니다.",
+    "include_audio": "최종 오디오 파일 포함",
+    "include_srt": "SRT 자막 포함",
+    "include_vtt": "VTT 자막 포함",
+    "include_notes": "프로젝트 노트 포함 (NOTES.md)",
+    "run_preflight": "패키징 전 사전 점검 실행",
+    "notes_label": "프로젝트 노트",
+    "notes_placeholder": "클라이언트 또는 팀을 위한 선택적 메모...",
+    "ready": "패키지 준비 완료: {{name}}",
+    "summary": "{{count}}개 파일 · {{size}}",
+    "download": "ZIP 다운로드",
+    "build": "ZIP 패키지 만들기",
+    "building": "패키징 중..."
   }
 }

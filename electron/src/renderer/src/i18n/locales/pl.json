@@ -4785,5 +4785,22 @@
       "duplicate_output_name": "Wykryto zduplikowaną nazwę pliku eksportu: {{name}}.",
       "unsafe_output_name": "Nazwa pliku zawiera znaki niebezpieczne między systemami: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Eksportuj pakiet dostawczy",
+    "title": "Pakiet dostawczy (ZIP)",
+    "description": "Spakuj finalne materiały dla {{name}} do gotowego archiwum ZIP dla klienta.",
+    "include_audio": "Dołącz finalne pliki audio",
+    "include_srt": "Dołącz napisy SRT",
+    "include_vtt": "Dołącz napisy VTT",
+    "include_notes": "Dołącz notatki projektu (NOTES.md)",
+    "run_preflight": "Uruchom kontrolę przed pakowaniem",
+    "notes_label": "Notatki projektu",
+    "notes_placeholder": "Opcjonalne uwagi dla klienta lub zespołu...",
+    "ready": "Pakiet gotowy: {{name}}",
+    "summary": "{{count}} plików · {{size}}",
+    "download": "Pobierz ZIP",
+    "build": "Utwórz pakiet ZIP",
+    "building": "Pakowanie..."
   }
 }

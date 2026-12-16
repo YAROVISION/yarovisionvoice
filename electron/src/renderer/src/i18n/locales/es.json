@@ -4755,5 +4755,22 @@
       "duplicate_output_name": "Se detectó un nombre de exportación duplicado: {{name}}.",
       "unsafe_output_name": "El nombre de archivo contiene caracteres inseguros entre plataformas: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Exportar paquete de entrega",
+    "title": "Paquete de entrega (ZIP)",
+    "description": "Empaqueta los entregables finales de {{name}} en un archivo ZIP listo para el cliente.",
+    "include_audio": "Incluir archivos de audio finales",
+    "include_srt": "Incluir subtítulos SRT",
+    "include_vtt": "Incluir subtítulos VTT",
+    "include_notes": "Incluir notas del proyecto (NOTES.md)",
+    "run_preflight": "Ejecutar comprobación previa antes de empaquetar",
+    "notes_label": "Notas del proyecto",
+    "notes_placeholder": "Notas opcionales para el cliente o el equipo...",
+    "ready": "Paquete listo: {{name}}",
+    "summary": "{{count}} archivos · {{size}}",
+    "download": "Descargar ZIP",
+    "build": "Crear paquete ZIP",
+    "building": "Empaquetando..."
   }
 }

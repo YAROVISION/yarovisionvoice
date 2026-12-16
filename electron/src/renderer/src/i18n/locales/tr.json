@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Yinelenen dışa aktarma dosya adı algılandı: {{name}}.",
       "unsafe_output_name": "Dosya adı platformlar arası güvensiz karakterler içeriyor: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Teslimat paketini dışa aktar",
+    "title": "Teslimat paketi (ZIP)",
+    "description": "{{name}} için son çıktıları müşteriye hazır bir ZIP arşivinde paketleyin.",
+    "include_audio": "Son ses dosyalarını dahil et",
+    "include_srt": "SRT altyazılarını dahil et",
+    "include_vtt": "VTT altyazılarını dahil et",
+    "include_notes": "Proje notlarını dahil et (NOTES.md)",
+    "run_preflight": "Paketlemeden önce ön kontrol çalıştır",
+    "notes_label": "Proje notları",
+    "notes_placeholder": "Müşteri veya ekip için isteğe bağlı notlar...",
+    "ready": "Paket hazır: {{name}}",
+    "summary": "{{count}} dosya · {{size}}",
+    "download": "ZIP indir",
+    "build": "ZIP paketi oluştur",
+    "building": "Paketleniyor..."
   }
 }

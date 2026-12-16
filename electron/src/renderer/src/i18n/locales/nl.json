@@ -4753,5 +4753,22 @@
       "duplicate_output_name": "Dubbele exportbestandsnaam gedetecteerd: {{name}}.",
       "unsafe_output_name": "Bestandsnaam bevat platformonveilige tekens: {{name}}."
     }
+  },
+  "delivery": {
+    "open_dialog": "Leveringspakket exporteren",
+    "title": "Leveringspakket (ZIP)",
+    "description": "Verpak de definitieve bestanden voor {{name}} in een kant-en-klaar ZIP-archief.",
+    "include_audio": "Definitieve audiobestanden opnemen",
+    "include_srt": "SRT-ondertiteling opnemen",
+    "include_vtt": "VTT-ondertiteling opnemen",
+    "include_notes": "Projectnotities opnemen (NOTES.md)",
+    "run_preflight": "Preflight-controle uitvoeren voor het verpakken",
+    "notes_label": "Projectnotities",
+    "notes_placeholder": "Optionele notities voor de klant of het team...",
+    "ready": "Pakket gereed: {{name}}",
+    "summary": "{{count}} bestanden · {{size}}",
+    "download": "ZIP downloaden",
+    "build": "ZIP-pakket maken",
+    "building": "Bezig met verpakken..."
   }
 }
