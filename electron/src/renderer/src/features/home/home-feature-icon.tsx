@@ -17,6 +17,8 @@ const featureTones: Record<string, string> = {
     'bg-indigo-100 text-indigo-700 ring-indigo-300/60 dark:bg-indigo-400/15 dark:text-indigo-300 dark:ring-indigo-300/30',
   '/tools':
     'bg-slate-100 text-slate-700 ring-slate-300/60 dark:bg-slate-300/15 dark:text-slate-200 dark:ring-slate-300/30',
+  '/docs':
+    'bg-emerald-100 text-emerald-700 ring-emerald-300/60 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-300/30',
 };
 
 /** The tinted rounded-square tile every Home row uses for its workspace icon. */
@@ -157,6 +159,13 @@ export function HomeFeatureIcon({ destination }: { destination: string }) {
             <g className="home-svg-adjust home-svg-reverse">
               <rect x="20" y="13" width="5" height="6" rx="1.5" fill="var(--card)" />
             </g>
+          </>
+        );
+      case '/docs':
+        return (
+          <>
+            <path d="M7 5h14l4 4v18H7Z" />
+            <path d="M21 5v4h4M11 14h10M11 19h10M11 24h6" opacity=".7" />
           </>
         );
     }

@@ -853,6 +853,7 @@ def _phase_a_build_inner() -> None:
     from api.routers import mcp_bindings as _mcp_bindings_router  # noqa: E402
     from api.routers import telephony_twilio as _telephony_twilio_router  # noqa: E402
     from api.routers import calls as _calls_router  # noqa: E402
+    from api.routers import docs as _docs_router  # noqa: E402
     _router_modules.extend([
         api_activity,
         system, profiles, profile_images, exports, generation, voice_convert, sfx, dub_core, dub_generate,
@@ -862,7 +863,7 @@ def _phase_a_build_inner() -> None:
         openai_compat, elevenlabs_compat, tts_stream, marketplace, personas, sonitranslate,
         audiobook, longform_jobs, pronunciation, settings_router,
         media_tools_router, auth_router, _mcp_bindings_router,
-        _telephony_twilio_router, _calls_router,
+        _telephony_twilio_router, _calls_router, _docs_router,
     ])
     # Download-acceleration state, once, for triage-from-logs (FDL-03).
     try:
@@ -1268,8 +1269,9 @@ async def _phase_b(app: FastAPI) -> None:
                         return
                     backend = get_capture_asr_backend()
                     logger.info("Capture ASR backend selected: %s", backend.id)
-                    if hasattr(backend, 'warmup'):
-                        backend.warmup()
+                    warmup = getattr(backend, "warmup", None)
+                    if callable(warmup):
+                        warmup()
                 await loop.run_in_executor(_gpu_pool, _warm)
             except Exception as e:
                 logger.warning("Capture ASR preload skipped: %s", e)

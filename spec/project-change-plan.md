@@ -1,7 +1,7 @@
-# План змін та розвитку проєкту VoiceStudio
+# План змін та розвитку проєкту YAROVISION voice
 
 **Версія бази:** `0.6.0` (ліцензія `AGPL-3.0-only`, стек: Electron + React/Vite + FastAPI/Python)  
-**Мета документа:** зафіксувати план робіт із ребрендингу (назва та логотип), реалізації функціоналу рівня Pro у коді, повноцінного підключення DeepSeek та адаптації проєкту під власний деплой у Docker.
+**Мета документа:** зафіксувати план робіт із ребрендингу (`YAROVISION voice`), реалізації функціоналу рівня Pro у коді, повноцінного підключення DeepSeek, адаптації проєкту під власний деплой у Docker та **інтеграції з мультиагентним оркестратором `harness` (`DeepSeek Harness / dsh`)**.
 
 ---
 
@@ -83,22 +83,21 @@
 
 ### Поточний стан 1
 
-Базова інтеграція DeepSeek як OpenAI-сумісного LLM-провайдера **вже є** в коді:
+Базова інтеграція DeepSeek як OpenAI-сумісного LLM-провайдера та оновлені метадані **вже є** в коді:
 
-- У `backend/services/llm_providers.py` зареєстровано `Provider("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "deepseek-chat", key_envs=("DEEPSEEK_API_KEY",), model_env="DEEPSEEK_MODEL")`.
+- У `backend/services/llm_providers.py` зареєстровано `Provider("deepseek", "DeepSeek", "https://api.deepseek.com", "deepseek-flash", key_envs=("DEEPSEEK_API_KEY",), base_url_env="DEEPSEEK_BASE_URL", model_env="DEEPSEEK_MODEL", signup_url="https://platform.deepseek.com/api_keys", notes="Models: deepseek-flash ..., deepseek-v4-pro ...")`.
 - У UI в **Settings → Models → LLM** вже присутній логотип провайдера: `electron/src/renderer/src/features/settings/model-list/marks/deepseek.svg` та прив’язка в `model-brand-info.ts`.
 
 ### План доопрацювання DeepSeek
 
-1. **Доповнити метадані провайдера (`backend/services/llm_providers.py`):**
-   - Додати `base_url_env="DEEPSEEK_BASE_URL"`, `signup_url="https://platform.deepseek.com/api_keys"` та підказку (`notes`) щодо доступних моделей (`deepseek-chat`, `deepseek-reasoner`).
-2. **Додати коректну підтримку `deepseek-reasoner` (DeepSeek-R1) у транспорті (`backend/services/llm_transport.py`, `backend/services/llm_backend.py`):**
+1. **Метадані провайдера (`backend/services/llm_providers.py`):** ✅ виконано (`DEEPSEEK_BASE_URL`, `signup_url`, `notes` із `deepseek-flash` та `deepseek-v4-pro`).
+2. **Підтримка reasoning-режиму (`backend/services/llm_transport.py`, `backend/services/llm_backend.py`):**
    - Відокремлювати `reasoning_content` від фінального `content`, щоб міркування моделі не потрапляли в результат перекладу або очищення диктування.
-   - Автоматично фільтрувати параметри, які `deepseek-reasoner` не приймає або ігнорує (наприклад, `temperature`, `top_p`), під час запитів перевірки та генерації.
-3. **За потреби: робота DeepSeek у панелі вбудованого агента («Ask VoiceStudio Agent»):**
+   - Автоматично фільтрувати параметри, які thinking-моделі (`deepseek-reasoner` / `deepseek-v4-pro`) не приймають або ігнорують (наприклад, `temperature`, `top_p`), під час запитів перевірки та генерації.
+3. **За потреби: робота DeepSeek у панелі вбудованого агента («Ask Agent»):**
    - Зараз `electron/src/main/repair-agents.ts` запускає лише зовнішні CLI-інструменти (`claude`, `codex`, `opencode`, `pi`).
    - Варіант А (без нового ранера): налаштувати `OpenCode` або `Pi` CLI на роботу з DeepSeek API — підхопиться автоматично.
-   - Варіант Б (прямий API-раннер): дописати в Electron main власний OpenAI-сумісний tool-calling агентський цикл напряму через `https://api.deepseek.com/v1` поверх існуючого loopback-мосту.
+   - Варіант Б (прямий API-раннер): дописати в Electron main власний OpenAI-сумісний tool-calling агентський цикл напряму через `https://api.deepseek.com` поверх існуючого loopback-мосту.
 4. **Конфігурація та тести:**
    - Прокинути `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `DEEPSEEK_BASE_URL` у `deploy/docker-compose.yml` та `.env.example`.
    - Покрити змінами тести в `tests/test_llm_providers.py` і `tests/test_llm_transports.py`.
@@ -124,31 +123,60 @@
   - **Важливо для macOS (Apple Silicon M1–M4):** Linux-контейнер у Docker **не має доступу до Apple GPU (MPS / MLX)** — можлива лише повільна CPU-емуляція `linux/amd64`. Апаратне прискорення у Docker працює на Linux-хостах із NVIDIA GPU (CUDA) або AMD GPU (ROCm).
   - Обов’язкова змінна `OMNIVOICE_API_KEY` (адмін-доступ через Docker NAT) і постійний volume `/app/omnivoice_data` (ваги моделей займають від ~4 ГБ).
 
-### План адаптації Docker під власний форк/реліз
+### План адаптації Docker під власний форк/реліз і стек `harness`
 
 1. **Локальна збірка та власний реєстр (`deploy/docker-compose.yml`):**
-   - Розкоментувати/активувати секцію `build: { context: .., dockerfile: deploy/Dockerfile }` для локальної збірки з вихідного коду замість завантаження `ghcr.io/debpalash/voicestudio:stable`.
-   - Після ребрендингу змінити назву контейнера, сервісу та цільового образу на власний Docker Hub / GHCR шлях.
-2. **Шаблон змінних середовища (`.env.example`):**
-   - Додати `OMNIVOICE_API_KEY`, `HF_TOKEN`, `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `OMNIVOICE_ANALYTICS_DISABLED=1`.
+   - Розкоментувати/активувати секцію `build: { context: .., dockerfile: deploy/Dockerfile }` для локальної збірки з вихідного коду замість завантаження `ghcr.io/debpalash/voicestudio:stable` (для локального стеку `harness` збирати як `yarovision-voice:local`).
+   - Зберегти суфікс внутрішніх ідентифікаторів (`omnivoice_data`, `OMNIVOICE_*`), але перевести ім’я образу/контейнера на власний GHCR / локальний тег `yarovision-voice`.
+2. **Шаблон змінних середовища (`.env.example`) та MCP-конфігурація для Docker:**
+   - Додати `OMNIVOICE_API_KEY`, `HF_TOKEN`, `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `DEEPSEEK_BASE_URL`, `OMNIVOICE_ANALYTICS_DISABLED=1`.
+   - Для роботи під керуванням оркестратора `harness` обов’язково додати:
+     - `OMNIVOICE_MCP_OUTPUT_MODE=files` (повертати шляхи до файлів у `/data/media`, не base64 у контекст LLM);
+     - `OMNIVOICE_MCP_BASE_PATH=/data/media` (файлова пісочниця для вхідних/вихідних аудіо й відео);
+     - `OMNIVOICE_MCP_ALLOWED_HOSTS=voicestudio,voicestudio:3900,yarovision-voice,yarovision-voice:3900,host.docker.internal,host.docker.internal:3900` (інакше DNS-rebinding захист FastMCP у `backend/mcp_server.py` блокуватиме запити з Docker-мережі `control-net` або `host.docker.internal`).
+   - Прокинути додатковий том `/data/media:/data/media` (спільний медіа-том зі стеком `harness`).
 3. **Окремий легкий CPU-образ (за потреби):**
    - Базовий `ARG BASE_IMAGE=pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime` у `deploy/Dockerfile` дуже важкий для систем без NVIDIA GPU; за потреби додати CPU-only таргет на `python:3.12-slim` + CPU-колеса PyTorch.
 4. **CI та Docker-тести:**
    - Оновити `.github/workflows/docker.yml` і перевірити тести `tests/test_docker_entrypoint.py`, `tests/test_docker_electron_webui.py`, `tests/test_docker_workflow.py`, `tests/test_docker_registry_owner.py`.
 5. **Перевірка збірки та запуску:**
-   - Збірка: `docker build -f deploy/Dockerfile -t <brand>/studio:dev .`
+   - Збірка: `docker build -f deploy/Dockerfile -t yarovision-voice:local .`
    - Запуск: `docker compose -f deploy/docker-compose.yml --profile cpu up` (або `gpu` / `rocm` на Linux).
-   - Верифікація: `GET http://127.0.0.1:3900/health`, відкриття веб-UI у браузері, перевірка `/mcp` та тестової генерації/перекладу.
+   - Верифікація: `GET http://127.0.0.1:3900/health`, відкриття веб-UI у браузері, перевірка `/mcp` (із заголовком `Authorization: Bearer $OMNIVOICE_API_KEY` та `Host: voicestudio:3900`) і тестової генерації/перекладу.
 
 ---
 
-## 5. Рекомендований порядок робіт (Roadmap) та перевірка
+## 5. Інтеграція з оркестратором `harness` (`DeepSeek Harness / dsh`)
+
+У сусідньому проєкті `harness/spec/` спроєктовано ієрархічний оркестратор (`dsh`), де спеціалізований субагент **`agent-voicestudio`** керує **YAROVISION voice** у режимі **Scale-to-Zero (On-Demand)** разом із `ArcReel`, `OpenReel Video`, `Upscayl` та `worker-ffmpeg`.
+
+### Узгоджений контракт між `YAROVISION voice` і `harness`
+
+| Аспект інтеграції | Контракт на стороні `YAROVISION voice` | Вимога на стороні `harness` |
+| :--- | :--- | :--- |
+| **Точка входу та порт** | FastAPI + Web UI + `/mcp` + `/v1/audio/*` + `/elevenlabs` на порту **`3900`** (`config/app.json`) | Підключення до `http://voicestudio:3900/mcp` (Linux `control-net`) або `http://host.docker.internal:3900/mcp` (macOS) із `Bearer ${OMNIVOICE_API_KEY}` |
+| **DNS-rebinding allowlist** | `OMNIVOICE_MCP_ALLOWED_HOSTS` у `backend/mcp_server.py` | Передати в середовище контейнера/хоста імена `voicestudio`, `yarovision-voice`, `host.docker.internal` (з портом `:3900` і без) |
+| **Файловий обмін (без base64)** | `OMNIVOICE_MCP_OUTPUT_MODE=files`, `OMNIVOICE_MCP_BASE_PATH=/data/media` | Спільний том `/data/media` (`inbox/`, `working/`, `outbox/`, `tmp/`); на macOS при нативному запуску `OMNIVOICE_MCP_BASE_PATH` має вказувати на `${DATA_ROOT}/media` |
+| **Scale-to-Zero і `busy_check`** | `GET /health`, `GET /api/jobs?status=running` та MCP `list_jobs` / `get_job_status` | Політика `restart: "no"` у Docker; **`mcp-docker-ops`** перевіряє активні задачі через `/api/jobs?status=running` перед Idle Reaper (`idle_timeout_min = 10`) і поважає `gpu_exclusive=true` на Linux |
+| **Cold start і таймаути** | Завантаження/ініціалізація моделей (`~4 ГБ`, OmniVoice `~2.3 ГБ`) | `healthcheck.start_period: 120s–180s`; `OMNIVOICE_MCP_TIMEOUT_S` не менше таймауту бекенду; попереднє прогрівання кешу `/data/voicestudio` (`omnivoice_data`) |
+| **Повний набір MCP (27 інструментів)** | Голос/ASR (`generate_speech`, `clone_voice`, `describe_voice`, `design_voice`, `transcribe`, `list_voices`, `get_voice`, `search_gallery_voices`, `list_personalities`, `list_languages`, `list_engines`, `list_history`, `get_recent_history`, `get_generation`, `check_health`), дубляж (`start_dub_prep`, `list_dub_history`), задачі (`list_jobs`, `get_job_status`), Pro-інструменти (`list_projects`, `get_project`, `export_delivery_package`, `list_batch_presets`, `create_batch_report`, `list_project_revisions`, `create_project_revision`, `compare_project_revisions`, `restore_project_revision`) | Профіль `.dsh/agents/voicestudio/` (`AGENT.md`, `SKILL.md`, `profile.cordis.yml`) використовує ці MCP-інструменти та REST `/api/projects/*/preflight` (preflight-перевірка перед доставкою) |
+| **Платформи (Linux vs macOS)** | Linux: Docker-образ (`CUDA` / `ROCm` / `CPU`). macOS: нативний запуск на Apple Silicon (`MLX-Audio`, `MLX Whisper`, `MPS`) або Docker CPU fallback | На Linux `compose.linux.yml` керує контейнером через `docker-socket-proxy`; на macOS `compose.macos.yml` ходить на `host.docker.internal:3900` (керування життєвим циклом через `host-lifecycle-helper.py`) |
+
+### Що ще потрібно доробити в `voicestudio` під деплой `harness`
+
+1. Створити кореневий `.env.example` із усіма змінними для Docker + `harness` (`OMNIVOICE_API_KEY`, `OMNIVOICE_MCP_*`, `DEEPSEEK_*`, `HF_TOKEN`).
+2. Додати в `deploy/docker-compose.yml` локальний `build:` блок як дефолт/профіль, змінні `OMNIVOICE_MCP_*` і `DEEPSEEK_*`, а також опцію монтування `/data/media`.
+3. Перевірити у smoke-тесті запуск `POST /v1/audio/speech` та `POST /mcp` із іншого контейнера мережі Docker (`Host: voicestudio:3900`) із `OMNIVOICE_MCP_OUTPUT_MODE=files`.
+
+---
+
+## 6. Рекомендований порядок робіт (Roadmap) та перевірка
 
 ### Послідовність фаз
 
-1. ✅ **Фаза 1 — Ребрендинг:** виконано.
-2. **Фаза 2 — DeepSeek:** доопрацювання `llm_providers.py` / `llm_transport.py` для `deepseek-chat` та `deepseek-reasoner` (+ опційно прямий агентський ранер), тести.
-3. **Фаза 3 — Docker:** налаштування локального `build` у `deploy/docker-compose.yml`, `.env.example`, прокидання ключів, тестова збірка і smoke-перевірка контейнера.
+1. ✅ **Фаза 1 — Ребрендинг:** виконано (`YAROVISION voice`, внутрішні ідентифікатори `omnivoice` збережено).
+2. **Фаза 2 — DeepSeek:** ✅ метадані `llm_providers.py` оновлено; залишилось: фільтрація параметрів і `reasoning_content` у `llm_transport.py` / `llm_backend.py` (+ опційно прямий агентський ранер), тести.
+3. **Фаза 3 — Docker + `harness`:** налаштування локального `build` у `deploy/docker-compose.yml`, створення `.env.example`, прокидання `OMNIVOICE_MCP_*` (`ALLOWED_HOSTS`, `OUTPUT_MODE=files`, `BASE_PATH=/data/media`) і `DEEPSEEK_*`, тестова збірка та перевірка підключення з `harness` (`agent-voicestudio`, `ArcReel`, `mcp-docker-ops`).
 4. **Фаза 4 — Власна реалізація Pro-функцій:** ✅ `Preflight` → ✅ `Delivery packages` → ✅ `Batch rules & reports` → ✅ `Revision history` → ⏭️ `Remote workers` (відсутня потреба) + оновлення `pro-page.tsx`.
 
 ### Команди перевірки після змін

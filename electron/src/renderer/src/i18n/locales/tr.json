@@ -2458,7 +2458,8 @@
     "settings": "Ayarlar",
     "design": "Ses Tasarımı",
     "clone": "Ses klonlama",
-    "automate": "Otomasyon"
+    "automate": "Otomasyon",
+    "docs": "Belgeler"
   },
   "profiles": {
     "locked": "Ses kilitli! Kimlik artık tüm nesiller arasında tutarlıdır.",
@@ -4747,5 +4748,14 @@
     "source_user": "Kullanıcı",
     "source_agent": "Yapay Zeka Ajanı",
     "source_auto_before_restore": "Otomatik yedek"
+  },
+  "docs": {
+    "title": "Belgeler",
+    "description": "Kılavuzlar, API, MCP ve Docker kurulumu",
+    "search": "Kılavuzlarda ara...",
+    "loading": "Belgeler yükleniyor...",
+    "error": "Belgeler yüklenemedi",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

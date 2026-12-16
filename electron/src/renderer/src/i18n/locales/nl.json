@@ -2458,7 +2458,8 @@
     "design": "Stemontwerp",
     "clone": "Stemklonen",
     "dictation": "Dicteren",
-    "automate": "Automatiseren"
+    "automate": "Automatiseren",
+    "docs": "Docs"
   },
   "profiles": {
     "locked": "Stem vergrendeld! Identiteit is nu consistent voor alle generaties.",
@@ -4747,5 +4748,14 @@
     "source_user": "Gebruiker",
     "source_agent": "AI-agent",
     "source_auto_before_restore": "Auto-back-up"
+  },
+  "docs": {
+    "title": "Documentatie",
+    "description": "Handleidingen, API, MCP en Docker-setup",
+    "search": "Zoek handleidingen...",
+    "loading": "Documentatie laden...",
+    "error": "Kan documentatie niet laden",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

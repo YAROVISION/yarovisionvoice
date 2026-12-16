@@ -2460,7 +2460,8 @@
     "settings": "Ajustes",
     "design": "Diseño de voz",
     "clone": "Clonación de voz",
-    "automate": "Automatizar"
+    "automate": "Automatizar",
+    "docs": "Docs"
   },
   "profiles": {
     "locked": "¡Voz bloqueada! La identidad ahora es consistente en todas las generaciones.",
@@ -4749,5 +4750,14 @@
     "source_user": "Usuario",
     "source_agent": "Agente IA",
     "source_auto_before_restore": "Copia automática"
+  },
+  "docs": {
+    "title": "Documentación",
+    "description": "Guías, API, MCP y configuración de Docker",
+    "search": "Buscar guías...",
+    "loading": "Cargando documentación...",
+    "error": "No se pudo cargar la documentación",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

@@ -1,5 +1,7 @@
 # YAROVISION voice documentation
 
+**Language:** English | [Українська](uk/README.md)
+
 ## Use the app
 
 | Need | Guide |

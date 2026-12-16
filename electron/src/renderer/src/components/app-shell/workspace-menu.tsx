@@ -41,7 +41,8 @@ type Destination = readonly [
     | '/personas'
     | '/workflows'
     | '/integrations'
-    | '/api-activity',
+    | '/api-activity'
+    | '/docs',
   label: string,
   icon: typeof AudioLinesIcon,
   activate?: () => void,
@@ -71,6 +72,7 @@ const automateDestinations: Destination[] = [
   ['/workflows', 'workflows.title', WorkflowIcon],
   ['/integrations', 'integrationCatalog.title', BlocksIcon],
   ['/api-activity', 'nav.api_activity', ActivityIcon],
+  ['/docs', 'nav.docs', BookOpenIcon],
 ];
 
 const itemClass =
@@ -99,6 +101,7 @@ const iconMotion: Record<Destination[0], string> = {
   '/tools': 'tilt',
   '/integrations': 'turn',
   '/api-activity': 'pulse',
+  '/docs': 'lift',
 };
 
 function NavigationLink({

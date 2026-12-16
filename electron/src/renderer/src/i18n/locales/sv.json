@@ -2458,7 +2458,8 @@
     "settings": "Inställningar",
     "design": "Röstdesign",
     "clone": "Röstkloning",
-    "automate": "Automatisera"
+    "automate": "Automatisera",
+    "docs": "Dokumentation"
   },
   "profiles": {
     "locked": "Rösten låst! Identiteten är nu konsekvent över alla generationer.",
@@ -4747,5 +4748,14 @@
     "source_user": "Användare",
     "source_agent": "AI-agent",
     "source_auto_before_restore": "Auto-backup"
+  },
+  "docs": {
+    "title": "Dokumentation",
+    "description": "Guider, API, MCP och Docker-konfiguration",
+    "search": "Sök guider...",
+    "loading": "Läser in dokumentation...",
+    "error": "Kunde inte läsa in dokumentationen",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

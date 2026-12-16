@@ -363,7 +363,8 @@
     "gallery": "Gallery",
     "batch_dub": "Batch Dubbing",
     "transcribe": "Transcribe",
-    "automate": "Automate"
+    "automate": "Automate",
+    "docs": "Docs"
   },
   "backend": {
     "starting": "Starting the local engine…",
@@ -4747,5 +4748,14 @@
     "source_user": "User",
     "source_agent": "AI Agent",
     "source_auto_before_restore": "Auto backup"
+  },
+  "docs": {
+    "title": "Documentation",
+    "description": "Guides, API, MCP and Docker setup",
+    "search": "Search guides...",
+    "loading": "Loading documentation...",
+    "error": "Failed to load documentation",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

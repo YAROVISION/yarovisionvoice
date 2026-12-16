@@ -22,6 +22,7 @@ COPY package.json bun.lock ./
 COPY electron/package.json ./electron/
 COPY patches/ ./patches/
 COPY config/ ./config/
+COPY docs/ ./docs/
 
 RUN bun install --frozen-lockfile
 
@@ -208,6 +209,7 @@ RUN --mount=type=cache,target=/root/.cache/uv,sharing=locked \
 COPY backend/ ./backend/
 COPY omnivoice/ ./omnivoice/
 COPY config/ ./config/
+COPY docs/ ./docs/
 # Alembic config so schema migrations run natively on existing volumes
 # (without it the backend fell back to the additive-column self-heal —
 # functional, but the real migration chain is the first-class path).

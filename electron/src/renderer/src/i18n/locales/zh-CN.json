@@ -2458,7 +2458,8 @@
     "dictation": "听写",
     "batch_dub": "批量配音",
     "design": "声音设计",
-    "automate": "自动化"
+    "automate": "自动化",
+    "docs": "文档"
   },
   "compare": {
     "title": "A/B 语音比较",
@@ -4747,5 +4748,14 @@
     "source_user": "用户",
     "source_agent": "AI 智能体",
     "source_auto_before_restore": "自动备份"
+  },
+  "docs": {
+    "title": "文档",
+    "description": "指南、API、MCP 与 Docker 配置",
+    "search": "搜索指南...",
+    "loading": "正在加载文档...",
+    "error": "加载文档失败",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

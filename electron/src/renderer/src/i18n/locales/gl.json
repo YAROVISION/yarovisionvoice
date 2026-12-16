@@ -363,7 +363,8 @@
     "gallery": "Galería",
     "batch_dub": "Dobraxe por lotes",
     "transcribe": "Transcribe",
-    "automate": "Automatizar"
+    "automate": "Automatizar",
+    "docs": "Docs"
   },
   "backend": {
     "starting": "Iniciando o motor local…",
@@ -4747,5 +4748,14 @@
     "source_user": "Usuario",
     "source_agent": "Axente IA",
     "source_auto_before_restore": "Copia automática"
+  },
+  "docs": {
+    "title": "Documentación",
+    "description": "Guías, API, MCP e configuración Docker",
+    "search": "Buscar guías...",
+    "loading": "Cargando documentación...",
+    "error": "Non se puido cargar a documentación",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

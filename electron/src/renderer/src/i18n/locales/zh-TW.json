@@ -2458,7 +2458,8 @@
     "design": "聲音設計",
     "clone": "聲音複製",
     "dictation": "聽寫",
-    "automate": "自動化"
+    "automate": "自動化",
+    "docs": "文件"
   },
   "profiles": {
     "locked": "語音鎖定！現在，各代的身份都是一致的。",
@@ -4747,5 +4748,14 @@
     "source_user": "使用者",
     "source_agent": "AI 代理人",
     "source_auto_before_restore": "自動備份"
+  },
+  "docs": {
+    "title": "文件",
+    "description": "指南、API、MCP 與 Docker 設定",
+    "search": "搜尋指南...",
+    "loading": "正在載入文件...",
+    "error": "載入文件失敗",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

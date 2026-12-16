@@ -143,6 +143,11 @@ export function HomePage() {
       label: t('tools.title'),
       description: t('homeUi.tools'),
     },
+    {
+      to: '/docs',
+      label: t('nav.docs'),
+      description: t('docs.description'),
+    },
   ];
   const recentProjects = [
     ...dubProjects.map((project) => ({

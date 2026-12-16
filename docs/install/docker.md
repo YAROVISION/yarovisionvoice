@@ -673,3 +673,18 @@ containers or forwarded clients may share that network identity. See
 ### CTranslate2 compatibility
 
 CUDA images include an isolated cuDNN 8 compatibility library directory for WhisperX and faster-whisper alongside the base PyTorch cuDNN 9 runtime. The image build verifies the compatibility libraries exist. ROCm images skip this NVIDIA-only dependency.
+
+## Building from source & orchestrator integration (`harness`)
+
+To build a local image from source instead of pulling a prebuilt tag:
+
+```bash
+docker build -f deploy/Dockerfile -t yarovision-voice:local .
+```
+
+When running YAROVISION voice as an on-demand (Scale-to-Zero) media service under an external agent orchestrator (such as `DeepSeek Harness / dsh`):
+
+- **Environment variables:** set `OMNIVOICE_SERVER_MODE=1`, `OMNIVOICE_API_KEY`, `OMNIVOICE_MCP_OUTPUT_MODE=files`, `OMNIVOICE_MCP_BASE_PATH=/data/media`, and **`OMNIVOICE_MCP_ALLOWED_HOSTS=voicestudio,voicestudio:3900,yarovision-voice,yarovision-voice:3900,host.docker.internal,host.docker.internal:3900`** so FastMCP accepts requests from other containers or `host.docker.internal`.
+- **DeepSeek LLM translation/cleanup:** pass `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL` (e.g. `deepseek-flash` or `deepseek-v4-pro`), and `DEEPSEEK_BASE_URL` (default `https://api.deepseek.com`).
+- **Shared media volume:** mount `/data/media:/data/media` alongside `/app/omnivoice_data`.
+- **Readiness & busy check:** use `GET /health` for container readiness (`start_period: 120s–180s` for initial model warm-up) and `GET /api/jobs?status=running` (or MCP `list_jobs`) before stopping an idle container.

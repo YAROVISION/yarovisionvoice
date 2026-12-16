@@ -28,7 +28,7 @@ on your own machine: no accounts, no API keys, no cloud.
 | Synthesizer + vocoder choice (Tacotron 2 · WaveRNN / Griffin-Lim) | **TTS engine choice** — Model Catalogue | 14 engines, from CPU-realtime to GPU heavyweights; per-engine GPU preflight |
 | The Toolbox GUI (`demo_toolbox.py`) | The app itself | Record or drop a clip, type text, synthesize — same loop, no `python demo_toolbox.py` |
 | `demo_cli.py` / scripting your own pipeline | Local REST API (OpenAI-compatible, `http://localhost:3900/v1`), `omnivoice-infer` CLI, MCP server | See the [local API guide](../speech-platform.md) |
-| Training your own encoder / synthesizer / vocoder | Partial — see ["What RTVC did that YAROVISION voice doesn't"](#what-rtvc-did-that-voicestudio-doesnt) | Fine-tuning the bundled model is documented; RTVC-style three-stage research training is not what this project is |
+| Training your own encoder / synthesizer / vocoder | Partial — see ["What RTVC did that YAROVISION voice doesn't"](#what-rtvc-did-that-yarovision-voice-doesnt) | Fine-tuning the bundled model is documented; RTVC-style three-stage research training is not what this project is |
 
 ## What you gain
 

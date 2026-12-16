@@ -2458,7 +2458,8 @@
     "design": "आवाज डिजाइन",
     "clone": "आवाज़ की क्लोनिंग",
     "dictation": "श्रुतलेखन",
-    "automate": "स्वचालन"
+    "automate": "स्वचालन",
+    "docs": "दस्तावेज़"
   },
   "profiles": {
     "locked": "आवाज लॉक! पहचान अब सभी पीढ़ियों में एक समान है।",
@@ -4747,5 +4748,14 @@
     "source_user": "उपयोगकर्ता",
     "source_agent": "AI एजेंट",
     "source_auto_before_restore": "ऑटो बैकअप"
+  },
+  "docs": {
+    "title": "दस्तावेज़",
+    "description": "गाइड, API, MCP और Docker सेटअप",
+    "search": "गाइड खोजें...",
+    "loading": "दस्तावेज़ लोड हो रहे हैं...",
+    "error": "दस्तावेज़ लोड करने में विफल",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

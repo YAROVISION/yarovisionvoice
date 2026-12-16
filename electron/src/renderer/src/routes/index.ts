@@ -40,6 +40,7 @@ const CallsPage = lazyRouteComponent(
   'WorkflowCallsPage',
 );
 const ToolsPage = lazyRouteComponent(() => import('@/features/tools/tools-page'), 'ToolsPage');
+const DocsPage = lazyRouteComponent(() => import('@/features/documentation/docs-page'), 'DocsPage');
 const IntegrationsPage = lazyRouteComponent(
   () => import('@/features/integrations/integrations-page'),
   'IntegrationsPage',
@@ -76,6 +77,7 @@ export const PAGES = [
   WorkflowsPage,
   CallsPage,
   ToolsPage,
+  DocsPage,
   IntegrationsPage,
   IntegrationDetailPage,
   ApiActivityPage,
@@ -217,6 +219,11 @@ export const toolsRoute = createRoute({
   path: '/tools',
   component: ToolsPage,
 });
+export const docsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/docs',
+  component: DocsPage,
+});
 export const integrationsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/integrations',
@@ -342,6 +349,7 @@ export const routeTree = rootRoute.addChildren([
   pronunciationRoute,
   mediaRoute,
   toolsRoute,
+  docsRoute,
   callsRoute,
   workflowsRoute,
   integrationsRoute,

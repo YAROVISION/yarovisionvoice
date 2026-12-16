@@ -1249,7 +1249,7 @@ This entry covered a corrupted WebView2 profile in the archived Tauri app
 (`IPC custom protocol failed, Tauri will now use the postMessage interface
 instead`, issue #879). The Electron app does not use WebView2. Install Electron
 with the [migration guide](../electron-migration.md); if the Electron app hangs
-at startup, see [14d](#14d-cant-reach-the-local-voicestudio-backend-when-the-backend-never-started).
+at startup, see [14d](#14d-cant-reach-the-local-yarovision-voice-backend-when-the-backend-never-started).
 
 ## 16. macOS: microphone permission never prompts, YAROVISION voice never appears in System Settings
 

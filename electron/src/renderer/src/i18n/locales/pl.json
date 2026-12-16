@@ -2484,7 +2484,8 @@
     "design": "Projekt głosu",
     "clone": "Klonowanie głosu",
     "dictation": "Dyktowanie",
-    "automate": "Automatyzacja"
+    "automate": "Automatyzacja",
+    "docs": "Dokumentacja"
   },
   "profiles": {
     "locked": "Głos zablokowany! Tożsamość jest teraz spójna we wszystkich pokoleniach.",
@@ -4779,5 +4780,14 @@
     "source_user": "Użytkownik",
     "source_agent": "Agent AI",
     "source_auto_before_restore": "Auto-kopia"
+  },
+  "docs": {
+    "title": "Dokumentacja",
+    "description": "Poradniki, API, MCP i konfiguracja Docker",
+    "search": "Szukaj poradników...",
+    "loading": "Ładowanie dokumentacji...",
+    "error": "Nie udało się załadować dokumentacji",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

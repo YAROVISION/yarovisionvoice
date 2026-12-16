@@ -2458,7 +2458,8 @@
     "design": "Thiết kế giọng nói",
     "clone": "Nhân bản giọng nói",
     "dictation": "Nhập liệu bằng giọng nói",
-    "automate": "Tự động hóa"
+    "automate": "Tự động hóa",
+    "docs": "Tài liệu"
   },
   "profiles": {
     "locked": "Giọng nói bị khóa! Bản sắc bây giờ nhất quán qua tất cả các thế hệ.",
@@ -4747,5 +4748,14 @@
     "source_user": "Người dùng",
     "source_agent": "Tác nhân AI",
     "source_auto_before_restore": "Sao lưu tự động"
+  },
+  "docs": {
+    "title": "Tài liệu",
+    "description": "Hướng dẫn, API, MCP và cấu hình Docker",
+    "search": "Tìm hướng dẫn...",
+    "loading": "Đang tải tài liệu...",
+    "error": "Không thể tải tài liệu",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }

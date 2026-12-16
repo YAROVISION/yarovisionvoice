@@ -2458,7 +2458,8 @@
     "settings": "설정",
     "design": "음성 디자인",
     "clone": "음성 복제",
-    "automate": "자동화"
+    "automate": "자동화",
+    "docs": "문서"
   },
   "profiles": {
     "lock_failed": "프로필을 잠그지 못했습니다.",
@@ -4747,5 +4748,14 @@
     "source_user": "사용자",
     "source_agent": "AI 에이전트",
     "source_auto_before_restore": "자동 백업"
+  },
+  "docs": {
+    "title": "문서",
+    "description": "가이드, API, MCP 및 Docker 설정",
+    "search": "가이드 검색...",
+    "loading": "문서 불러오는 중...",
+    "error": "문서를 불러오지 못했습니다",
+    "languageEn": "English",
+    "languageUk": "Українська"
   }
 }
